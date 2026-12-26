@@ -3,3 +3,4 @@
 - v3: 7 proyek dengan filter, tilt kartu, halaman detail pages/proyek.html
 - v4: palet Senja terang/gelap, latar kisi titik fokus, plakat nama, kamera hidup, meja kerja, perjalanan rol film
 - v5: galeri 39 foto + lightbox, sertifikat, organisasi, kontak via WhatsApp, CV
+- v6: Karya dengan tab (proyek, sertifikat, galeri), dua kolom pendidikan & pengalaman, percikan klik, footer stiker

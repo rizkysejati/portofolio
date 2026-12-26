@@ -19,7 +19,7 @@ Jaga tanda kutip dan koma.
 - `peran`: tulisan yang berganti di bawah nama.
 - `skill`: empat alat di meja (jumlahnya tetap 4). Level ditulis dengan kata.
 - `tools`: tulisan berjalan.
-- `perjalanan`: frame rol film, urut dari yang paling lama. `jenis`: 'Pendidikan' atau 'Pengalaman'.
+- `pendidikan` dan `pengalaman`: dua kolom, urut dari yang terbaru. `foto` boleh dikosongkan.
 
 ## Ganti foto alat dengan fotomu sendiri
 1. Foto satu alat per gambar, latar polos, cahaya terang.
@@ -35,5 +35,4 @@ Edit `proyek` di js/data.js. Gambar: assets/img/proyek/<id>.webp (nama sama deng
 - `galeri`: satu baris per foto (`album`, `foto`, `w`, `h`, `teks`). Album baru otomatis jadi tombol filter.
 - Simpan foto di `assets/img/galeri/` (WebP/JPG, sisi terpanjang sekitar 1400 px).
 - `sertifikat`: gambar di `assets/img/sertifikat/`. Tutup dulu nomor pribadi (NIS/NISN/NIK, tanggal lahir).
-- `organisasi`: `[jabatan, tempat, tahun]`.
 - Formulir kontak membuka WhatsApp; tidak ada pesan yang disimpan di server.

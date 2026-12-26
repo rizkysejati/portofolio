@@ -21,6 +21,25 @@
 .org small{display:block;font-size:11px;font-weight:600;color:var(--sorot)}
 .org strong{display:block;font-size:14px}
 .org span{display:block;font-size:12px;color:var(--teks2);line-height:1.5}
+.tab{display:flex;gap:4px;padding:6px;border-radius:99px;background:var(--kartu);border:1px solid var(--garis);box-shadow:0 10px 26px rgba(40,20,70,.12);max-width:100%}
+.tab button{border:0;background:none;color:var(--teks);font:600 14px Poppins,sans-serif;padding:10px 22px;border-radius:99px;cursor:pointer}
+.tab small{margin-left:6px;font-size:11px;opacity:.65}
+.tab button[aria-selected=true]{background:var(--aksen);color:#fff}
+.panel{width:min(1100px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;animation:naik .4s both}
+.panel[hidden]{display:none}
+.panel .rel{display:flex;flex-wrap:nowrap;justify-content:safe center;gap:16px;width:100%;max-width:100%;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 4px 18px;scrollbar-width:thin}
+.rel>li{flex:none;scroll-snap-align:start;margin:0}
+.kisi.rel>li{width:min(310px,82vw)}
+.kisi.rel .badan{padding:12px 14px 14px}.kisi.rel .badan span{font-size:12px}
+.piagam.rel>li{width:min(290px,82vw)}
+.piagam .pigura{height:190px}
+.dinding.rel{columns:auto}
+.dinding.rel button{width:auto;height:100%}
+.dinding.rel img{height:240px;width:auto;max-width:82vw;object-fit:contain}
+.geser{display:flex;gap:10px}
+.geser button{width:40px;height:40px;border-radius:50%;border:1px solid var(--garis);background:var(--kartu);color:var(--teks);font-size:20px;cursor:pointer}
+.panel:not(:has(.rel)) .geser{display:none}
+@media(max-width:700px){.tab button{padding:9px 13px;font-size:13px}}
 .kaca{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;background:rgba(4,6,18,.95);color:#fff;touch-action:pan-y pinch-zoom}
 .kaca[open]{display:grid;place-items:center}
 .kaca figure{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:calc(100vw - 24px)}

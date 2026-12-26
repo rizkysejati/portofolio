@@ -1,12 +1,9 @@
 // Galeri (album + lightbox geser), sertifikat, organisasi, dan kontak.
 (function () {
   const album = ['Semua', ...new Set(DATA.galeri.map((g) => g.album))];
-  const AWAL = 12;
-  $('#galeri').innerHTML = `<h2 class="muncul-scroll"><em class="sorot">Galeri</em></h2>
-    <p class="muncul-scroll">Dokumentasi, foto, dan desain. Klik untuk memperbesar, geser untuk pindah.</p>
-    <div class="filter saring muncul-scroll" role="group" aria-label="Album">${album.map((a, i) => `<button type="button" aria-pressed="${!i}">${a}</button>`).join('')}</div>
-    <ul class="dinding" id="dinding"></ul>
-    <button type="button" class="tombol utama" id="lagi">Tampilkan semua</button>`;
+  $('#panelGaleri').innerHTML = `<div class="filter saring" role="group" aria-label="Album">${album.map((a, i) => `<button type="button" aria-pressed="${!i}">${a}</button>`).join('')}</div>
+    <ul class="dinding rel" id="dinding"></ul>
+    <button type="button" class="tombol utama" id="lagi"></button>`;
 
   let pilih = 'Semua', semua = false, tampil = [];
   function isi() {
@@ -18,28 +15,39 @@
       cocok.sort((a, b) => urut.get(a) - urut.get(b));
     }
     tampil = cocok;
-    $('#dinding').innerHTML = (semua ? cocok : cocok.slice(0, AWAL)).map((g, i) => `<li><button type="button" data-i="${i}">
+    $('#dinding').innerHTML = cocok.map((g, i) => `<li><button type="button" data-i="${i}">
       <img src="${g.foto}" width="${g.w}" height="${g.h}" alt="${g.teks}" loading="lazy"><span>${g.teks}</span></button></li>`).join('');
-    $('#lagi').hidden = semua || cocok.length <= AWAL;
-    $('#lagi').textContent = `Tampilkan semua (${cocok.length})`;
+    $('#dinding').classList.toggle('rel', !semua);
+    $('#dinding').scrollLeft = 0;
+    $('#lagi').textContent = semua ? 'Ringkas lagi' : `Lihat semua (${cocok.length})`;
   }
   document.querySelectorAll('.saring button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.saring button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    pilih = b.textContent; semua = false; isi();
+    pilih = b.textContent; isi();
   }));
-  $('#lagi').addEventListener('click', () => { semua = true; isi(); });
+  $('#lagi').addEventListener('click', () => { semua = !semua; isi(); });
   isi();
 
   // Sertifikat
-  const s = document.createElement('section');
-  s.className = 'bagian'; s.id = 'sertifikat';
-  s.innerHTML = `<h2 class="muncul-scroll">Sertifikat <em class="sorot">saya</em></h2>
-    <ul class="piagam">${DATA.sertifikat.map((c, i) => `<li class="muncul-scroll"><button type="button" data-i="${i}">
+  $('#panelSertifikat').innerHTML = `<ul class="piagam rel">${DATA.sertifikat.map((c, i) => `<li><button type="button" data-i="${i}">
       <span class="pigura"><img src="${c.foto}" width="${c.w}" height="${c.h}" alt="${c.judul}" loading="lazy"></span>
-      <strong>${c.judul}</strong><small>${c.oleh}</small><span>${c.teks}</span></button></li>`).join('')}</ul>
-    <h3 class="sub muncul-scroll">Organisasi & <em class="sorot">kepanitiaan</em></h3>
-    <ul class="org">${DATA.organisasi.map(([j, t, w]) => `<li class="muncul-scroll"><small>${w}</small><strong>${j}</strong><span>${t}</span></li>`).join('')}</ul>`;
-  $('#kontak').before(s);
+      <strong>${c.judul}</strong><small>${c.oleh}</small><span>${c.teks}</span></button></li>`).join('')}</ul>`;
+
+  // Tab + tombol geser
+  const tab = [['Proyek', 'panelProyek', DATA.proyek.length], ['Sertifikat', 'panelSertifikat', DATA.sertifikat.length], ['Galeri', 'panelGaleri', DATA.galeri.length]];
+  $('#tab').innerHTML = tab.map(([n, id, j], i) => `<button type="button" role="tab" aria-selected="${!i}" aria-controls="${id}">${n}<small>${j}</small></button>`).join('');
+  const tombolTab = [...document.querySelectorAll('#tab button')];
+  tombolTab.forEach((b) => b.addEventListener('click', () => tombolTab.forEach((x) => {
+    x.setAttribute('aria-selected', x === b);
+    document.getElementById(x.getAttribute('aria-controls')).hidden = x !== b;
+  })));
+  document.querySelectorAll('.panel').forEach((p) => {
+    p.insertAdjacentHTML('beforeend', '<div class="geser"><button type="button" aria-label="Geser ke kiri">‹</button><button type="button" aria-label="Geser ke kanan">›</button></div>');
+    p.querySelectorAll('.geser button').forEach((b, i) => b.addEventListener('click', () => {
+      const r = p.querySelector('.rel');
+      if (r) r.scrollBy({ left: (i ? 1 : -1) * r.clientWidth * 0.8, behavior: 'smooth' });
+    }));
+  });
 
   // Lightbox
   const L = document.createElement('dialog');
@@ -56,7 +64,7 @@
     if (!L.open) L.showModal();
   }
   $('#dinding').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { daftar = tampil; buka(+b.dataset.i); } });
-  s.querySelector('.piagam').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { daftar = DATA.sertifikat; buka(+b.dataset.i); } });
+  $('.piagam').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { daftar = DATA.sertifikat; buka(+b.dataset.i); } });
   L.querySelector('.tutup').onclick = () => L.close();
   L.querySelector('.kiri').onclick = () => buka(no - 1);
   L.querySelector('.kanan').onclick = () => buka(no + 1);

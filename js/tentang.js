@@ -16,9 +16,9 @@
       <div class="hasil" id="hasil" aria-live="polite"></div>
     </div>
     <div class="cerita muncul-scroll">
-      <h2>${warnai(t.judul)}</h2>${t.cerita.map((c) => `<p>${warnai(c)}</p>`).join('')}
+      <h2 class="sapa" aria-label="Halo, saya Rizky">${['Halo,', 'saya', 'Rizky'].map((k, a) => `<span class="kata" aria-hidden="true">${[...k].map((h, i) => `<i style="--w:${(a * 2 + i) % 4}">${h}</i>`).join('')}</span>`).join(' ')}</h2>${t.cerita.map((c) => `<p>${warnai(c)}</p>`).join('')}
       <ul class="angka">${t.statistik.map(([n, l]) => `<li><b data-ke="${n}">${n}</b><span>${l}</span></li>`).join('')}</ul>
-      <a class="tombol utama" href="#proyek">Lihat proyek →</a>
+      <div class="tombol-lari"><a class="lari" href="#proyek"><span>Lihat karya →</span></a><a class="lari" href="${CONFIG.fileCV}" download><span>Unduh CV</span></a></div>
     </div>
   </div>
 
@@ -36,16 +36,15 @@
     <div aria-hidden="true">${[...DATA.tools, ...DATA.tools].map((x) => `<span>${x}</span>`).join('')}</div>
   </div>
 
-  <h3 class="sub muncul-scroll">Perjalanan <em class="sorot">saya</em></h3>
-  <p class="muncul-scroll">Gulir ke bawah, tiap frame tercetak satu per satu.</p>
-  <ol class="rol" id="rol">
-    <li class="benang" aria-hidden="true"><i id="isiBenang"></i></li>
-    ${DATA.perjalanan.map((d, i) => `<li class="babak ${d.jenis.toLowerCase()}">
-      <span class="nomor" aria-hidden="true">${i + 1}</span>
-      <figure class="film"><div class="layar"><span class="buram" style="background-image:url(${d.foto})"></span><img src="${d.foto}" alt="${d.judul}" loading="lazy"></div></figure>
-      <div class="catatan"><span class="jenis">${d.jenis}</span><small>${d.waktu}</small><h4>${d.judul}</h4><p>${d.sub}</p><ul>${d.poin.map((x) => `<li>${x}</li>`).join('')}</ul></div>
-    </li>`).join('')}
-  </ol>`;
+  <div class="dua">
+    ${[['Pendidikan', DATA.pendidikan], ['Pengalaman', DATA.pengalaman]].map(([nama, daftar]) => `<section class="kolom muncul-scroll">
+      <h3>${nama} <small>${daftar.length}</small></h3>
+      <ol class="gulir" tabindex="0" aria-label="${nama}">${daftar.map((d, i) => `<li class="butir${i ? '' : ' aktif'}">
+        <span class="titik" aria-hidden="true">${i + 1}</span>
+        <div><time>${d.waktu}</time><h4>${d.judul}</h4><p class="peranan">${d.sub}</p>
+          <div class="rinci"><div>${d.foto ? `<img src="${d.foto}" alt="${d.judul}" loading="lazy">` : ''}<p>${d.ket}</p></div></div></div></li>`).join('')}</ol>
+    </section>`).join('')}
+  </div>`;
 
   // Kamera: waktu rekam, miring mengikuti kursor, jepret jadi polaroid
   let detik = 0;
@@ -91,14 +90,14 @@
   alat.forEach((a) => { const g = a.querySelector('img'); g.addEventListener('error', () => { g.parentElement.textContent = DATA.skill[+a.dataset.i].alat; }); });
   pilih(0);
 
-  // Rol film
-  const babak = [...document.querySelectorAll('.babak')];
-  const cuci = new IntersectionObserver((d) => d.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('tercetak'); cuci.unobserve(x.target); } }), { threshold: 0.3 });
-  babak.forEach((b) => cuci.observe(b));
-  function benang() {
-    const r = $('#rol').getBoundingClientRect();
-    $('#isiBenang').style.transform = `scaleY(${Math.max(0, Math.min(1, (innerHeight * 0.65 - r.top) / r.height))})`;
-  }
-  addEventListener('scroll', benang, { passive: true });
-  benang();
+  // Pendidikan & pengalaman: yang aktif mengikuti gulir di dalam kotak, sorot, atau klik
+  document.querySelectorAll('.gulir').forEach((g) => {
+    const butir = [...g.children];
+    const aktif = (b) => butir.forEach((x) => x.classList.toggle('aktif', x === b));
+    g.addEventListener('scroll', () => {
+      const sisa = g.scrollHeight - g.clientHeight;
+      if (sisa > 0) aktif(butir[Math.round(g.scrollTop / sisa * (butir.length - 1))]);
+    }, { passive: true });
+    butir.forEach((b) => { b.addEventListener('click', () => aktif(b)); if (hover) b.addEventListener('pointerenter', () => aktif(b)); });
+  });
 })();

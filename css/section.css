@@ -40,6 +40,14 @@
 .kaki strong{color:var(--teks);font-size:16px}
 .kaki .tautan{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
 .kaki .tombol{color:var(--teks);border-color:var(--garis)}
+.raksasa{position:relative;width:100%;height:clamp(150px,22vw,280px);border-radius:28px;background:linear-gradient(135deg,#2F63E8,#7B4FC9 55%,#C93366);overflow:hidden;touch-action:pan-y}
+.raksasa>span{position:absolute;left:0;right:0;bottom:.04em;font:800 clamp(34px,9.5vw,140px)/1.15 Unbounded,sans-serif;color:#FFF4EA;white-space:nowrap;text-align:center;user-select:none}
+.raksasa b{position:absolute;left:var(--x);top:var(--y);background:#fff;color:#1B2142;font-size:clamp(10px,1.2vw,14px);padding:6px 12px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.28);cursor:grab;user-select:none;touch-action:none;rotate:calc((var(--i) - 3.5) * 4deg);animation:apung 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.5s)}
+.raksasa b:nth-of-type(3n){background:#FFD37A}
+@keyframes apung{50%{translate:0 -9px}}
+@media(max-width:700px){.raksasa{height:230px}.raksasa b{left:var(--mx);top:var(--my)}}
+.percik{position:fixed;width:11px;height:11px;pointer-events:none;z-index:80;border:2px solid;animation:percik .6s ease-out forwards}
+@keyframes percik{to{translate:var(--dx) var(--dy);rotate:220deg;opacity:0;scale:.4}}
 .muncul-scroll{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
 .muncul-scroll.tampil{opacity:1;transform:none}
 @media(max-width:700px){

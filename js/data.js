@@ -14,8 +14,7 @@ const DATA = {
   menu: [
     { id: 'beranda', label: 'Beranda' },
     { id: 'tentang', label: 'Tentang' },
-    { id: 'proyek', label: 'Proyek' },
-    { id: 'galeri', label: 'Galeri' },
+    { id: 'proyek', label: 'Karya' },
     { id: 'kontak', label: 'Kontak' }
   ],
   // **kata** = diberi warna stabilo
@@ -47,13 +46,20 @@ const DATA = {
       isi: [['Arduino / IoT', 'Lumayan'], ['Python', 'Dasar']] }
   ],
   tools: ['Photoshop', 'CorelDraw', 'Canva', 'Premiere Pro', 'CapCut', 'VS Code', 'Arduino IDE', 'GitHub'],
-  perjalanan: [
-    { jenis: 'Pendidikan', waktu: 'Lulus 2025', judul: 'SMK Negeri 1 Sintang', sub: 'Desain Komunikasi Visual', foto: 'assets/img/smk.webp',
-      poin: ['Belajar desain grafis, tipografi, ilustrasi, fotografi, videografi, dan editing.', 'Praktik membuat poster, logo, kemasan, konten media sosial, dan video pendek.'] },
-    { jenis: 'Pengalaman', waktu: '2 Juli - 15 November 2024', judul: 'PKL di Kompas TV Pontianak', sub: '5 bulan', foto: 'assets/img/pkl.webp',
-      poin: ['Operator kamera siaran langsung debat Pilkada Wali Kota Pontianak.', 'Liputan lapangan dan berita dadakan.', 'Mengedit dan mengunggah berita.'] },
-    { jenis: 'Pendidikan', waktu: '2025 - sekarang', judul: 'Universitas Tanjungpura', sub: 'Rekayasa Sistem Komputer, FMIPA', foto: 'assets/img/kampus.webp',
-      poin: ['Belajar pemrograman dan sistem tertanam.', 'Mendalami web development secara mandiri.'] }
+  // Dua kolom di bagian Tentang. "foto" boleh dikosongkan.
+  pendidikan: [
+    { waktu: '2025 - sekarang', judul: 'Universitas Tanjungpura', sub: 'Rekayasa Sistem Komputer, FMIPA', ket: 'Belajar pemrograman dan sistem tertanam, serta web development secara mandiri.', foto: 'assets/img/kampus.webp' },
+    { waktu: '2022 - 2025', judul: 'SMK Negeri 1 Sintang', sub: 'Desain Komunikasi Visual', ket: 'Desain grafis, tipografi, ilustrasi, fotografi, videografi, dan editing.', foto: 'assets/img/smk.webp' }
+  ],
+  pengalaman: [
+    { waktu: '2 Juli - 15 November 2024', judul: 'Kompas TV Pontianak', sub: 'Praktik Kerja Lapangan', ket: 'Operator kamera siaran langsung debat Pilkada Wali Kota Pontianak, liputan lapangan, dan penyuntingan berita.', foto: 'assets/img/pkl.webp' },
+    { waktu: 'Sekarang', judul: 'Himpunan Mahasiswa Rekayasa Sistem Komputer', sub: 'Staf Kaderisasi', ket: 'Membantu merancang pembinaan anggota baru dan mendampingi mahasiswa baru.' },
+    { waktu: '2026', judul: 'PKKMB SAMUDRA FMIPA Untan', sub: 'Staf Perlengkapan', ket: 'Menyiapkan, mendata, dan mendistribusikan perlengkapan.' },
+    { waktu: '2026', judul: 'BIOS', sub: 'Panitia Bidang Acara', ket: 'Menyusun rundown dan menjalankan rangkaian orientasi.' },
+    { waktu: '2026', judul: 'SCREEN 16 Untan', sub: 'Staf HPDD', ket: 'Membantu tugas bidang HPDD selama kegiatan.' },
+    { waktu: '2025', judul: 'SCREEN 15 Untan', sub: 'Staf Magang Acara', ket: 'Membantu persiapan dan kelancaran acara.' },
+    { waktu: '2023 - 2024', judul: 'OSIS SMKN 1 Sintang', sub: 'Wakil Ketua', ket: 'Mengoordinasikan kegiatan 17 Agustus, MPLS, dan panitia sekolah.' },
+    { waktu: '2022 - 2025', judul: 'Tim Dokumentasi SMKN 1 Sintang', sub: 'Anggota', ket: 'Memotret, merekam, dan menyunting acara resmi sekolah.' }
   ],
   // Proyek. Kosongkan demo/kode/unduh ('') untuk menyembunyikan tombolnya.
   proyek: [
@@ -132,14 +138,5 @@ const DATA = {
     {"foto": "assets/img/sertifikat/pkl.webp", "w": 1500, "h": 1061, "judul": "Sertifikat PKL Kompas TV Pontianak", "oleh": "PT Media Khatulistiwa Televisi · 15 November 2024", "teks": "Melaksanakan PKL pada 2 Juli sampai 15 November 2024."},
     {"foto": "assets/img/sertifikat/fotografer.webp", "w": 1099, "h": 1500, "judul": "Sertifikat Kompetensi Fotografer Junior", "oleh": "SMKN 1 Sintang & CV Trimediatama · 10 Maret 2025", "teks": "Uji Kompetensi Keahlian DKV dengan predikat Kompeten. Berlaku 3 tahun."},
     {"foto": "assets/img/sertifikat/green.webp", "w": 1099, "h": 1500, "judul": "Green Ambassador", "oleh": "Kementerian Lingkungan Hidup dan Kehutanan · 16 November 2023", "teks": "Ditetapkan sebagai Green Ambassador mewakili SMK Negeri 1 Sintang."}
-  ],
-  organisasi: [
-    ['Staf Kaderisasi', 'Himpunan Mahasiswa Rekayasa Sistem Komputer, Untan', 'Sekarang'],
-    ['Staf Perlengkapan', 'PKKMB SAMUDRA FMIPA Untan', '2026'],
-    ['Panitia Bidang Acara', 'BIOS (Bimbingan Orientasi Sistem Komputer)', '2026'],
-    ['Staf HPDD', 'SCREEN 16 Untan', '2026'],
-    ['Staf Magang Acara', 'SCREEN 15 Untan', '2025'],
-    ['Wakil Ketua', 'OSIS SMKN 1 Sintang', '2023 - 2024'],
-    ['Tim Dokumentasi', 'SMKN 1 Sintang', '2022 - 2025']
   ]
 };

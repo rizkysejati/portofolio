@@ -59,7 +59,7 @@ function popup(judul, isi) {
     b.classList.remove('ganti'); void b.offsetWidth; b.classList.add('ganti');
   }, 2200);
 
-  $('#kaki').innerHTML = `<strong>${DATA.nama}</strong><div class="tautan">${DATA.menu.map((m) => `<a href="#${m.id}">${m.label}</a>`).join('')}</div>
+  $('#kaki').innerHTML = `<div class="raksasa" aria-hidden="true"><span>rizky sejati</span>${DATA.tools.map((x, i) => `<b style="--i:${i};--x:${4 + i * 12}%;--y:${i % 2 ? 8 : 40}%;--mx:${[5, 37, 68][i % 3]}%;--my:${7 + Math.floor(i / 3) * 21}%">${x}</b>`).join('')}</div><strong>${DATA.nama}</strong><div class="tautan">${DATA.menu.map((m) => `<a href="#${m.id}">${m.label}</a>`).join('')}</div>
     ${sosialHTML()}<p>© ${new Date().getFullYear()} ${DATA.nama}</p><a class="tombol" href="#beranda">Kembali ke atas</a>`;
 
   const tombol = $('#tombolTema');

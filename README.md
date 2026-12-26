@@ -1,5 +1,5 @@
 # Portofolio Rizky Dwi Karunia Sejati
-HTML, CSS, dan JavaScript biasa. Versi saat ini: **v5**.
+HTML, CSS, dan JavaScript biasa. Versi saat ini: **v6**.
 
 ## Struktur
 - `index.html`
@@ -12,4 +12,4 @@ HTML, CSS, dan JavaScript biasa. Versi saat ini: **v5**.
 Buka `index.html` di browser, atau pakai Live Server di VS Code.
 
 ## Rencana
-Berikutnya: v6 pencarian/SEO/404; v7 opsional (admin/Supabase).
+Berikutnya: v7 pencarian/SEO/404; v7 opsional (admin/Supabase).
