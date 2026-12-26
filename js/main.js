@@ -18,6 +18,8 @@ const ikon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 const sosialHTML = () => '<div class="sosial">' + Object.entries(DATA.sosial).filter(([, u]) => u)
   .map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${ikon(n)}</a>`).join('') + '</div>';
 
+const warnai = (t) => t.replace(/\*\*(.+?)\*\*/g, '<em class="sorot">$1</em>');
+
 function popup(judul, isi) {
   $('#popupJudul').textContent = judul;
   $('#popupIsi').textContent = isi;
@@ -42,7 +44,7 @@ function popup(judul, isi) {
   foto.src = CONFIG.fotoHero;
   foto.alt = CONFIG.altFotoHero;
 
-  $('#info').innerHTML = `<div><p class="nama">${DATA.nama}</p><p class="tagline">${DATA.tagline}</p></div>
+  $('#info').innerHTML = `<div class="plakat"><p class="nama"><span>${DATA.nama.split(' ').slice(0, 2).join(' ')}</span> <span>${DATA.nama.split(' ').slice(2).join(' ')}</span></p><p class="peran"><b id="peran">${DATA.peran[0]}</b></p><p class="tagline">${DATA.tagline}</p></div>
     <div class="aksi"><div class="tombols"><a class="tombol utama" href="#proyek">Lihat karya</a><button class="tombol" type="button" id="unduhCV">Unduh CV</button></div>${sosialHTML()}</div>`;
   $('#unduhCV').addEventListener('click', () => {
     if (!CONFIG.fileCV) return popup('CV belum tersedia', 'CV sedang disiapkan. Silakan cek lagi nanti.');
@@ -50,8 +52,15 @@ function popup(judul, isi) {
     a.click();
   });
 
+  let noPeran = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    const b = $('#peran');
+    b.textContent = DATA.peran[++noPeran % DATA.peran.length];
+    b.classList.remove('ganti'); void b.offsetWidth; b.classList.add('ganti');
+  }, 2200);
+
   for (const [id, s] of Object.entries(DATA.segera)) {
-    $('#' + id).innerHTML = `<h2 class="muncul-scroll">${s.judul}</h2><p class="muncul-scroll">${s.teks}</p>
+    $('#' + id).innerHTML = `<h2 class="muncul-scroll">${warnai(s.judul)}</h2><p class="muncul-scroll">${s.teks}</p>
       <span class="label muncul-scroll">Versi lengkap di ${s.versi}</span>${id === 'kontak' ? sosialHTML() : ''}`;
   }
 

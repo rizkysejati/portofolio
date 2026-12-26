@@ -14,11 +14,19 @@ Jaga tanda kutip dan koma.
 - Pose menghadap depan, kepala/bahu/siku tidak terpotong.
 - Cahaya merata dan latar kontras. Hapus latar (Canva atau remove.bg), cek tepi rambut di atas warna gelap.
 
-## Tentang, skill, dan perjalanan (js/data.js)
-- `tentang`: cerita, angka statistik, proyek unggulan, dan `foto`.
-- `skill`: empat modul papan sirkuit (jumlahnya tetap 4). Level ditulis dengan kata.
+## Tentang, meja kerja, dan perjalanan (js/data.js)
+- `tentang`: cerita, angka statistik, `foto`. Apit kata dengan `**` supaya berwarna.
+- `peran`: tulisan yang berganti di bawah nama.
+- `skill`: empat alat di meja (jumlahnya tetap 4). Level ditulis dengan kata.
 - `tools`: tulisan berjalan.
-- `perjalanan`: klip timeline. `mulai`/`selesai` memakai tahun desimal (2024.5 = pertengahan 2024).
+- `perjalanan`: frame rol film, urut dari yang paling lama. `jenis`: 'Pendidikan' atau 'Pengalaman'.
+
+## Ganti foto alat dengan fotomu sendiri
+1. Foto satu alat per gambar, latar polos, cahaya terang.
+2. Simpan di `assets/img/alat/`, misalnya `kamera.webp`.
+3. Di `skill`, isi `gambar: 'assets/img/alat/kamera.webp'` dan hapus baris `kredit`-nya.
+
+Selama masih memakai foto Wikimedia, kreditnya jangan dihapus (syarat lisensi).
 
 ## Proyek
 Edit `proyek` di js/data.js. Gambar: assets/img/proyek/<id>.webp (nama sama dengan id). Tambah proyek = salin satu blok, ganti id. Peran tim bisa diisi lewat `peran`.

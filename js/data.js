@@ -18,31 +18,41 @@ const DATA = {
     { id: 'galeri', label: 'Galeri' },
     { id: 'kontak', label: 'Kontak' }
   ],
+  // **kata** = diberi warna stabilo
   tentang: {
-    judul: 'Tentang saya',
+    judul: 'Tentang **saya**',
     foto: 'assets/img/profil.webp',
     cerita: [
-      'Saya mahasiswa Rekayasa Sistem Komputer di FMIPA Universitas Tanjungpura, tinggal di Pontianak. Saat ini sedang belajar menjadi web developer, dari HTML, CSS, dan JavaScript sampai proyek kecil yang terhubung dengan perangkat keras.',
-      'Di luar kuliah saya memotret. Latar belakang DKV dan pengalaman di televisi berita membuat saya terbiasa melihat detail, bekerja cepat, dan bercerita lewat gambar.'
+      'Saya mahasiswa **Rekayasa Sistem Komputer** di FMIPA Universitas Tanjungpura, tinggal di Pontianak. Saat ini sedang belajar menjadi **web developer**, dari HTML, CSS, dan JavaScript sampai proyek kecil yang terhubung dengan perangkat keras.',
+      'Di luar kuliah saya **memotret**. Latar belakang DKV dan pengalaman di televisi berita membuat saya terbiasa melihat detail, bekerja cepat, dan bercerita lewat gambar.'
     ],
-    statistik: [[5, 'bulan PKL di Kompas TV'], [6, 'website sudah online'], [4, 'bidang yang digeluti']],
-    proyekUnggulan: { nama: 'KOPIAH', teks: 'Landing page startup kopi mahasiswa', demo: 'https://kopiahptk.vercel.app/', kode: 'https://github.com/rizkysejati/website-kopiah' }
+    statistik: [[5, 'bulan PKL di Kompas TV'], [6, 'website sudah online'], [4, 'bidang yang digeluti']]
   },
+  // Berganti-ganti di bawah namamu (hero)
+  peran: ['Fotografer', 'Videografer', 'Belajar web', 'Belajar IoT'],
+  // Meja kerja. Ganti "gambar" dengan foto alatmu sendiri, mis. 'assets/img/alat/kamera.webp' (hapus juga kreditnya).
   // Level memakai kata, bukan persen. Sesuaikan dengan kemampuanmu.
   skill: [
-    { nama: 'Foto & video', isi: [['Fotografi', 'Terbiasa'], ['Videografi', 'Terbiasa'], ['Kamera siaran langsung', 'Pengalaman PKL'], ['Editing berita', 'Pengalaman PKL']] },
-    { nama: 'Desain', isi: [['Desain grafis', 'Latar DKV'], ['Tipografi dan ilustrasi', 'Latar DKV']] },
-    { nama: 'Web', isi: [['HTML, CSS, JavaScript', 'Sedang belajar'], ['Git dan GitHub', 'Sedang belajar']] },
-    { nama: 'IoT & kode', isi: [['Arduino / IoT', 'Lumayan'], ['Python', 'Dasar']] }
+    { nama: 'Foto & video', alat: 'Kamera', gambar: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nikon_D3000_DSLR_by_Davit_Sharyan_(adjusted).jpg?width=500',
+      kredit: ['Davit.Sharyan, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Nikon_D3000_DSLR_by_Davit_Sharyan_(adjusted).jpg'],
+      isi: [['Fotografi', 'Terbiasa'], ['Videografi', 'Terbiasa'], ['Kamera siaran langsung', 'Pengalaman PKL'], ['Editing berita', 'Pengalaman PKL']] },
+    { nama: 'Desain', alat: 'Pen tablet', gambar: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wacom_Intuos4_Pen_Tablet.jpg?width=500',
+      kredit: ['Joe Ravi, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Wacom_Intuos4_Pen_Tablet.jpg'],
+      isi: [['Desain grafis', 'Latar DKV'], ['Tipografi dan ilustrasi', 'Latar DKV']] },
+    { nama: 'Web', alat: 'Laptop', gambar: 'https://commons.wikimedia.org/wiki/Special:FilePath/MacBook_Pro.jpg?width=500',
+      kredit: ['Jarkko Laine, CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:MacBook_Pro.jpg'],
+      isi: [['HTML, CSS, JavaScript', 'Sedang belajar'], ['Git dan GitHub', 'Sedang belajar']] },
+    { nama: 'IoT & kode', alat: 'Arduino', gambar: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arduino_Uno_-_R3.jpg?width=500',
+      kredit: ['SparkFun Electronics, CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg'],
+      isi: [['Arduino / IoT', 'Lumayan'], ['Python', 'Dasar']] }
   ],
   tools: ['Figma', 'Photoshop', 'Lightroom', 'Premiere Pro', 'Canva', 'VS Code', 'Arduino IDE', 'GitHub'], // cek lagi, hapus yang tidak kamu pakai
-  // mulai/selesai = posisi klip di timeline (tahun desimal)
   perjalanan: [
-    { klip: 'DKV', mulai: 2022.5, selesai: 2025.4, waktu: 'Lulus 2025', judul: 'SMK Negeri 1 Sintang', sub: 'Desain Komunikasi Visual', foto: 'assets/img/smk.webp',
+    { jenis: 'Pendidikan', waktu: 'Lulus 2025', judul: 'SMK Negeri 1 Sintang', sub: 'Desain Komunikasi Visual', foto: 'assets/img/smk.webp',
       poin: ['Belajar desain grafis, tipografi, ilustrasi, fotografi, videografi, dan editing.', 'Praktik membuat poster, logo, kemasan, konten media sosial, dan video pendek.'] },
-    { klip: 'PKL', mulai: 2024.5, selesai: 2024.92, waktu: 'Juli - November 2024', judul: 'PKL di Kompas TV Pontianak', sub: '5 bulan', foto: 'assets/img/pkl.webp',
+    { jenis: 'Pengalaman', waktu: 'Juli - November 2024', judul: 'PKL di Kompas TV Pontianak', sub: '5 bulan', foto: 'assets/img/pkl.webp',
       poin: ['Kameramen siaran langsung.', 'Liputan lapangan dan berita dadakan.', 'Mengedit dan mengunggah berita.'] },
-    { klip: 'UNTAN', mulai: 2025.6, selesai: 2027, waktu: '2025 - sekarang', judul: 'Universitas Tanjungpura', sub: 'Rekayasa Sistem Komputer, FMIPA', foto: 'assets/img/kampus.webp',
+    { jenis: 'Pendidikan', waktu: '2025 - sekarang', judul: 'Universitas Tanjungpura', sub: 'Rekayasa Sistem Komputer, FMIPA', foto: 'assets/img/kampus.webp',
       poin: ['Belajar pemrograman dan sistem tertanam.', 'Mendalami web development secara mandiri.'] }
   ],
   // Proyek. Kosongkan demo/kode/unduh ('') untuk menyembunyikan tombolnya.
@@ -78,7 +88,7 @@ const DATA = {
   ],
   // Isi sementara, diganti bagian asli pada versi berikutnya.
   segera: {
-    galeri: { judul: 'Galeri', teks: 'Galeri foto, video, dan desain.', versi: 'v4' },
-    kontak: { judul: 'Kontak', teks: 'Untuk sementara, hubungi saya lewat tautan berikut.', versi: 'v5' }
+    galeri: { judul: '**Galeri**', teks: 'Galeri foto, video, dan desain.', versi: 'v5' },
+    kontak: { judul: '**Kontak**', teks: 'Untuk sementara, hubungi saya lewat tautan berikut.', versi: 'v5' }
   }
 };

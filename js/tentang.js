@@ -1,54 +1,73 @@
-// Tentang (viewfinder), papan sirkuit skill, marquee, dan timeline ala editor video.
+// Tentang (kamera hidup), meja kerja skill, marquee, dan perjalanan ala rol film.
 (function () {
   const t = DATA.tentang, diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const p = t.proyekUnggulan;
+  const hover = matchMedia('(hover: hover)').matches;
+
   $('#tentang').innerHTML = `
   <div class="profil">
-    <figure class="vf muncul-scroll">
-      <div class="vf-layar"><img src="${t.foto}" alt="Foto ${DATA.nama} duduk" loading="lazy">
-        <i class="sudut"></i><i class="fokus"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span><span class="kilat" id="kilat"></span></div>
-      <figcaption><span>ISO 200 · f/2.8 · 1/250</span><button type="button" id="jepret">Jepret</button></figcaption>
-    </figure>
+    <div class="kamera muncul-scroll">
+      <figure class="vf" id="vf">
+        <div class="vf-layar"><img src="${t.foto}" alt="Foto ${DATA.nama} duduk" loading="lazy">
+          <i class="sudut"></i><i class="sapu"></i><i class="fokus"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span>
+          <span class="histo" aria-hidden="true">${'<i></i>'.repeat(14)}</span><span class="kilat" id="kilat"></span></div>
+        <figcaption><span>ISO 200 · f/2.8 · 1/250</span><button type="button" id="jepret">Jepret</button></figcaption>
+      </figure>
+      <span class="apung a1" aria-hidden="true">f/2.8</span><span class="apung a2" aria-hidden="true">50mm</span>
+      <div class="hasil" id="hasil" aria-live="polite"></div>
+    </div>
     <div class="cerita muncul-scroll">
-      <h2>${t.judul}</h2>${t.cerita.map((c) => `<p>${c}</p>`).join('')}
+      <h2>${warnai(t.judul)}</h2>${t.cerita.map((c) => `<p>${warnai(c)}</p>`).join('')}
       <ul class="angka">${t.statistik.map(([n, l]) => `<li><b data-ke="${n}">${n}</b><span>${l}</span></li>`).join('')}</ul>
-      <p class="unggulan">Proyek online: <strong>${p.nama}</strong>, ${p.teks.toLowerCase()}. <a href="${p.demo}" target="_blank" rel="noopener">Lihat</a> · <a href="${p.kode}" target="_blank" rel="noopener">Kode</a></p>
+      <a class="tombol utama" href="#proyek">Lihat proyek →</a>
     </div>
   </div>
 
-  <h3 class="sub muncul-scroll">Papan skill</h3>
-  <p class="muncul-scroll">Pilih modul untuk menyalakan jalurnya.</p>
-  <div class="papan muncul-scroll">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      ${['M50 50H32V17H18', 'M50 50H68V17H82', 'M50 50H32V83H18', 'M50 50H68V83H82'].map((d) => `<path class="jalur" d="${d}"/>`).join('')}
-    </svg>
-    <span class="chip-inti">RDKS</span>
-    ${DATA.skill.map((s, i) => `<button type="button" class="modul m${i}" data-i="${i}" aria-pressed="false">${s.nama}</button>`).join('')}
+  <h3 class="sub muncul-scroll">Meja <em class="sorot">kerja</em></h3>
+  <p class="muncul-scroll">Pilih alat di meja, lihat apa yang saya kerjakan dengannya.</p>
+  <div class="meja muncul-scroll">
+    ${DATA.skill.map((s, i) => `<button type="button" class="alat a-${i}" data-i="${i}" aria-pressed="false">
+      <span class="cetak"><img src="${s.gambar}" alt="${s.alat}" loading="lazy" referrerpolicy="no-referrer"></span>
+      <strong>${s.nama}</strong></button>`).join('')}
   </div>
   <ul class="isi-modul" id="isiModul" aria-live="polite"></ul>
+  <p class="kredit">${DATA.skill.filter((s) => s.kredit).length ? 'Foto alat dari Wikimedia Commons: ' : ''}${DATA.skill.filter((s) => s.kredit).map((s) => `<a href="${s.kredit[1]}" target="_blank" rel="noopener">${s.alat} (${s.kredit[0]})</a>`).join(' · ')}</p>
 
   <div class="marquee" aria-label="Tools: ${DATA.tools.join(', ')}">
     <div aria-hidden="true">${[...DATA.tools, ...DATA.tools].map((x) => `<span>${x}</span>`).join('')}</div>
   </div>
 
-  <h3 class="sub muncul-scroll">Perjalanan</h3>
-  <p class="muncul-scroll">Geser playhead atau pilih klipnya, seperti di editor video.</p>
-  <div class="editor muncul-scroll">
-    <div class="monitor"><div class="layar"><span class="buram"></span><img id="mFoto" alt=""></div>
-      <div class="info-klip" aria-live="polite"><small id="mWaktu"></small><h4 id="mJudul"></h4><p id="mSub"></p><ul id="mPoin"></ul></div></div>
-    <div class="kendali"><button type="button" id="putar">Putar</button><span id="posisi"></span></div>
-    <div class="lintasan">
-      <div class="penggaris" aria-hidden="true"></div>
-      <div class="trek" id="trek"></div>
-      <span class="kepala" id="kepala" aria-hidden="true"></span>
-      <input type="range" id="geser" step="0.01" aria-label="Posisi waktu di timeline">
-    </div>
-  </div>`;
+  <h3 class="sub muncul-scroll">Perjalanan <em class="sorot">saya</em></h3>
+  <p class="muncul-scroll">Gulir ke bawah, tiap frame tercetak satu per satu.</p>
+  <ol class="rol" id="rol">
+    <li class="benang" aria-hidden="true"><i id="isiBenang"></i></li>
+    ${DATA.perjalanan.map((d, i) => `<li class="babak ${d.jenis.toLowerCase()}">
+      <span class="nomor" aria-hidden="true">${i + 1}</span>
+      <figure class="film"><div class="layar"><span class="buram" style="background-image:url(${d.foto})"></span><img src="${d.foto}" alt="${d.judul}" loading="lazy"></div></figure>
+      <div class="catatan"><span class="jenis">${d.jenis}</span><small>${d.waktu}</small><h4>${d.judul}</h4><p>${d.sub}</p><ul>${d.poin.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+    </li>`).join('')}
+  </ol>`;
 
-  // Viewfinder
+  // Kamera: waktu rekam, miring mengikuti kursor, jepret jadi polaroid
   let detik = 0;
   if (!diam) setInterval(() => { detik++; $('#tc').textContent = [detik / 3600, detik / 60 % 60, detik % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':'); }, 1000);
-  $('#jepret').addEventListener('click', () => { const k = $('#kilat'); k.classList.remove('nyala'); void k.offsetWidth; k.classList.add('nyala'); });
+  const vf = $('#vf');
+  if (hover && !diam) {
+    vf.addEventListener('pointermove', (e) => {
+      const r = vf.getBoundingClientRect();
+      vf.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 10}deg) rotateX(${-((e.clientY - r.top) / r.height - 0.5) * 8}deg)`;
+    });
+    vf.addEventListener('pointerleave', () => { vf.style.transform = ''; });
+  }
+  let jumlah = 0;
+  $('#jepret').addEventListener('click', () => {
+    const k = $('#kilat'); k.classList.remove('nyala'); void k.offsetWidth; k.classList.add('nyala');
+    const p = document.createElement('figure');
+    p.className = 'polaroid';
+    p.style.setProperty('--miring', `${(jumlah % 3 - 1) * 9}deg`);
+    p.innerHTML = `<img src="${t.foto}" alt="Hasil jepretan ${jumlah + 1}"><figcaption>Jepretan #${++jumlah}</figcaption>`;
+    $('#hasil').append(p);
+    if ($('#hasil').children.length > 3) $('#hasil').firstElementChild.remove();
+  });
 
   // Angka naik
   const hitung = new IntersectionObserver((d) => d.forEach((x) => {
@@ -56,62 +75,30 @@
     hitung.unobserve(x.target);
     const el = x.target, ke = +el.dataset.ke, awal = performance.now();
     if (diam) return;
-    const langkah = (w) => { const f = Math.min(1, (w - awal) / 900); el.textContent = Math.round(ke * f); if (f < 1) requestAnimationFrame(langkah); };
+    const langkah = (w) => { const f = Math.max(0, Math.min(1, (w - awal) / 900)); el.textContent = Math.round(ke * f); if (f < 1) requestAnimationFrame(langkah); };
     requestAnimationFrame(langkah);
   }), { threshold: 1 });
   document.querySelectorAll('.angka b').forEach((b) => hitung.observe(b));
 
-  // Papan skill
-  const modul = [...document.querySelectorAll('.modul')], jalur = [...document.querySelectorAll('.jalur')];
-  function nyala(i) {
-    modul.forEach((m, n) => m.setAttribute('aria-pressed', n === i));
-    jalur.forEach((j, n) => j.classList.toggle('nyala', n === i));
-    $('#isiModul').innerHTML = DATA.skill[i].isi.map(([n, l]) => `<li><span>${n}</span><em>${l}</em></li>`).join('');
+  // Meja kerja
+  const alat = [...document.querySelectorAll('.alat')];
+  function pilih(i) {
+    alat.forEach((a, n) => a.setAttribute('aria-pressed', n === i));
+    $('#isiModul').innerHTML = DATA.skill[i].isi.map(([n, l], u) => `<li style="animation-delay:${u * 70}ms"><span>${n}</span><em>${l}</em></li>`).join('');
   }
-  modul.forEach((m) => m.addEventListener('click', () => nyala(+m.dataset.i)));
-  nyala(0);
+  alat.forEach((a) => a.addEventListener('click', () => pilih(+a.dataset.i)));
+  // Kalau foto alat gagal dimuat, tampilkan namanya saja.
+  alat.forEach((a) => { const g = a.querySelector('img'); g.addEventListener('error', () => { g.parentElement.textContent = DATA.skill[+a.dataset.i].alat; }); });
+  pilih(0);
 
-  // Timeline
-  const data = DATA.perjalanan, geser = $('#geser');
-  const awal = Math.floor(Math.min(...data.map((d) => d.mulai))), akhir = Math.ceil(Math.max(...data.map((d) => d.selesai)));
-  const persen = (v) => (v - awal) / (akhir - awal) * 100;
-  geser.min = awal; geser.max = akhir;
-  document.querySelector('.penggaris').innerHTML = Array.from({ length: akhir - awal }, (_, i) => `<span>${awal + i}</span>`).join('');
-  $('#trek').innerHTML = data.map((d, i) => `<div class="baris-trek"><button type="button" class="klip k${i}" data-i="${i}" style="left:${persen(d.mulai)}%;width:${persen(d.selesai) - persen(d.mulai)}%">${d.klip}</button></div>`).join('');
-  const klip = [...document.querySelectorAll('.klip')];
-  let aktif = -1;
-  function tampil(i) {
-    if (i === aktif) return;
-    aktif = i;
-    const d = data[i];
-    klip.forEach((k, n) => k.classList.toggle('aktif', n === i));
-    $('#mFoto').src = d.foto; $('#mFoto').alt = d.judul;
-    document.querySelector('.buram').style.backgroundImage = `url(${d.foto})`;
-    $('#mWaktu').textContent = d.waktu; $('#mJudul').textContent = d.judul; $('#mSub').textContent = d.sub;
-    $('#mPoin').innerHTML = d.poin.map((x) => `<li>${x}</li>`).join('');
+  // Rol film
+  const babak = [...document.querySelectorAll('.babak')];
+  const cuci = new IntersectionObserver((d) => d.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('tercetak'); cuci.unobserve(x.target); } }), { threshold: 0.3 });
+  babak.forEach((b) => cuci.observe(b));
+  function benang() {
+    const r = $('#rol').getBoundingClientRect();
+    $('#isiBenang').style.transform = `scaleY(${Math.max(0, Math.min(1, (innerHeight * 0.65 - r.top) / r.height))})`;
   }
-  function ke(v) {
-    geser.value = v;
-    $('#kepala').style.left = persen(v) + '%';
-    $('#posisi').textContent = Math.floor(Math.min(v, akhir - 0.01));
-    // klip yang mulai paling akhir menang bila bertumpuk (PKL di dalam masa SMK)
-    let i = -1;
-    data.forEach((d, n) => { if (v >= d.mulai && v <= d.selesai) i = n; });
-    if (i >= 0) tampil(i);
-  }
-  let jalan = 0, lalu = 0;
-  function henti() { cancelAnimationFrame(jalan); jalan = 0; $('#putar').textContent = 'Putar'; }
-  function main(w) {
-    const v = +geser.value + (lalu ? (w - lalu) / 2200 : 0); lalu = w;
-    ke(Math.min(v, akhir));
-    if (v < akhir) jalan = requestAnimationFrame(main); else henti();
-  }
-  $('#putar').addEventListener('click', () => {
-    if (jalan) return henti();
-    if (+geser.value >= akhir - 0.05) ke(data[0].mulai);
-    lalu = 0; $('#putar').textContent = 'Jeda'; jalan = requestAnimationFrame(main);
-  });
-  geser.addEventListener('input', () => { henti(); ke(+geser.value); });
-  klip.forEach((k) => k.addEventListener('click', () => { henti(); const d = data[+k.dataset.i]; ke((d.mulai + d.selesai) / 2); tampil(+k.dataset.i); }));
-  ke((data[0].mulai + data[1].mulai) / 2);
+  addEventListener('scroll', benang, { passive: true });
+  benang();
 })();

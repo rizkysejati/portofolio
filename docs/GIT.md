@@ -1,3 +1,4 @@
 - v1: kerangka, navbar kaca + maskot Piko, hero parallax, mode gelap, loader, footer
 - v2: viewfinder, papan sirkuit skill, marquee tools, timeline ala editor video, data asli, judul hero selalu terlihat
 - v3: 7 proyek dengan filter, tilt kartu, halaman detail pages/proyek.html
+- v4: palet Senja terang/gelap, latar kisi titik fokus, plakat nama, kamera hidup, meja kerja, perjalanan rol film
