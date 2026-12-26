@@ -4,3 +4,4 @@
 - v4: palet Senja terang/gelap, latar kisi titik fokus, plakat nama, kamera hidup, meja kerja, perjalanan rol film
 - v5: galeri 39 foto + lightbox, sertifikat, organisasi, kontak via WhatsApp, CV
 - v6: Karya dengan tab (proyek, sertifikat, galeri), dua kolom pendidikan & pengalaman, percikan klik, footer stiker
+v7: palet tinta & bata, linimasa tersambung, karya jalan otomatis, teks bergerak, footer satu blok

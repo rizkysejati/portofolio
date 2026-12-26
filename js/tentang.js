@@ -1,7 +1,12 @@
-// Tentang (kamera hidup), meja kerja skill, marquee, dan perjalanan ala rol film.
+// Tentang (kamera hidup), meja kerja skill, marquee, dan linimasa pendidikan & pengalaman.
 (function () {
   const t = DATA.tentang, diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hover = matchMedia('(hover: hover)').matches;
+
+  const huruf = (teks) => teks.split(' ').map((k) => `<span class="kata">${[...k].map((h) => `<i>${h}</i>`).join('')}</span>`).join(' ');
+  const akhir = (w) => /sekarang/i.test(w) ? 9999 : Math.max(...w.match(/\d{4}/g).map(Number));
+  const linimasa = [...DATA.pendidikan.map((d) => ({ ...d, jenis: 'Pendidikan' })), ...DATA.pengalaman.map((d) => ({ ...d, jenis: 'Pengalaman' }))]
+    .sort((a, b) => akhir(b.waktu) - akhir(a.waktu));
 
   $('#tentang').innerHTML = `
   <div class="profil">
@@ -16,9 +21,9 @@
       <div class="hasil" id="hasil" aria-live="polite"></div>
     </div>
     <div class="cerita muncul-scroll">
-      <h2 class="sapa" aria-label="Halo, saya Rizky">${['Halo,', 'saya', 'Rizky'].map((k, a) => `<span class="kata" aria-hidden="true">${[...k].map((h, i) => `<i style="--w:${(a * 2 + i) % 4}">${h}</i>`).join('')}</span>`).join(' ')}</h2>${t.cerita.map((c) => `<p>${warnai(c)}</p>`).join('')}
+      <h2 class="sapa goyang" aria-label="Halo, saya Rizky"><span class="kecil" aria-hidden="true">${huruf('Halo, saya')}</span><span class="besar" aria-hidden="true">${huruf('Rizky')}</span></h2>${t.cerita.map((c) => `<p>${warnai(c)}</p>`).join('')}
       <ul class="angka">${t.statistik.map(([n, l]) => `<li><b data-ke="${n}">${n}</b><span>${l}</span></li>`).join('')}</ul>
-      <div class="tombol-lari"><a class="lari" href="#proyek"><span>Lihat karya →</span></a><a class="lari" href="${CONFIG.fileCV}" download><span>Unduh CV</span></a></div>
+      <div class="tombol-baris"><a class="aksi-utama" href="#proyek">Lihat karya →</a><a class="aksi-garis" href="${CONFIG.fileCV}" download>Unduh CV</a></div>
     </div>
   </div>
 
@@ -36,14 +41,12 @@
     <div aria-hidden="true">${[...DATA.tools, ...DATA.tools].map((x) => `<span>${x}</span>`).join('')}</div>
   </div>
 
-  <div class="dua">
-    ${[['Pendidikan', DATA.pendidikan], ['Pengalaman', DATA.pengalaman]].map(([nama, daftar]) => `<section class="kolom muncul-scroll">
-      <h3>${nama} <small>${daftar.length}</small></h3>
-      <ol class="gulir" tabindex="0" aria-label="${nama}">${daftar.map((d, i) => `<li class="butir${i ? '' : ' aktif'}">
-        <span class="titik" aria-hidden="true">${i + 1}</span>
-        <div><time>${d.waktu}</time><h4>${d.judul}</h4><p class="peranan">${d.sub}</p>
-          <div class="rinci"><div>${d.foto ? `<img src="${d.foto}" alt="${d.judul}" loading="lazy">` : ''}<p>${d.ket}</p></div></div></div></li>`).join('')}</ol>
-    </section>`).join('')}
+  <div class="jalur muncul-scroll">
+    <h3 class="sub">Pendidikan &amp; <em class="sorot">pengalaman</em></h3>
+    <ol class="gulir" id="jalur" tabindex="0" aria-label="Pendidikan dan pengalaman">${linimasa.map((d, i) => `<li class="butir ${i % 2 ? 'kanan' : 'kiri'}${i ? '' : ' aktif'}">
+      <span class="titik" aria-hidden="true"></span>
+      <div class="isi"><small class="jenis">${d.jenis}</small><time>${d.waktu}</time><h4>${d.judul}</h4><p class="peranan">${d.sub}</p>
+        <div class="rinci"><div>${d.foto ? `<img src="${d.foto}" alt="${d.judul}" loading="lazy">` : ''}<p>${d.ket}</p></div></div></div></li>`).join('')}</ol>
   </div>`;
 
   // Kamera: waktu rekam, miring mengikuti kursor, jepret jadi polaroid
@@ -90,14 +93,22 @@
   alat.forEach((a) => { const g = a.querySelector('img'); g.addEventListener('error', () => { g.parentElement.textContent = DATA.skill[+a.dataset.i].alat; }); });
   pilih(0);
 
-  // Pendidikan & pengalaman: yang aktif mengikuti gulir di dalam kotak, sorot, atau klik
-  document.querySelectorAll('.gulir').forEach((g) => {
-    const butir = [...g.children];
-    const aktif = (b) => butir.forEach((x) => x.classList.toggle('aktif', x === b));
-    g.addEventListener('scroll', () => {
-      const sisa = g.scrollHeight - g.clientHeight;
-      if (sisa > 0) aktif(butir[Math.round(g.scrollTop / sisa * (butir.length - 1))]);
-    }, { passive: true });
-    butir.forEach((b) => { b.addEventListener('click', () => aktif(b)); if (hover) b.addEventListener('pointerenter', () => aktif(b)); });
-  });
+  // Linimasa: jalan sendiri, bisa digulir dengan mouse, berhenti saat disorot
+  const jalur = $('#jalur'), butir = [...jalur.children];
+  let kini = 0, tahan = false, otomatis = false, jeda;
+  const aktif = (n) => { kini = n; butir.forEach((x, i) => x.classList.toggle('aktif', i === n)); };
+  const keTengah = (n) => { otomatis = true; aktif(n); jalur.scrollTo({ top: butir[n].offsetTop - jalur.clientHeight * 0.28, behavior: 'smooth' }); clearTimeout(jeda); jeda = setTimeout(() => { otomatis = false; }, 900); };
+  jalur.addEventListener('scroll', () => {
+    if (otomatis) return;
+    const sisa = jalur.scrollHeight - jalur.clientHeight;
+    if (sisa > 0) aktif(Math.min(butir.length - 1, Math.round(jalur.scrollTop / sisa * (butir.length - 1))));
+  }, { passive: true });
+  jalur.addEventListener('pointerenter', () => { tahan = true; });
+  jalur.addEventListener('pointerleave', () => { tahan = false; });
+  jalur.addEventListener('focusin', () => { tahan = true; });
+  jalur.addEventListener('focusout', () => { tahan = false; });
+  butir.forEach((b, i) => { b.addEventListener('click', () => aktif(i)); if (hover) b.addEventListener('pointerenter', () => aktif(i)); });
+  let tampak = false;
+  new IntersectionObserver(([x]) => { tampak = x.isIntersecting; }, { threshold: 0.6 }).observe(jalur);
+  if (!diam) setInterval(() => { if (tampak && !tahan) keTengah((kini + 1) % butir.length); }, 3000);
 })();

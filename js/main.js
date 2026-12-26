@@ -59,8 +59,9 @@ function popup(judul, isi) {
     b.classList.remove('ganti'); void b.offsetWidth; b.classList.add('ganti');
   }, 2200);
 
-  $('#kaki').innerHTML = `<div class="raksasa" aria-hidden="true"><span>rizky sejati</span>${DATA.tools.map((x, i) => `<b style="--i:${i};--x:${4 + i * 12}%;--y:${i % 2 ? 8 : 40}%;--mx:${[5, 37, 68][i % 3]}%;--my:${7 + Math.floor(i / 3) * 21}%">${x}</b>`).join('')}</div><strong>${DATA.nama}</strong><div class="tautan">${DATA.menu.map((m) => `<a href="#${m.id}">${m.label}</a>`).join('')}</div>
-    ${sosialHTML()}<p>© ${new Date().getFullYear()} ${DATA.nama}</p><a class="tombol" href="#beranda">Kembali ke atas</a>`;
+  $('#kaki').innerHTML = `<div class="kaki-atas"><div><strong>${DATA.nama}</strong><p>© ${new Date().getFullYear()} · Pontianak</p></div>
+    <div class="tautan">${DATA.menu.map((m) => `<a href="#${m.id}">${m.label}</a>`).join('')}</div>${sosialHTML()}<a class="ke-atas" href="#beranda">Ke atas ↑</a></div>
+    <div class="raksasa goyang" aria-hidden="true">${['rizky', 'sejati'].map((k) => `<span class="kata">${[...k].map((h) => `<i>${h}</i>`).join('')}</span>`).join(' ')}</div>`;
 
   const tombol = $('#tombolTema');
   const akar = document.documentElement;

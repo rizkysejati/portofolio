@@ -3,20 +3,24 @@
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../assets/fonts/poppins-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(../assets/fonts/unbounded-latin-800-normal.woff2) format('woff2')}
 :root{
-  --langit1:#3F6FC4;--langit2:#8C9BD6;--ufuk:#FFB7A8;--malam:#0A0E23;
-  --aksen:#2F63E8;--aksen-teks:#2350C4;--sorot:#C93366;--stabilo:#FFD37A;--pipi:#FF9DB8;
-  --latar:#FFF4EA;--latar2:rgba(255,214,222,.45);--teks:#1B2142;--teks2:#4F5574;--kartu:#FFFFFF;--garis:#F0D9D2;--titik:27,33,66;
+  --langit1:#B9C3CC;--langit2:#DCD3C6;--ufuk:#F0C7A0;--malam:#101114;
+  --aksen:#C2561F;--aksen-teks:#A84612;--sorot:#A84612;--stabilo:rgba(194,86,31,.2);--pipi:#F0A56B;
+  --latar:#F5F2EC;--latar2:rgba(26,27,31,.035);--teks:#1A1B1F;--teks2:#55534D;--kartu:#FFFFFF;--garis:#E2DDD2;--titik:27,33,66;
 }
-[data-tema="gelap"]{--langit1:#060A1D;--langit2:#1C2858;--ufuk:#6B4A7C;--latar:#0A0E23;--latar2:rgba(43,52,110,.34);--teks:#F4F1FF;--teks2:#B3B9DC;--kartu:#171E45;--garis:#2C356A;--titik:190,200,255;--aksen-teks:#9DB7FF;--sorot:#FF9DB8;--stabilo:rgba(255,200,87,.34)}
+[data-tema="gelap"]{--langit1:#0B0C0F;--langit2:#1D1A1A;--ufuk:#7A4A30;--latar:#101114;--latar2:rgba(255,255,255,.025);--teks:#ECE9E2;--teks2:#A5A29A;--kartu:#191B20;--garis:#2C2E35;--titik:236,233,226;--aksen-teks:#F0A56B;--sorot:#F0A56B;--stabilo:rgba(194,86,31,.38)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Poppins,system-ui,sans-serif;background:var(--latar);color:var(--teks);line-height:1.7;overflow-x:hidden;transition:background-color .35s,color .35s}
 img{max-width:100%;display:block}
 a{color:inherit}
 ul{list-style:none}
-:focus-visible{outline:3px solid #7EA2FF;outline-offset:3px}
+:focus-visible{outline:3px solid #F0A56B;outline-offset:3px}
 .lewati{position:fixed;left:12px;top:-80px;z-index:100;background:var(--kartu);padding:8px 14px;border-radius:8px}
 .lewati:focus{top:12px}
 
 .sorot{font-style:normal;color:var(--sorot);background:linear-gradient(transparent 68%,var(--stabilo) 68% 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #pola{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* gulir dalam tanpa batang geser */
+body *{scrollbar-width:none}
+body *::-webkit-scrollbar{display:none}
