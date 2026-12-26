@@ -30,3 +30,10 @@ Selama masih memakai foto Wikimedia, kreditnya jangan dihapus (syarat lisensi).
 
 ## Proyek
 Edit `proyek` di js/data.js. Gambar: assets/img/proyek/<id>.webp (nama sama dengan id). Tambah proyek = salin satu blok, ganti id. Peran tim bisa diisi lewat `peran`.
+
+## Galeri, sertifikat, organisasi (js/data.js)
+- `galeri`: satu baris per foto (`album`, `foto`, `w`, `h`, `teks`). Album baru otomatis jadi tombol filter.
+- Simpan foto di `assets/img/galeri/` (WebP/JPG, sisi terpanjang sekitar 1400 px).
+- `sertifikat`: gambar di `assets/img/sertifikat/`. Tutup dulu nomor pribadi (NIS/NISN/NIK, tanggal lahir).
+- `organisasi`: `[jabatan, tempat, tahun]`.
+- Formulir kontak membuka WhatsApp; tidak ada pesan yang disimpan di server.

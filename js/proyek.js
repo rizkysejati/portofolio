@@ -10,7 +10,7 @@
         <span class="badan"><small>${p.kategori}</small><strong>${p.nama}</strong><span>${p.ringkas}</span></span>
       </a></li>`).join('')}</ul>`;
 
-  const tombol = [...document.querySelectorAll('.filter button')];
+  const tombol = [...document.querySelectorAll('#proyek .filter button')];
   tombol.forEach((b) => b.addEventListener('click', () => {
     tombol.forEach((x) => x.setAttribute('aria-pressed', x === b));
     document.querySelectorAll('.kisi li').forEach((li) => {

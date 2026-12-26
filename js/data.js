@@ -46,12 +46,12 @@ const DATA = {
       kredit: ['SparkFun Electronics, CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg'],
       isi: [['Arduino / IoT', 'Lumayan'], ['Python', 'Dasar']] }
   ],
-  tools: ['Figma', 'Photoshop', 'Lightroom', 'Premiere Pro', 'Canva', 'VS Code', 'Arduino IDE', 'GitHub'], // cek lagi, hapus yang tidak kamu pakai
+  tools: ['Photoshop', 'CorelDraw', 'Canva', 'Premiere Pro', 'CapCut', 'VS Code', 'Arduino IDE', 'GitHub'],
   perjalanan: [
     { jenis: 'Pendidikan', waktu: 'Lulus 2025', judul: 'SMK Negeri 1 Sintang', sub: 'Desain Komunikasi Visual', foto: 'assets/img/smk.webp',
       poin: ['Belajar desain grafis, tipografi, ilustrasi, fotografi, videografi, dan editing.', 'Praktik membuat poster, logo, kemasan, konten media sosial, dan video pendek.'] },
-    { jenis: 'Pengalaman', waktu: 'Juli - November 2024', judul: 'PKL di Kompas TV Pontianak', sub: '5 bulan', foto: 'assets/img/pkl.webp',
-      poin: ['Kameramen siaran langsung.', 'Liputan lapangan dan berita dadakan.', 'Mengedit dan mengunggah berita.'] },
+    { jenis: 'Pengalaman', waktu: '2 Juli - 15 November 2024', judul: 'PKL di Kompas TV Pontianak', sub: '5 bulan', foto: 'assets/img/pkl.webp',
+      poin: ['Operator kamera siaran langsung debat Pilkada Wali Kota Pontianak.', 'Liputan lapangan dan berita dadakan.', 'Mengedit dan mengunggah berita.'] },
     { jenis: 'Pendidikan', waktu: '2025 - sekarang', judul: 'Universitas Tanjungpura', sub: 'Rekayasa Sistem Komputer, FMIPA', foto: 'assets/img/kampus.webp',
       poin: ['Belajar pemrograman dan sistem tertanam.', 'Mendalami web development secara mandiri.'] }
   ],
@@ -86,9 +86,60 @@ const DATA = {
       fitur: ['Dua timer sekaligus', 'Output layar penuh di monitor pilihan', 'Peringatan warna'], teknologi: ['Electron', 'HTML', 'CSS', 'JavaScript'],
       demo: '', unduh: 'https://github.com/rizkysejati/timekeeper/releases/latest', kode: 'https://github.com/rizkysejati/timekeeper' }
   ],
-  // Isi sementara, diganti bagian asli pada versi berikutnya.
-  segera: {
-    galeri: { judul: '**Galeri**', teks: 'Galeri foto, video, dan desain.', versi: 'v5' },
-    kontak: { judul: '**Kontak**', teks: 'Untuk sementara, hubungi saya lewat tautan berikut.', versi: 'v5' }
-  }
+  // Galeri. Tambah foto = salin satu baris (w dan h = ukuran gambar).
+  galeri: [
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-01.webp", "w": 1400, "h": 933, "teks": "Di balik kamera saat produksi acara"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-02.webp", "w": 1400, "h": 1050, "teks": "Rekaman dialog di studio Kompas TV Pontianak"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-03.webp", "w": 1400, "h": 1050, "teks": "Barisan kamera pada siaran langsung"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-04.webp", "w": 1400, "h": 1050, "teks": "Persiapan siaran: monitor dan hitung mundur"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-05.webp", "w": 1400, "h": 1050, "teks": "Meja produksi saat acara berjalan"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-06.webp", "w": 1400, "h": 1050, "teks": "Perangkat switching di studio"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-07.webp", "w": 1400, "h": 1050, "teks": "Pengambilan gambar dengan layar hijau"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-08.webp", "w": 1400, "h": 1050, "teks": "Menyunting video berita"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-09.webp", "w": 1400, "h": 1050, "teks": "Liputan lapangan bersama reporter"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-10.webp", "w": 1400, "h": 1050, "teks": "Pengambilan gambar di tepi jalan"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-11.webp", "w": 1400, "h": 1050, "teks": "Kegiatan di studio"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-12.webp", "w": 1400, "h": 933, "teks": "Merekam dengan kamera di tripod"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-13.webp", "w": 1400, "h": 933, "teks": "Kru kamera di ruang acara"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-14.webp", "w": 1400, "h": 933, "teks": "Bersama tim pada acara luar ruang"},
+    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-15.webp", "w": 1400, "h": 788, "teks": "Penyerahan sertifikat di Kompas TV Pontianak"},
+    {"album": "Fotografi", "foto": "assets/img/galeri/foto-01.webp", "w": 1400, "h": 786, "teks": "Jejak lampu kendaraan di Sintang (long exposure)"},
+    {"album": "Fotografi", "foto": "assets/img/galeri/foto-02.webp", "w": 1400, "h": 787, "teks": "Lalu lintas malam di bundaran Sintang"},
+    {"album": "Fotografi", "foto": "assets/img/galeri/foto-03.webp", "w": 1400, "h": 934, "teks": "Garis cahaya malam kota Sintang"},
+    {"album": "Fotografi", "foto": "assets/img/galeri/foto-04.webp", "w": 1050, "h": 1400, "teks": "Senja di stadion"},
+    {"album": "Fotografi", "foto": "assets/img/galeri/foto-05.webp", "w": 1050, "h": 1400, "teks": "Lensa di tepi lapangan"},
+    {"album": "Fotografi", "foto": "assets/img/galeri/foto-06.webp", "w": 1400, "h": 1400, "teks": "Menatap sungai"},
+    {"album": "Fotografi", "foto": "assets/img/galeri/foto-07.webp", "w": 933, "h": 1400, "teks": "Potret lewat kaca spion"},
+    {"album": "Desain", "foto": "assets/img/galeri/desain-01.webp", "w": 1400, "h": 1400, "teks": "Jersey angkatan Rekayasa Sistem Komputer 2025"},
+    {"album": "Desain", "foto": "assets/img/galeri/desain-02.webp", "w": 1400, "h": 990, "teks": "Makna desain jersey angkatan 2025"},
+    {"album": "Desain", "foto": "assets/img/galeri/desain-03.webp", "w": 1400, "h": 854, "teks": "Celana jersey angkatan"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-01.webp", "w": 1400, "h": 933, "teks": "SMEKSA Job Fair 2023, SMKN 1 Sintang"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-02.webp", "w": 1400, "h": 933, "teks": "Peluncuran proyek konversi motor listrik"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-03.webp", "w": 1400, "h": 933, "teks": "Wawancara media saat peluncuran"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-04.webp", "w": 1400, "h": 933, "teks": "Seremoni pembukaan Job Fair"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-05.webp", "w": 1400, "h": 933, "teks": "Para tamu undangan"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-06.webp", "w": 1400, "h": 933, "teks": "Lokakarya 7: penampilan berbusana adat"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-07.webp", "w": 1400, "h": 933, "teks": "Warna-warni busana adat di lokakarya"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-08.webp", "w": 1400, "h": 933, "teks": "Kegiatan Rohis di sekolah"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-09.webp", "w": 1400, "h": 933, "teks": "Tabuhan rebana dalam acara Rohis"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-10.webp", "w": 1400, "h": 933, "teks": "Keceriaan peserta kegiatan Rohis"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-11.webp", "w": 1400, "h": 1012, "teks": "Siaran class meeting e-sport SMKN 1 Sintang"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-12.webp", "w": 239, "h": 420, "teks": "Merekam acara dengan mikrofon eksternal"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-13.webp", "w": 1400, "h": 788, "teks": "Sesi debat di aula"},
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-14.webp", "w": 1400, "h": 933, "teks": "Suasana pemungutan suara di sekolah"}
+  ],
+  sertifikat: [
+    {"foto": "assets/img/sertifikat/pkl.webp", "w": 1500, "h": 1061, "judul": "Sertifikat PKL Kompas TV Pontianak", "oleh": "PT Media Khatulistiwa Televisi · 15 November 2024", "teks": "Melaksanakan PKL pada 2 Juli sampai 15 November 2024."},
+    {"foto": "assets/img/sertifikat/fotografer.webp", "w": 1099, "h": 1500, "judul": "Sertifikat Kompetensi Fotografer Junior", "oleh": "SMKN 1 Sintang & CV Trimediatama · 10 Maret 2025", "teks": "Uji Kompetensi Keahlian DKV dengan predikat Kompeten. Berlaku 3 tahun."},
+    {"foto": "assets/img/sertifikat/green.webp", "w": 1099, "h": 1500, "judul": "Green Ambassador", "oleh": "Kementerian Lingkungan Hidup dan Kehutanan · 16 November 2023", "teks": "Ditetapkan sebagai Green Ambassador mewakili SMK Negeri 1 Sintang."}
+  ],
+  organisasi: [
+    ['Staf Kaderisasi', 'Himpunan Mahasiswa Rekayasa Sistem Komputer, Untan', 'Sekarang'],
+    ['Staf Perlengkapan', 'PKKMB SAMUDRA FMIPA Untan', '2026'],
+    ['Panitia Bidang Acara', 'BIOS (Bimbingan Orientasi Sistem Komputer)', '2026'],
+    ['Staf HPDD', 'SCREEN 16 Untan', '2026'],
+    ['Staf Magang Acara', 'SCREEN 15 Untan', '2025'],
+    ['Wakil Ketua', 'OSIS SMKN 1 Sintang', '2023 - 2024'],
+    ['Tim Dokumentasi', 'SMKN 1 Sintang', '2022 - 2025']
+  ]
 };

@@ -59,11 +59,6 @@ function popup(judul, isi) {
     b.classList.remove('ganti'); void b.offsetWidth; b.classList.add('ganti');
   }, 2200);
 
-  for (const [id, s] of Object.entries(DATA.segera)) {
-    $('#' + id).innerHTML = `<h2 class="muncul-scroll">${warnai(s.judul)}</h2><p class="muncul-scroll">${s.teks}</p>
-      <span class="label muncul-scroll">Versi lengkap di ${s.versi}</span>${id === 'kontak' ? sosialHTML() : ''}`;
-  }
-
   $('#kaki').innerHTML = `<strong>${DATA.nama}</strong><div class="tautan">${DATA.menu.map((m) => `<a href="#${m.id}">${m.label}</a>`).join('')}</div>
     ${sosialHTML()}<p>© ${new Date().getFullYear()} ${DATA.nama}</p><a class="tombol" href="#beranda">Kembali ke atas</a>`;
 
