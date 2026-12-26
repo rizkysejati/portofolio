@@ -12,6 +12,8 @@ HTML, CSS, dan JavaScript biasa. Versi saat ini: **v6**.
 Buka `index.html` di browser, atau pakai Live Server di VS Code.
 
 ## Rencana
-Berikutnya: v8 pencarian/SEO/404; v7 opsional (admin/Supabase).
+Berikutnya: v9 pencarian/SEO/404; v7 opsional (admin/Supabase).
 
 **v7**: palet baru (netral + oranye bata), batang geser dihilangkan, linimasa tanpa kotak yang jalan sendiri, huruf bergerak saat kena kursor, footer satu blok.
+
+**v8**: warna biru-pink kembali, pendidikan & pengalaman dua kolom, semua judul bereaksi ke kursor, kamera berbingkai dengan bunyi, stiker dan hiasan bergerak, tombol panah.

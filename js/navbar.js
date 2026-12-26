@@ -4,10 +4,10 @@
   const tautan = [...document.querySelectorAll('#menu a')];
   piko.innerHTML = `<svg viewBox="0 0 40 46">
     <path d="M20 12V5" stroke="#B8C4D8" stroke-width="2"/><circle class="lampu" cx="20" cy="4" r="3.500"/>
-    <rect x="3" y="11" width="34" height="31" rx="15" fill="#E9F1FF" stroke="#C2561F" stroke-width="2"/>
-    <g id="bolaMata"><g class="mata" fill="#15161A"><circle cx="14" cy="25" r="3"/><circle cx="26" cy="25" r="3"/></g></g>
-    <ellipse cx="9.500" cy="31" rx="3.200" ry="2" fill="#F0A56B"/><ellipse cx="30.500" cy="31" rx="3.200" ry="2" fill="#F0A56B"/>
-    <path d="M17 31q3 3 6 0" fill="none" stroke="#15161A" stroke-width="1.600" stroke-linecap="round"/></svg>`;
+    <rect x="3" y="11" width="34" height="31" rx="15" fill="#E9F1FF" stroke="#2F63E8" stroke-width="2"/>
+    <g id="bolaMata"><g class="mata" fill="#111A33"><circle cx="14" cy="25" r="3"/><circle cx="26" cy="25" r="3"/></g></g>
+    <ellipse cx="9.500" cy="31" rx="3.200" ry="2" fill="#FF9DB8"/><ellipse cx="30.500" cy="31" rx="3.200" ry="2" fill="#FF9DB8"/>
+    <path d="M17 31q3 3 6 0" fill="none" stroke="#111A33" stroke-width="1.600" stroke-linecap="round"/></svg>`;
   let aktif = '';
 
   function pindah(a, paksa) {

@@ -4,7 +4,7 @@
 .dinding button{position:relative;background:var(--kartu);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(40,20,70,.16);transition:translate .25s}
 .dinding button:hover{translate:0 -5px}
 .dinding img{width:100%;height:auto}
-.dinding span{position:absolute;inset:auto 0 0;padding:30px 10px 9px;font-size:12px;line-height:1.4;color:#fff;background:linear-gradient(transparent,rgba(12,12,14,.9));opacity:0;transition:.25s}
+.dinding span{position:absolute;inset:auto 0 0;padding:30px 10px 9px;font-size:12px;line-height:1.4;color:#fff;background:linear-gradient(transparent,rgba(8,12,35,.9));opacity:0;transition:.25s}
 .dinding button:hover span,.dinding button:focus-visible span{opacity:1}
 .piagam{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;width:min(1060px,100%);list-style:none}
 .piagam li{width:min(320px,100%);display:flex}
@@ -36,8 +36,11 @@
 .dinding.rel{columns:auto}
 .dinding.rel button{width:auto;height:100%}
 .dinding.rel img{height:240px;width:auto;max-width:82vw;object-fit:contain}
+.geser{display:flex;gap:10px}
+.geser button{width:40px;height:40px;border-radius:50%;border:1px solid var(--garis);background:var(--kartu);color:var(--teks);font-size:20px;cursor:pointer}
+.panel:not(:has(.rel)) .geser{display:none}
 @media(max-width:700px){.tab button{padding:9px 13px;font-size:13px}}
-.kaca{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;background:rgba(10,10,12,.95);color:#fff;touch-action:pan-y pinch-zoom}
+.kaca{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;background:rgba(4,6,18,.95);color:#fff;touch-action:pan-y pinch-zoom}
 .kaca[open]{display:grid;place-items:center}
 .kaca figure{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:calc(100vw - 24px)}
 .kaca img{max-width:100%;max-height:calc(100dvh - 140px);object-fit:contain;user-select:none;-webkit-user-drag:none}

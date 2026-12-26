@@ -1,27 +1,25 @@
-// Tentang (kamera hidup), meja kerja skill, marquee, dan linimasa pendidikan & pengalaman.
+// Tentang (kamera hidup), meja kerja skill, marquee, dan perjalanan ala rol film.
 (function () {
   const t = DATA.tentang, diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hover = matchMedia('(hover: hover)').matches;
-
-  const huruf = (teks) => teks.split(' ').map((k) => `<span class="kata">${[...k].map((h) => `<i>${h}</i>`).join('')}</span>`).join(' ');
-  const akhir = (w) => /sekarang/i.test(w) ? 9999 : Math.max(...w.match(/\d{4}/g).map(Number));
-  const linimasa = [...DATA.pendidikan.map((d) => ({ ...d, jenis: 'Pendidikan' })), ...DATA.pengalaman.map((d) => ({ ...d, jenis: 'Pengalaman' }))]
-    .sort((a, b) => akhir(b.waktu) - akhir(a.waktu));
 
   $('#tentang').innerHTML = `
   <div class="profil">
     <div class="kamera muncul-scroll">
       <figure class="vf" id="vf">
+        <div class="dslr-atas" aria-hidden="true"><i class="roda"></i><i class="punuk"></i><button type="button" class="pelatuk" id="pelatuk" tabindex="-1"></button></div>
+        <div class="dslr-badan">
         <div class="vf-layar"><img src="${t.foto}" alt="Foto ${DATA.nama} duduk" loading="lazy">
           <i class="sudut"></i><i class="sapu"></i><i class="fokus"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span>
           <span class="histo" aria-hidden="true">${'<i></i>'.repeat(14)}</span><span class="kilat" id="kilat"></span></div>
+        <div class="dslr-tombol" aria-hidden="true"><i></i><i></i><i class="pad"></i><i></i><i></i></div></div>
         <figcaption><span>ISO 200 · f/2.8 · 1/250</span><button type="button" id="jepret">Jepret</button></figcaption>
       </figure>
       <span class="apung a1" aria-hidden="true">f/2.8</span><span class="apung a2" aria-hidden="true">50mm</span>
       <div class="hasil" id="hasil" aria-live="polite"></div>
     </div>
     <div class="cerita muncul-scroll">
-      <h2 class="sapa goyang" aria-label="Halo, saya Rizky"><span class="kecil" aria-hidden="true">${huruf('Halo, saya')}</span><span class="besar" aria-hidden="true">${huruf('Rizky')}</span></h2>${t.cerita.map((c) => `<p>${warnai(c)}</p>`).join('')}
+      <h2 class="sapa"><span class="kecil">Halo, saya</span><span class="besar">Rizky</span></h2>${t.cerita.map((c) => `<p>${warnai(c)}</p>`).join('')}
       <ul class="angka">${t.statistik.map(([n, l]) => `<li><b data-ke="${n}">${n}</b><span>${l}</span></li>`).join('')}</ul>
       <div class="tombol-baris"><a class="aksi-utama" href="#proyek">Lihat karya →</a><a class="aksi-garis" href="${CONFIG.fileCV}" download>Unduh CV</a></div>
     </div>
@@ -41,12 +39,14 @@
     <div aria-hidden="true">${[...DATA.tools, ...DATA.tools].map((x) => `<span>${x}</span>`).join('')}</div>
   </div>
 
-  <div class="jalur muncul-scroll">
-    <h3 class="sub">Pendidikan &amp; <em class="sorot">pengalaman</em></h3>
-    <ol class="gulir" id="jalur" tabindex="0" aria-label="Pendidikan dan pengalaman">${linimasa.map((d, i) => `<li class="butir ${i % 2 ? 'kanan' : 'kiri'}${i ? '' : ' aktif'}">
-      <span class="titik" aria-hidden="true"></span>
-      <div class="isi"><small class="jenis">${d.jenis}</small><time>${d.waktu}</time><h4>${d.judul}</h4><p class="peranan">${d.sub}</p>
-        <div class="rinci"><div>${d.foto ? `<img src="${d.foto}" alt="${d.judul}" loading="lazy">` : ''}<p>${d.ket}</p></div></div></div></li>`).join('')}</ol>
+  <div class="dua">
+    ${[['Pendidikan', DATA.pendidikan], ['Pengalaman', DATA.pengalaman]].map(([nama, daftar]) => `<section class="kolom muncul-scroll">
+      <h3>${nama} <small>${daftar.length}</small></h3>
+      <ol class="gulir" tabindex="0" aria-label="${nama}">${daftar.map((d, i) => `<li class="butir${i ? '' : ' aktif'}">
+        <span class="titik" aria-hidden="true">${i + 1}</span>
+        <div><time>${d.waktu}</time><h4>${d.judul}</h4><p class="peranan">${d.sub}</p>
+          <div class="rinci"><div>${d.foto ? `<img src="${d.foto}" alt="${d.judul}" loading="lazy">` : ''}<p>${d.ket}</p></div></div></div></li>`).join('')}</ol>
+    </section>`).join('')}
   </div>`;
 
   // Kamera: waktu rekam, miring mengikuti kursor, jepret jadi polaroid
@@ -60,8 +60,23 @@
     });
     vf.addEventListener('pointerleave', () => { vf.style.transform = ''; });
   }
+  // Bunyi rana dibuat langsung oleh browser (dua ketukan cermin), tanpa file suara
+  let audio;
+  function cekrek() {
+    const K = window.AudioContext || window.webkitAudioContext; if (!K) return;
+    audio = audio || new K(); audio.resume();
+    [[0, 0.9, 2600], [0.09, 0.6, 1500]].forEach(([mulai, keras, nada]) => {
+      const n = Math.floor(audio.sampleRate * 0.05), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
+      const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+      src.buffer = buf; f.type = 'bandpass'; f.frequency.value = nada; f.Q.value = 0.8; g.gain.value = keras;
+      src.connect(f).connect(g).connect(audio.destination); src.start(audio.currentTime + mulai);
+    });
+  }
+  $('#pelatuk').addEventListener('click', () => $('#jepret').click());
   let jumlah = 0;
   $('#jepret').addEventListener('click', () => {
+    cekrek();
     const k = $('#kilat'); k.classList.remove('nyala'); void k.offsetWidth; k.classList.add('nyala');
     const p = document.createElement('figure');
     p.className = 'polaroid';
@@ -93,22 +108,28 @@
   alat.forEach((a) => { const g = a.querySelector('img'); g.addEventListener('error', () => { g.parentElement.textContent = DATA.skill[+a.dataset.i].alat; }); });
   pilih(0);
 
-  // Linimasa: jalan sendiri, bisa digulir dengan mouse, berhenti saat disorot
-  const jalur = $('#jalur'), butir = [...jalur.children];
-  let kini = 0, tahan = false, otomatis = false, jeda;
-  const aktif = (n) => { kini = n; butir.forEach((x, i) => x.classList.toggle('aktif', i === n)); };
-  const keTengah = (n) => { otomatis = true; aktif(n); jalur.scrollTo({ top: butir[n].offsetTop - jalur.clientHeight * 0.28, behavior: 'smooth' }); clearTimeout(jeda); jeda = setTimeout(() => { otomatis = false; }, 900); };
-  jalur.addEventListener('scroll', () => {
-    if (otomatis) return;
-    const sisa = jalur.scrollHeight - jalur.clientHeight;
-    if (sisa > 0) aktif(Math.min(butir.length - 1, Math.round(jalur.scrollTop / sisa * (butir.length - 1))));
-  }, { passive: true });
-  jalur.addEventListener('pointerenter', () => { tahan = true; });
-  jalur.addEventListener('pointerleave', () => { tahan = false; });
-  jalur.addEventListener('focusin', () => { tahan = true; });
-  jalur.addEventListener('focusout', () => { tahan = false; });
-  butir.forEach((b, i) => { b.addEventListener('click', () => aktif(i)); if (hover) b.addEventListener('pointerenter', () => aktif(i)); });
-  let tampak = false;
-  new IntersectionObserver(([x]) => { tampak = x.isIntersecting; }, { threshold: 0.6 }).observe(jalur);
-  if (!diam) setInterval(() => { if (tampak && !tahan) keTengah((kini + 1) % butir.length); }, 3000);
+  // Pendidikan & pengalaman: yang aktif mengikuti gulir di dalam kotak, sorot, atau klik
+  document.querySelectorAll('.gulir').forEach((g) => {
+    const butir = [...g.children];
+    const aktif = (b) => butir.forEach((x) => x.classList.toggle('aktif', x === b));
+    g.addEventListener('scroll', () => {
+      const sisa = g.scrollHeight - g.clientHeight;
+      if (sisa > 0) aktif(butir[Math.round(g.scrollTop / sisa * (butir.length - 1))]);
+    }, { passive: true });
+    butir.forEach((b) => { b.addEventListener('click', () => aktif(b)); if (hover) b.addEventListener('pointerenter', () => aktif(b)); });
+  });
+
+  // Kedua kolom maju sendiri; berhenti saat disorot
+  if (!diam) document.querySelectorAll('.gulir').forEach((g) => {
+    let tahan = false, tampak = false;
+    g.addEventListener('pointerenter', () => { tahan = true; });
+    g.addEventListener('pointerleave', () => { tahan = false; });
+    new IntersectionObserver(([x]) => { tampak = x.isIntersecting; }, { threshold: 0.6 }).observe(g);
+    setInterval(() => {
+      const sisa = g.scrollHeight - g.clientHeight;
+      if (!tampak || tahan || sisa < 40) return;
+      const n = g.children.length, kini = [...g.children].findIndex((x) => x.classList.contains('aktif'));
+      g.scrollTo({ top: sisa * ((kini + 1) % n) / (n - 1), behavior: 'smooth' });
+    }, 3200);
+  });
 })();

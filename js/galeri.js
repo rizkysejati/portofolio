@@ -33,7 +33,7 @@
       <span class="pigura"><img src="${c.foto}" width="${c.w}" height="${c.h}" alt="${c.judul}" loading="lazy"></span>
       <strong>${c.judul}</strong><small>${c.oleh}</small><span>${c.teks}</span></button></li>`).join('')}</ul>`;
 
-  // Tab
+  // Tab + tombol geser
   const tab = [['Proyek', 'panelProyek', DATA.proyek.length], ['Sertifikat', 'panelSertifikat', DATA.sertifikat.length], ['Galeri', 'panelGaleri', DATA.galeri.length]];
   $('#tab').innerHTML = tab.map(([n, id, j], i) => `<button type="button" role="tab" aria-selected="${!i}" aria-controls="${id}">${n}<small>${j}</small></button>`).join('');
   const tombolTab = [...document.querySelectorAll('#tab button')];
@@ -41,6 +41,14 @@
     x.setAttribute('aria-selected', x === b);
     document.getElementById(x.getAttribute('aria-controls')).hidden = x !== b;
   })));
+  document.querySelectorAll('.panel').forEach((p) => {
+    p.insertAdjacentHTML('beforeend', '<div class="geser"><button type="button" aria-label="Geser ke kiri">‹</button><button type="button" aria-label="Geser ke kanan">›</button></div>');
+    p.querySelectorAll('.geser button').forEach((b, i) => b.addEventListener('click', () => {
+      const r = p.querySelector('.rel');
+      if (r) r.scrollBy({ left: (i ? 1 : -1) * r.clientWidth * 0.8, behavior: 'smooth' });
+    }));
+  });
+
   // Lightbox
   const L = document.createElement('dialog');
   L.className = 'kaca'; L.setAttribute('aria-label', 'Pratinjau gambar');

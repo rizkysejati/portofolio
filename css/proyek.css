@@ -11,7 +11,7 @@
 .bingkai img{position:relative;width:100%;height:100%;object-fit:contain}
 .badan{display:flex;flex-direction:column;gap:4px;padding:16px 18px 20px}
 .badan small{color:var(--aksen);font-weight:600}
-[data-tema=gelap] .badan small{color:#F0A56B}
+[data-tema=gelap] .badan small{color:#7EA2FF}
 .badan strong{font-size:16px;line-height:1.4}
 .badan span{font-size:13px;color:var(--teks2)}
 .detail{max-width:860px;margin:0 auto;padding:32px 20px 60px}
@@ -26,7 +26,7 @@
 .cip li{border:1px solid var(--garis);background:var(--kartu);border-radius:99px;padding:4px 14px;font-size:13px}
 .aksi-detail{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .pindah{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--garis);font-size:14px}
-.intip{position:absolute;inset:auto 0 0;padding:34px 0 14px;text-align:center;font:600 14px Poppins,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(12,12,14,.92));opacity:0;transform:translateY(12px);transition:.25s}
+.intip{position:absolute;inset:auto 0 0;padding:34px 0 14px;text-align:center;font:600 14px Poppins,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(8,12,35,.92));opacity:0;transform:translateY(12px);transition:.25s}
 .kartu:hover .intip,.kartu:focus-visible .intip{opacity:1;transform:none}
 .badan small{color:var(--sorot)}
-[data-tema=gelap] .badan small{color:#E8D5B5}
+[data-tema=gelap] .badan small{color:#FFC857}

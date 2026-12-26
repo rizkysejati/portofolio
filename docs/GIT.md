@@ -5,3 +5,4 @@
 - v5: galeri 39 foto + lightbox, sertifikat, organisasi, kontak via WhatsApp, CV
 - v6: Karya dengan tab (proyek, sertifikat, galeri), dua kolom pendidikan & pengalaman, percikan klik, footer stiker
 v7: palet tinta & bata, linimasa tersambung, karya jalan otomatis, teks bergerak, footer satu blok
+v8: kembali biru-pink, semua judul bergerak, bingkai kamera + bunyi jepret, stiker footer, hiasan latar, tombol panah

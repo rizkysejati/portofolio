@@ -2,27 +2,87 @@
 (function () {
   const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Huruf terdorong menjauh dari kursor, lalu kembali membal
-  document.querySelectorAll('.goyang').forEach((j) => {
-    const huruf = [...j.querySelectorAll('i')];
-    if (diam) return;
-    const dorong = (e) => {
-      huruf.forEach((h, n) => {
-        const r = h.parentElement.getBoundingClientRect();
-        const x = r.left + h.offsetLeft - h.parentElement.offsetLeft + h.offsetWidth / 2;
-        const y = r.top + r.height / 2;
-        const dx = x - e.clientX, dy = y - e.clientY, d = Math.hypot(dx, dy) || 1;
-        const k = Math.max(0, 1 - d / 110);
-        h.style.transform = k ? `translate(${dx / d * k * 26}px,${dy / d * k * 26}px) rotate(${(n % 2 ? 1 : -1) * k * 24}deg)` : '';
+  // Ikon gambar sendiri (bukan logo merek)
+  const bentuk = {
+    kamera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    kode: '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>',
+    klep: '<path d="M3 10h18v10H3zM3 10l-1-4 17-3 1 4zM8 5l2 4M13 4l2 4"/>',
+    pena: '<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',
+    lensa: '<circle cx="12" cy="12" r="9"/><path d="M12 3l4 8M21 12l-9 1M17 20l-5-8M7 20l5-8M3 12l9-1M7 4l5 8"/>',
+    wifi: '<path d="M3 9a13 13 0 0118 0M6 13a8 8 0 0112 0M9.5 16.5a3.5 3.5 0 015 0"/><circle cx="12" cy="20" r="1"/>',
+    putar: '<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>'
+  };
+  const svg = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${bentuk[n]}</svg>`;
+  const nama = Object.keys(bentuk);
+
+  // Hiasan melayang di latar
+  const latar = document.createElement('div');
+  latar.className = 'hiasan'; latar.setAttribute('aria-hidden', 'true');
+  latar.innerHTML = [[6, 18], [90, 24], [12, 68], [86, 72], [4, 44], [93, 50], [20, 88], [78, 10], [72, 90], [28, 8]]
+    .map(([x, y], i) => `<span style="--x:${x}%;--y:${y}%;--u:${30 + (i % 3) * 14}px;--t:${5 + (i % 4)}s">${svg(nama[i % 8])}</span>`).join('');
+  document.body.prepend(latar);
+  if (!diam) addEventListener('scroll', () => [...latar.children].forEach((h, i) => { h.style.translate = `0 ${-(scrollY * (0.03 + (i % 3) * 0.02)) % 90}px`; }), { passive: true });
+
+  // Stiker di atas nama besar, bisa diseret
+  const warnaStiker = [['#2F63E8', '#fff'], ['#FF9DB8', '#1B2142'], ['#FFD37A', '#1B2142'], ['#171E45', '#FF9DB8']];
+  const panggung = document.querySelector('.panggung');
+  [[3, 44], [15, 8], [27, 40], [39, 4], [52, 36], [65, 6], [77, 42], [88, 12]].forEach(([x, y], i) => {
+    const s = document.createElement('span');
+    s.className = 'stiker';
+    const [bg, fg] = warnaStiker[i % 4];
+    s.style.cssText = `--x:${x}%;--y:${y}%;--bg:${bg};--fg:${fg};--r:${(i % 2 ? 1 : -1) * (6 + i)}deg;--d:${-i * 0.45}s`;
+    s.innerHTML = svg(nama[i]);
+    panggung.append(s);
+    let gx = 0, gy = 0, ax = null, ay = 0;
+    s.addEventListener('pointerdown', (e) => { ax = e.clientX - gx; ay = e.clientY - gy; s.setPointerCapture(e.pointerId); });
+    s.addEventListener('pointermove', (e) => { if (ax === null) return; gx = e.clientX - ax; gy = e.clientY - ay; s.style.transform = `translate(${gx}px,${gy}px)`; });
+    ['pointerup', 'pointercancel'].forEach((n) => s.addEventListener(n, () => { ax = null; }));
+  });
+
+  // Semua judul: huruf menghindari kursor (judul besar beranda hanya bergeser tipis)
+  if (!diam) {
+    document.querySelectorAll('main h2, main h3:not(dialog h3), .raksasa').forEach((j) => {
+      j.setAttribute('aria-label', [...j.childNodes].map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim());
+      j.classList.add('goyang');
+      const jalan = document.createTreeWalker(j, NodeFilter.SHOW_TEXT), teks = [];
+      while (jalan.nextNode()) if (!jalan.currentNode.parentElement.closest('small')) teks.push(jalan.currentNode);
+      teks.forEach((n) => {
+        const potong = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((k) => {
+          if (!k.trim()) { potong.append(k); return; }
+          const kata = document.createElement('span'); kata.className = 'kata'; kata.setAttribute('aria-hidden', 'true');
+          [...k].forEach((h) => { const i = document.createElement('i'); i.textContent = h; kata.append(i); });
+          potong.append(kata);
+        });
+        n.replaceWith(potong);
+      });
+    });
+    const semua = [...document.querySelectorAll('.goyang i, #judul .huruf')].map((el) => ({ el, x: 0, y: 0, hero: el.classList.contains('huruf') }));
+    let tikus = null, antre = false;
+    const hitung = () => {
+      antre = false;
+      semua.forEach((h, n) => {
+        let dx = 0, dy = 0, putar = 0;
+        if (tikus) {
+          const r = h.el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < innerHeight && r.width) {
+            const ux = r.left + r.width / 2 - h.x - tikus[0], uy = r.top + r.height / 2 - h.y - tikus[1], d = Math.hypot(ux, uy) || 1;
+            const k = Math.max(0, 1 - d / (h.hero ? 150 : 100));
+            dx = ux / d * k * (h.hero ? 12 : 24); dy = uy / d * k * (h.hero ? 12 : 24);
+            putar = (n % 2 ? 1 : -1) * k * (h.hero ? 6 : 22);
+          }
+        }
+        if (dx !== h.x || dy !== h.y) { h.x = dx; h.y = dy; h.el.style.translate = `${dx}px ${dy}px`; h.el.style.rotate = `${putar}deg`; }
       });
     };
-    const pulang = () => huruf.forEach((h) => { h.style.transform = ''; });
-    j.addEventListener('pointermove', dorong);
-    j.addEventListener('pointerdown', dorong);
-    j.addEventListener('pointerleave', pulang);
-    j.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') setTimeout(pulang, 300); });
-    j.addEventListener('pointercancel', pulang);
-  });
+    const gerak = (p) => { tikus = p; if (!antre) { antre = true; requestAnimationFrame(hitung); } };
+    addEventListener('pointermove', (e) => gerak([e.clientX, e.clientY]), { passive: true });
+    addEventListener('pointerdown', (e) => gerak([e.clientX, e.clientY]), { passive: true });
+    addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') setTimeout(() => gerak(null), 350); });
+    addEventListener('pointercancel', () => gerak(null));
+    addEventListener('scroll', () => { if (tikus) gerak(tikus); }, { passive: true });
+  }
 
   // Deretan karya: jalan pelan bolak-balik, roda mouse dan seret menggesernya
   document.querySelectorAll('.panel').forEach((p) => {
@@ -68,14 +128,15 @@
     requestAnimationFrame(jalan);
   });
 
-  const warna = ['#C2561F', '#F0A56B', '#E8D5B5'];
+  const warna = ['#2F63E8', '#FF9DB8', '#FFD37A'];
   if (!diam) addEventListener('click', (e) => {
     if (!e.clientX && !e.clientY) return;
-    for (let i = 0; i < 8; i++) {
-      const p = document.createElement('i'), a = (i / 8) * 6.28 + Math.random() * 0.5, r = 34 + Math.random() * 30;
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('i'), a = (i / 12) * 6.28 + Math.random() * 0.5, r = 55 + Math.random() * 50;
       p.className = 'percik';
-      p.style.cssText = `left:${e.clientX - 5}px;top:${e.clientY - 5}px;color:${warna[i % 3]};--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px`;
-      if (i % 2) p.style.borderRadius = '50%';
+      p.style.cssText = `left:${e.clientX - 9}px;top:${e.clientY - 9}px;color:${warna[i % 3]};--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px`;
+      if (i % 3 === 0) p.style.borderRadius = '50%';
+      else if (i % 3 === 1) { p.style.clipPath = 'polygon(50% 0,100% 100%,0 100%)'; p.style.background = warna[i % 3]; }
       else p.style.borderWidth = '2px 0 0 2px';
       document.body.append(p);
       p.addEventListener('animationend', () => p.remove());
