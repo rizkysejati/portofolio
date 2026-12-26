@@ -1,5 +1,5 @@
 # Portofolio Rizky Dwi Karunia Sejati
-HTML, CSS, dan JavaScript biasa. Versi saat ini: **v2**.
+HTML, CSS, dan JavaScript biasa. Versi saat ini: **v3**.
 
 ## Struktur
 - `index.html`

@@ -1,0 +1,28 @@
+.filter{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 18px}
+.filter button{border:1px solid var(--garis);background:var(--kartu);color:var(--teks);border-radius:99px;padding:8px 18px;font:600 13px Poppins,sans-serif;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--aksen);border-color:var(--aksen);color:#fff}
+.kisi{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;width:100%;max-width:1100px;text-align:left}
+.kisi li{width:min(340px,100%);display:flex}
+.kisi li[hidden]{display:none}
+.kartu{display:flex;flex-direction:column;width:100%;background:var(--kartu);border:1px solid var(--garis);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.kartu:hover{box-shadow:0 18px 40px rgba(20,35,80,.18)}
+.bingkai{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#000}
+.bingkai::before{content:'';position:absolute;inset:-20px;background:var(--g) center/cover;filter:blur(16px) brightness(.7)}
+.bingkai img{position:relative;width:100%;height:100%;object-fit:contain}
+.badan{display:flex;flex-direction:column;gap:4px;padding:16px 18px 20px}
+.badan small{color:var(--aksen);font-weight:600}
+[data-tema=gelap] .badan small{color:#7EA2FF}
+.badan strong{font-size:16px;line-height:1.4}
+.badan span{font-size:13px;color:var(--teks2)}
+.detail{max-width:860px;margin:0 auto;padding:32px 20px 60px}
+.detail .atas{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+.detail .tombol{color:var(--teks);border-color:var(--garis);background:var(--kartu)}
+.detail .tombol.utama{background:var(--aksen);border-color:var(--aksen);color:#fff}
+.detail h1{font:800 clamp(24px,5vw,38px)/1.25 Unbounded,sans-serif;margin:8px 0 14px}
+.detail h2{font-size:17px;margin:26px 0 8px}
+.detail figure img{width:100%;height:auto;border-radius:16px;border:1px solid var(--garis);margin:22px 0}
+.detail .daftar{list-style:disc;padding-left:20px;color:var(--teks2)}
+.cip{display:flex;flex-wrap:wrap;gap:8px}
+.cip li{border:1px solid var(--garis);background:var(--kartu);border-radius:99px;padding:4px 14px;font-size:13px}
+.aksi-detail{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pindah{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--garis);font-size:14px}

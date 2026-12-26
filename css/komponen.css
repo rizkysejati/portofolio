@@ -1,6 +1,6 @@
 .navbar{position:fixed;top:44px;left:0;right:0;z-index:50;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none;transition:transform .3s}
 .navbar>*{pointer-events:auto}
-.kapsul,.tombol-tema{background:rgba(12,22,40,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.22);color:#fff}
+.kapsul,.tombol-tema{background:rgba(12,22,40,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.22);color:#fff}
 .kapsul{position:relative;border-radius:99px;padding:6px;transition:padding .3s}
 .kapsul ul{display:flex;gap:2px;position:relative;z-index:1}
 .kapsul a{display:flex;align-items:center;gap:6px;padding:9px 18px;border-radius:99px;text-decoration:none;font-size:14px;font-weight:600}

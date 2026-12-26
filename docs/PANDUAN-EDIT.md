@@ -19,3 +19,6 @@ Jaga tanda kutip dan koma.
 - `skill`: empat modul papan sirkuit (jumlahnya tetap 4). Level ditulis dengan kata.
 - `tools`: tulisan berjalan.
 - `perjalanan`: klip timeline. `mulai`/`selesai` memakai tahun desimal (2024.5 = pertengahan 2024).
+
+## Proyek
+Edit `proyek` di js/data.js. Gambar: assets/img/proyek/<id>.webp (nama sama dengan id). Tambah proyek = salin satu blok, ganti id. Peran tim bisa diisi lewat `peran`.
