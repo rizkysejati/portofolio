@@ -1,0 +1,19 @@
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../assets/fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../assets/fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../assets/fonts/poppins-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(../assets/fonts/unbounded-latin-800-normal.woff2) format('woff2')}
+:root{
+  --langit1:#24495A;--langit2:#5B7F92;--ufuk:#C9B2C2;--malam:#050814;
+  --aksen:#2F63E8;--pipi:#FF9DB8;
+  --latar:#F7F7F8;--teks:#121826;--teks2:#4B5566;--kartu:#FFFFFF;--garis:#E2E4EA;
+}
+[data-tema="gelap"]{--latar:#0B1020;--teks:#EEF1F8;--teks2:#A8B0C3;--kartu:#131A2E;--garis:#263049;--langit1:#0C202B;--langit2:#2E4B5E;--ufuk:#80708A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--latar);color:var(--teks);line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid #7EA2FF;outline-offset:3px}
+.lewati{position:fixed;left:12px;top:-80px;z-index:100;background:var(--kartu);padding:8px 14px;border-radius:8px}
+.lewati:focus{top:12px}

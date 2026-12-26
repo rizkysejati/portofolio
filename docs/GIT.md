@@ -1,0 +1,1 @@
+- v1: kerangka, navbar kaca + maskot Piko, hero parallax, mode gelap, loader, footer
