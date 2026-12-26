@@ -22,5 +22,5 @@ ul{list-style:none}
 #pola{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
 /* gulir dalam tanpa batang geser */
-body *{scrollbar-width:none}
+body *{scrollbar-width:none!important}
 body *::-webkit-scrollbar{display:none}

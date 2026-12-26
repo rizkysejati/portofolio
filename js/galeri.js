@@ -45,7 +45,9 @@
     p.insertAdjacentHTML('beforeend', '<div class="geser"><button type="button" aria-label="Geser ke kiri">‹</button><button type="button" aria-label="Geser ke kanan">›</button></div>');
     p.querySelectorAll('.geser button').forEach((b, i) => b.addEventListener('click', () => {
       const r = p.querySelector('.rel');
-      if (r) r.scrollBy({ left: (i ? 1 : -1) * r.clientWidth * 0.8, behavior: 'smooth' });
+      if (!r) return;
+      if (p.closest('.ditahan')) scrollBy({ top: (i ? 1 : -1) * r.clientWidth * 0.8, behavior: 'smooth' });
+      else r.scrollBy({ left: (i ? 1 : -1) * r.clientWidth * 0.8, behavior: 'smooth' });
     }));
   });
 

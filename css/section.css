@@ -36,8 +36,8 @@
 .bagian h2,.sub{font-family:Unbounded,sans-serif;font-size:clamp(24px,4vw,40px);line-height:1.3}
 .bagian p{max-width:560px;color:var(--teks2)}
 .label{font-size:12px;border:1px solid var(--garis);background:var(--kartu);border-radius:99px;padding:3px 12px;color:var(--teks2)}
-.kaki{background:linear-gradient(120deg,#2F63E8,#C93366);color:#FFF4EA;padding:36px 5vw 0;font-size:14px;overflow:hidden}
-.kaki-atas{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.35)}
+.kaki{background:linear-gradient(120deg,#2F63E8,#C93366);color:#FFF4EA;padding:22px 5vw 0;font-size:14px;overflow:hidden}
+.kaki-atas{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.35)}
 .kaki strong{font-size:16px}
 .kaki .tautan{display:flex;gap:18px;flex-wrap:wrap}
 .kaki .sosial a:hover{background:#0A0E23}
@@ -87,9 +87,9 @@
 [data-tema=terang] .info .tombol:not(.utama){color:#1A1B1F;background:rgba(255,255,255,.85);border-color:rgba(26,27,31,.2)}
 [data-tema=terang] .info .sosial a{background:rgba(255,255,255,.85)}
 [data-tema=terang] .info .sosial a:hover{background:var(--aksen);color:#fff}
-.panggung{position:relative;padding-top:110px}
-.stiker{position:absolute;left:var(--x);top:var(--y);width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--bg);color:var(--fg);border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.3);rotate:var(--r);cursor:grab;touch-action:none;animation:apung 3.6s ease-in-out infinite;animation-delay:var(--d)}
-.stiker svg{width:32px;height:32px}
+.panggung{position:relative;padding-top:6px}
+.stiker{position:absolute;left:var(--x);top:var(--y);width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--bg);color:var(--fg);border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.3);rotate:var(--r);cursor:grab;touch-action:none;animation:apung 3.6s ease-in-out infinite;animation-delay:var(--d)}
+.stiker svg{width:25px;height:25px}
 @keyframes apung{50%{translate:0 -10px}}
 .hiasan{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .hiasan span{position:absolute;left:var(--x);top:var(--y);color:var(--aksen-teks);opacity:.2}
@@ -101,4 +101,4 @@
 .goyang .kata{display:inline-block;white-space:nowrap}
 .goyang i{display:inline-block;font-style:normal}
 .goyang i,.judul .huruf{transition:translate .3s cubic-bezier(.3,1.9,.5,1),rotate .3s}
-@media(max-width:700px){.stiker{width:44px;height:44px;border-radius:12px}.stiker svg{width:24px;height:24px}.panggung{padding-top:130px}.hiasan span:nth-child(n+7){display:none}}
+@media(max-width:700px){.stiker{width:28px;height:28px;border-radius:8px;border-width:2px}.stiker svg{width:16px;height:16px}.panggung{padding-top:18px}.hiasan span:nth-child(n+7){display:none}}

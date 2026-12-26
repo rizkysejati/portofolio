@@ -27,7 +27,7 @@
   // Stiker di atas nama besar, bisa diseret
   const warnaStiker = [['#2F63E8', '#fff'], ['#FF9DB8', '#1B2142'], ['#FFD37A', '#1B2142'], ['#171E45', '#FF9DB8']];
   const panggung = document.querySelector('.panggung');
-  [[3, 44], [15, 8], [27, 40], [39, 4], [52, 36], [65, 6], [77, 42], [88, 12]].forEach(([x, y], i) => {
+  [[4, 52], [15, 6], [27, 48], [38, 4], [49, 50], [62, 8], [74, 54], [89, 6]].forEach(([x, y], i) => {
     const s = document.createElement('span');
     s.className = 'stiker';
     const [bg, fg] = warnaStiker[i % 4];
@@ -94,6 +94,7 @@
     p.addEventListener('focusout', () => { tahan = false; });
     p.addEventListener('wheel', (e) => {
       const r = e.target.closest('.rel');
+      if (p.closest('.ditahan')) return;
       if (!r || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       const sisa = r.scrollWidth - r.clientWidth;
       if ((e.deltaY < 0 && r.scrollLeft <= 0) || (e.deltaY > 0 && r.scrollLeft >= sisa - 1)) return;
@@ -108,7 +109,7 @@
       if (x0 === null) return;
       const d = x0 - e.clientX; x0 = e.clientX; geser += Math.abs(d);
       if (geser > 5) rel().classList.add('seret');
-      rel().scrollLeft += d;
+      if (p.closest('.ditahan')) scrollBy({ top: d, behavior: 'instant' }); else rel().scrollLeft += d;
     });
     p.addEventListener('pointerup', () => { x0 = null; rel()?.classList.remove('seret'); });
     // setelah menyeret, jangan ikut membuka kartu
@@ -116,7 +117,7 @@
     if (diam) return;
     const jalan = (t) => {
       const r = rel(), dt = Math.min(50, t - lalu); lalu = t;
-      if (r && !p.hidden && !tahan && !document.querySelector('dialog[open]')) {
+      if (r && !p.hidden && !tahan && !p.closest('.ditahan') && !document.querySelector('dialog[open]')) {
         const sisa = r.scrollWidth - r.clientWidth;
         if (Math.abs(r.scrollLeft - pos) > 2) pos = r.scrollLeft;
         pos = Math.max(0, Math.min(sisa, pos + arah * dt * 0.035));
