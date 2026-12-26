@@ -1,1 +1,2 @@
 - v1: kerangka, navbar kaca + maskot Piko, hero parallax, mode gelap, loader, footer
+- v2: viewfinder, papan sirkuit skill, marquee tools, timeline ala editor video, data asli, judul hero selalu terlihat

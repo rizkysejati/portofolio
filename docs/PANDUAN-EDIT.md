@@ -13,3 +13,9 @@ Jaga tanda kutip dan koma.
 - PNG atau WebP transparan, tinggi 1700-2500 px, ukuran di bawah 500 KB.
 - Pose menghadap depan, kepala/bahu/siku tidak terpotong.
 - Cahaya merata dan latar kontras. Hapus latar (Canva atau remove.bg), cek tepi rambut di atas warna gelap.
+
+## Tentang, skill, dan perjalanan (js/data.js)
+- `tentang`: cerita, angka statistik, proyek unggulan, dan `foto`.
+- `skill`: empat modul papan sirkuit (jumlahnya tetap 4). Level ditulis dengan kata.
+- `tools`: tulisan berjalan.
+- `perjalanan`: klip timeline. `mulai`/`selesai` memakai tahun desimal (2024.5 = pertengahan 2024).

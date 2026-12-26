@@ -6,7 +6,7 @@
 .judul .baris{display:block;white-space:nowrap}
 .judul .kecil-baris{font-size:min(5.2vw,8vh)}
 .judul .besar-baris{font-size:min(11vw,19vh)}
-.judul .huruf{display:inline-block;opacity:0;animation:naik .6s forwards;animation-delay:calc(var(--i)*45ms + .7s)}
+.judul .huruf{display:inline-block;animation:naik .6s both;animation-delay:calc(var(--i)*45ms + .7s)}
 .orang{display:flex;justify-content:center;align-items:flex-end;pointer-events:none;filter:drop-shadow(0 0 2px rgba(255,235,245,.55)) drop-shadow(0 0 28px rgba(201,178,194,.45))}
 .orang img{height:68%;width:auto;max-width:none;margin-bottom:-2vh;animation:muncul 1s .6s both}
 .depan{position:absolute;left:0;right:0;bottom:-1px;height:30%;pointer-events:none}

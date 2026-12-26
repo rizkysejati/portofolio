@@ -50,9 +50,6 @@ function popup(judul, isi) {
     a.click();
   });
 
-  const t = DATA.tentang;
-  $('#tentang').innerHTML = `<h2 class="muncul-scroll">${t.judul}</h2><p class="muncul-scroll">${t.cerita}</p>
-    <ul class="fakta muncul-scroll">${t.fakta.map((f) => `<li>${f}</li>`).join('')}</ul>`;
   for (const [id, s] of Object.entries(DATA.segera)) {
     $('#' + id).innerHTML = `<h2 class="muncul-scroll">${s.judul}</h2><p class="muncul-scroll">${s.teks}</p>
       <span class="label muncul-scroll">Versi lengkap di ${s.versi}</span>${id === 'kontak' ? sosialHTML() : ''}`;
