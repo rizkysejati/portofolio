@@ -6,16 +6,14 @@
   $('#tentang').innerHTML = `
   <div class="profil">
     <div class="kamera muncul-scroll">
-      <figure class="vf" id="vf">
-        <div class="dslr-atas" aria-hidden="true"><i class="roda"></i><i class="punuk"></i><button type="button" class="pelatuk" id="pelatuk" tabindex="-1"></button></div>
-        <div class="dslr-badan">
-        <div class="vf-layar"><img src="${t.foto}" alt="Foto ${DATA.nama} duduk" loading="lazy">
-          <i class="sudut"></i><i class="sapu"></i><i class="fokus"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span>
-          <span class="histo" aria-hidden="true">${'<i></i>'.repeat(14)}</span><span class="kilat" id="kilat"></span></div>
-        <div class="dslr-tombol" aria-hidden="true"><i></i><i></i><i class="pad"></i><i></i><i></i></div></div>
+      <figure class="kam" id="vf">
+        <div class="kam-bodi">
+          <img class="kam-foto" src="assets/img/kamera.webp" alt="" width="708" height="531">
+          <div class="kam-layar"><img src="${t.foto}" alt="Foto ${DATA.nama} duduk" loading="lazy"><i class="fokus"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span><span class="kilat" id="kilat"></span></div>
+          <button type="button" id="pelatuk" class="kam-pelatuk" tabindex="-1" aria-label="Jepret"></button>
+        </div>
         <figcaption><span>ISO 200 · f/2.8 · 1/250</span><button type="button" id="jepret">Jepret</button></figcaption>
       </figure>
-      <span class="apung a1" aria-hidden="true">f/2.8</span><span class="apung a2" aria-hidden="true">50mm</span>
       <div class="hasil" id="hasil" aria-live="polite"></div>
     </div>
     <div class="cerita muncul-scroll">
@@ -84,6 +82,7 @@
     p.innerHTML = `<img src="${t.foto}" alt="Hasil jepretan ${jumlah + 1}"><figcaption>Jepretan #${++jumlah}</figcaption>`;
     $('#hasil').append(p);
     if ($('#hasil').children.length > 3) $('#hasil').firstElementChild.remove();
+    setTimeout(() => p.remove(), 3200);
   });
 
   // Angka naik
@@ -108,28 +107,43 @@
   alat.forEach((a) => { const g = a.querySelector('img'); g.addEventListener('error', () => { g.parentElement.textContent = DATA.skill[+a.dataset.i].alat; }); });
   pilih(0);
 
-  // Pendidikan & pengalaman: yang aktif mengikuti gulir di dalam kotak, sorot, atau klik
-  document.querySelectorAll('.gulir').forEach((g) => {
-    const butir = [...g.children];
-    const aktif = (b) => butir.forEach((x) => x.classList.toggle('aktif', x === b));
-    g.addEventListener('scroll', () => {
-      const sisa = g.scrollHeight - g.clientHeight;
-      if (sisa > 0) aktif(butir[Math.round(g.scrollTop / sisa * (butir.length - 1))]);
-    }, { passive: true });
-    butir.forEach((b) => { b.addEventListener('click', () => aktif(b)); if (hover) b.addEventListener('pointerenter', () => aktif(b)); });
-  });
-
-  // Kedua kolom maju sendiri; berhenti saat disorot
-  if (!diam) document.querySelectorAll('.gulir').forEach((g) => {
-    let tahan = false, tampak = false;
-    g.addEventListener('pointerenter', () => { tahan = true; });
-    g.addEventListener('pointerleave', () => { tahan = false; });
-    new IntersectionObserver(([x]) => { tampak = x.isIntersecting; }, { threshold: 0.6 }).observe(g);
-    setInterval(() => {
-      const sisa = g.scrollHeight - g.clientHeight;
-      if (!tampak || tahan || sisa < 40) return;
-      const n = g.children.length, kini = [...g.children].findIndex((x) => x.classList.contains('aktif'));
-      g.scrollTo({ top: sisa * ((kini + 1) % n) / (n - 1), behavior: 'smooth' });
-    }, 3200);
-  });
+  // Pendidikan lalu pengalaman maju mengikuti gulir halaman, setelah habis baru lanjut ke bawah
+  const dua = document.querySelector('.dua'), rumah = document.createElement('div');
+  rumah.className = 'rumah-dua'; dua.before(rumah); rumah.append(dua);
+  const daftar = [...dua.querySelectorAll('.gulir')], isi = daftar.map((g) => [...g.children]);
+  const LANGKAH = 140, total = isi[0].length + isi[1].length;
+  let ditahan = false, atas = 0, kini = -1;
+  function pilihButir(n) {
+    if (n === kini) return;
+    kini = n;
+    const i = [Math.min(n, isi[0].length - 1), Math.max(0, n - isi[0].length)];
+    daftar.forEach((g, k) => {
+      isi[k].forEach((x, j) => x.classList.toggle('aktif', j === i[k] && (k === 0 ? n < isi[0].length : n >= isi[0].length)));
+      const tutup = (x) => x.offsetHeight - x.querySelector(".rinci").offsetHeight;
+      const muat = isi[k].reduce((t, x) => t + tutup(x), 0) - 320 + 170 <= g.clientHeight;
+      const tinggi = muat ? 0 : isi[k].slice(0, i[k]).reduce((t, x) => t + tutup(x), 0);
+      g.scrollTo({ top: tinggi, behavior: 'smooth' });
+    });
+  }
+  function ikuti() {
+    if (!ditahan) return;
+    const p = atas - rumah.getBoundingClientRect().top;
+    pilihButir(Math.max(0, Math.min(total - 1, Math.floor(p / LANGKAH))));
+  }
+  function ukurDua() {
+    rumah.classList.add('ditahan');
+    ditahan = !diam && dua.offsetHeight <= innerHeight;
+    rumah.classList.toggle('ditahan', ditahan);
+    if (ditahan) {
+      atas = Math.max(0, (innerHeight - dua.offsetHeight) / 2);
+      dua.style.top = `${atas}px`;
+      rumah.style.height = `${dua.offsetHeight + total * LANGKAH}px`;
+      ikuti();
+    } else rumah.style.height = '';
+  }
+  addEventListener('scroll', ikuti, { passive: true });
+  addEventListener('resize', ukurDua);
+  addEventListener('load', ukurDua);
+  setTimeout(ukurDua, 200);
+  isi.flat().forEach((b) => b.addEventListener('click', () => b.classList.add('aktif')));
 })();

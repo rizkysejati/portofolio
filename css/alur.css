@@ -8,9 +8,9 @@
 .alur-pilih{position:relative;display:inline-block;font-style:normal;color:var(--sorot);padding:0 .12em;border:2px solid transparent;transition:border-color .3s,background .3s}
 .alur-pilih i{position:absolute;width:10px;height:10px;background:#fff;border:2px solid var(--aksen);scale:0;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}
 .alur-pilih i:nth-child(1){left:-6px;top:-6px}.alur-pilih i:nth-child(2){right:-6px;top:-6px}.alur-pilih i:nth-child(3){left:-6px;bottom:-6px}.alur-pilih i:nth-child(4){right:-6px;bottom:-6px}
-.terbuka .alur-pilih{border-color:var(--aksen);background:rgba(47,99,232,.14)}
-.terbuka .alur-pilih i{scale:1}
-.alur-jendela{position:relative;z-index:1;width:min(900px,92vw);margin-top:3vh;flex:none;border-radius:20px;padding:10px;background:var(--kartu);border:1px solid var(--garis);box-shadow:0 30px 70px rgba(5,8,25,.4);transform-origin:50% 100%}
+.pilih .alur-pilih{border-color:var(--aksen);background:rgba(47,99,232,.14)}
+.pilih .alur-pilih i{scale:1}
+.alur-jendela{position:relative;z-index:1;width:min(900px,92vw);margin-top:3vh;flex:none;border-radius:20px;padding:10px;background:var(--kartu);border:1px solid var(--garis);box-shadow:0 30px 70px rgba(5,8,25,.4);transform-origin:50% 60%}
 .alur-bilah{display:flex;gap:6px;padding:2px 4px 10px}
 .alur-bilah i{width:10px;height:10px;border-radius:50%;background:var(--sorot)}
 .alur-bilah i:nth-child(2){background:#FFD37A}.alur-bilah i:nth-child(3){background:var(--aksen)}
@@ -36,6 +36,46 @@
 #alur.statis .alur-judul{position:static}
 #alur.statis .alur-garis{display:none}
 
+/* isi jendela */
+.alur-jadi{z-index:1;background:var(--kartu)}
+.alur-jadi button,.alur-jadi a{position:relative;overflow:hidden;background:linear-gradient(145deg,#4B82FF,#1E46B8)}
+.alur-jadi .alur-kisi>:nth-child(2){background:linear-gradient(145deg,#E2497F,#9C1F4C)}
+.alur-jadi .alur-kisi>:nth-child(3){background:linear-gradient(145deg,#FFB3C9,#FF7FA5)}
+.alur-jadi .alur-kisi>:nth-child(4){background:linear-gradient(145deg,#FFE29B,#FFC15C)}
+.alur-jadi button::after,.alur-jadi a::after{content:'';position:absolute;top:-40%;bottom:-40%;left:-60%;width:36%;rotate:18deg;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:kilau 4s ease-in-out infinite}
+.alur-jadi .alur-kisi>:nth-child(2)::after{animation-delay:.5s}.alur-jadi .alur-kisi>:nth-child(3)::after{animation-delay:1s}.alur-jadi .alur-kisi>:nth-child(4)::after{animation-delay:1.5s}
+@keyframes kilau{55%,100%{translate:520% 0}}
+.alur-jadi svg{position:absolute;left:12px;top:12px;width:clamp(20px,2.6vw,30px);height:auto;animation:angguk 3s ease-in-out infinite}
+@keyframes angguk{50%{translate:0 -5px;rotate:-8deg}}
+.alur-jadi em{position:absolute;right:12px;top:8px;font-style:normal;font-size:18px;transition:translate .2s}
+.alur-jadi button:hover em,.alur-jadi a:hover em{translate:3px -3px}
+.alur-jadi aside{display:flex;flex-direction:column;gap:8px;min-height:0}
+.alur-jadi aside figure{flex:1.3}
+.alur-daftar{flex:1;overflow:hidden;border-radius:14px;background:#0E1330;color:#fff;min-height:0}
+.alur-daftar ul{animation:naikDaftar 16s linear infinite}
+.alur-daftar li{display:flex;gap:10px;align-items:center;padding:6px 12px;font-size:12px;white-space:nowrap}
+.alur-daftar b{color:#FF9DB8;width:14px}.alur-daftar small{margin-left:auto;opacity:.6}
+@keyframes naikDaftar{to{translate:0 -50%}}
+.alur-pendar{position:absolute;z-index:2;left:50%;top:52%;width:240px;height:240px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,transparent 42%,rgba(255,157,184,.9) 55%,rgba(47,99,232,.75) 63%,transparent 72%);filter:blur(10px)}
+.alur-serpih{position:absolute;inset:0;pointer-events:none}
+.alur-serpih i{position:absolute;width:12px;height:12px;border:2px solid var(--aksen);animation:melayang 5s ease-in-out infinite alternate;animation-delay:var(--d)}
+.alur-serpih i:nth-child(3n){border-color:var(--sorot);border-radius:50%}
+.alur-serpih i:nth-child(3n+1){border:0;background:#FFD37A;width:8px;height:8px}
+.alur-isi{isolation:isolate}
+#alur.statis .alur-pendar{display:none}
+/* kartu nama bertali */
+.gantung{position:absolute;z-index:6;width:132px;pointer-events:none;transform-origin:50% 0}
+.gantung .tali{display:block;width:16px;height:var(--tali);margin:0 auto;background:repeating-linear-gradient(#2F63E8 0 14px,#C93366 14px 28px);border-radius:3px}
+.gantung .jepit{display:block;width:30px;height:16px;margin:-2px auto -4px;border-radius:4px;background:linear-gradient(#e8e9ee,#8d919b);position:relative;z-index:1}
+.gantung .id{pointer-events:auto;touch-action:none;cursor:grab;user-select:none;background:#fff;color:#1B2142;border-radius:14px;padding:10px 10px 12px;text-align:center;box-shadow:0 18px 34px rgba(5,8,25,.4);border-top:8px solid #2F63E8}
+.gantung .id img{width:100%;height:100px;object-fit:cover;object-position:50% 8%;border-radius:8px;background:linear-gradient(160deg,#2F63E8,#FF9DB8);pointer-events:none}
+.gantung .id strong{display:block;margin-top:8px;font:800 12px/1.35 Unbounded,sans-serif}
+.gantung .id span{display:block;font-size:10px;line-height:1.5;margin-top:3px}
+.gantung .id small{display:block;margin-top:7px;font-size:10px;font-weight:600;color:#C93366}
+.hero .gantung{right:1vw;top:0;--tali:104px}
+#kontak .gantung{position:relative;--tali:60px;margin:0 auto 6px}
+@media(max-height:680px){.hero .gantung{display:none}}
+
 /* Karya ditahan selama deretannya digeser oleh gulir */
 #proyek .semat{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
 #proyek.ditahan,#proyek.coba{display:block;min-height:0;padding-top:0;padding-bottom:0}
@@ -45,7 +85,9 @@
 #proyek.ditahan .dinding.rel img,#proyek.coba .dinding.rel img{height:min(240px,32vh)}
 @media(max-width:700px){
   .alur-layar{padding:0 0 70px}
-  .alur-isi{height:min(440px,50vh)}
+  .alur-isi{height:min(470px,54vh)}
+  .alur-jadi aside{flex-direction:row}
+  .alur-daftar li{padding:5px 8px;font-size:10px}.alur-daftar small{display:none}
   .alur-kisi{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr .9fr 1.7fr}
   .alur-kisi>:nth-child(1){grid-column:1/4}
   .alur-kisi>:nth-child(5){grid-column:1/4;grid-row:auto}
