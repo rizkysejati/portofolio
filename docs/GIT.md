@@ -7,3 +7,4 @@
 v7: palet tinta & bata, linimasa tersambung, karya jalan otomatis, teks bergerak, footer satu blok
 v8: kembali biru-pink, semua judul bergerak, bingkai kamera + bunyi jepret, stiker footer, hiasan latar, tombol panah
 v9: efek gulir rancangan jadi karya, Karya ditahan sampai habis, batang geser hilang, footer pendek
+v10: foto hero tersingkap lapisan sirkuit, pintu masuk "Dari bidikan" dirapikan

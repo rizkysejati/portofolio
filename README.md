@@ -12,10 +12,12 @@ HTML, CSS, dan JavaScript biasa. Versi saat ini: **v6**.
 Buka `index.html` di browser, atau pakai Live Server di VS Code.
 
 ## Rencana
-Berikutnya: v10 pencarian/SEO/404; v7 opsional (admin/Supabase).
+Berikutnya: v11 pencarian/SEO/404; v7 opsional (admin/Supabase).
 
 **v7**: palet baru (netral + oranye bata), batang geser dihilangkan, linimasa tanpa kotak yang jalan sendiri, huruf bergerak saat kena kursor, footer satu blok.
 
 **v8**: warna biru-pink kembali, pendidikan & pengalaman dua kolom, semua judul bereaksi ke kursor, kamera berbingkai dengan bunyi, stiker dan hiasan bergerak, tombol panah.
 
 **v9**: bagian "Dari bidikan, jadi karya" (js/alur.js, css/alur.css), Karya bergeser mengikuti gulir, footer lebih pendek.
+
+**v10**: efek sirkuit di foto hero (js/topeng.js, assets/img/foto-sirkuit.webp), judul dan kotak "Dari bidikan" masuk berurutan.
