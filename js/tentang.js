@@ -6,13 +6,18 @@
   $('#tentang').innerHTML = `
   <div class="profil">
     <div class="kamera muncul-scroll">
-      <figure class="kam" id="vf">
-        <div class="kam-bodi">
-          <img class="kam-foto" src="assets/img/kamera.webp" alt="" width="708" height="531">
-          <div class="kam-layar"><img src="${t.foto}" alt="Foto ${DATA.nama} duduk" loading="lazy"><i class="fokus"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span><span class="kilat" id="kilat"></span></div>
-          <button type="button" id="pelatuk" class="kam-pelatuk" tabindex="-1" aria-label="Jepret"></button>
+      <figure class="slr" id="vf">
+        <div class="slr-atas" aria-hidden="true"><i class="roda"></i><i class="punuk"><b></b></i><i class="sepatu"></i></div>
+        <button type="button" id="pelatuk" class="pelatuk" tabindex="-1" aria-label="Jepret"></button>
+        <div class="slr-bodi">
+          <i class="kait ki" aria-hidden="true"></i><i class="kait ka" aria-hidden="true"></i>
+          <div class="slr-kiri">
+            <div class="slr-layar"><img src="${t.foto}" alt="Foto ${DATA.nama} duduk" loading="lazy"><i class="sudut"></i><i class="fokus"></i><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span><span class="exif">1/250 &nbsp; F2.8 &nbsp; ISO 200</span><span class="kilat" id="kilat"></span></div>
+            <div class="slr-bawah" aria-hidden="true"><i>MENU</i><i>INFO</i><i>▶</i></div>
+          </div>
+          <div class="slr-grip" aria-hidden="true"><div class="dua-tombol"><i>AF-ON</i><i>✱</i></div><i class="pad"><b>OK</b></i><i class="lampu"></i></div>
         </div>
-        <figcaption><span>ISO 200 · f/2.8 · 1/250</span><button type="button" id="jepret">Jepret</button></figcaption>
+        <figcaption><button type="button" id="jepret">Jepret</button></figcaption>
       </figure>
       <div class="hasil" id="hasil" aria-live="polite"></div>
     </div>

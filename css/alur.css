@@ -64,17 +64,33 @@
 .alur-isi{isolation:isolate}
 #alur.statis .alur-pendar{display:none}
 /* kartu nama bertali */
-.gantung{position:absolute;z-index:6;width:132px;pointer-events:none;transform-origin:50% 0}
-.gantung .tali{display:block;width:16px;height:var(--tali);margin:0 auto;background:repeating-linear-gradient(#2F63E8 0 14px,#C93366 14px 28px);border-radius:3px}
-.gantung .jepit{display:block;width:30px;height:16px;margin:-2px auto -4px;border-radius:4px;background:linear-gradient(#e8e9ee,#8d919b);position:relative;z-index:1}
-.gantung .id{pointer-events:auto;touch-action:none;cursor:grab;user-select:none;background:#fff;color:#1B2142;border-radius:14px;padding:10px 10px 12px;text-align:center;box-shadow:0 18px 34px rgba(5,8,25,.4);border-top:8px solid #2F63E8}
-.gantung .id img{width:100%;height:100px;object-fit:cover;object-position:50% 8%;border-radius:8px;background:linear-gradient(160deg,#2F63E8,#FF9DB8);pointer-events:none}
-.gantung .id strong{display:block;margin-top:8px;font:800 12px/1.35 Unbounded,sans-serif}
-.gantung .id span{display:block;font-size:10px;line-height:1.5;margin-top:3px}
-.gantung .id small{display:block;margin-top:7px;font-size:10px;font-weight:600;color:#C93366}
-.hero .gantung{right:1vw;top:0;--tali:104px}
-#kontak .gantung{position:relative;--tali:60px;margin:0 auto 6px}
-@media(max-height:680px){.hero .gantung{display:none}}
+.gantung{position:absolute;z-index:6;width:0;height:0;pointer-events:none}
+.gantung .tali{position:absolute;overflow:visible;width:1px;height:1px}
+.gantung .pita{fill:none;stroke:#2F63E8;stroke-width:17;stroke-linecap:round}
+.gantung .jahit{fill:none;stroke:rgba(255,255,255,.55);stroke-width:13;stroke-dasharray:1 5;opacity:.35}
+.gantung text{fill:#fff;font:700 9px Poppins,sans-serif;letter-spacing:.08em}
+.kartu-id{position:absolute;left:-84px;top:-2px;width:168px;transform-origin:84px 2px;pointer-events:auto;touch-action:none;cursor:grab;user-select:none}
+.kartu-id:active{cursor:grabbing}
+.pengait{display:block;position:relative;z-index:2;width:22px;height:28px;margin:0 auto -10px;border-radius:5px 5px 11px 11px;border:4px solid #c9ced9;background:linear-gradient(90deg,#8d93a0,#f2f4f8,#8d93a0)}
+.balik{position:relative;width:168px;height:252px;transform-style:preserve-3d;color:#fff}
+.muka{position:absolute;inset:0;display:flex;flex-direction:column;gap:7px;padding:18px 10px 10px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(160deg,#1B2A6B,#141838 55%,#5A1C45);border:1px solid rgba(255,255,255,.35);box-shadow:0 22px 36px rgba(5,8,25,.45),inset 0 0 0 4px rgba(255,255,255,.08);overflow:hidden}
+.muka::before{content:'';position:absolute;top:6px;left:50%;width:38px;height:6px;margin-left:-19px;border-radius:9px;background:#05070F}
+.muka::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent calc(var(--kilap,50%) - 22%),rgba(160,200,255,.28) calc(var(--kilap,50%) - 6%),rgba(255,157,184,.3) calc(var(--kilap,50%) + 6%),transparent calc(var(--kilap,50%) + 22%))}
+.belakang-id{transform:rotateY(180deg)}
+.muka header{display:flex;justify-content:space-between;align-items:center;font:800 10px Unbounded,sans-serif}
+.muka header span{color:#FFD37A}
+.muka figure{flex:1;min-height:0;border-radius:10px;overflow:hidden;border:2px solid #FFD37A;background:repeating-radial-gradient(circle at 50% 42%,rgba(255,255,255,.14) 0 2px,transparent 2px 14px),linear-gradient(160deg,#2F63E8,#FF9DB8)}
+.muka figure img{width:100%;height:230%;object-fit:cover;object-position:50% 0;margin-top:6px;pointer-events:none}
+.muka footer{background:#FFF4EA;color:#1B2142;border-radius:10px;padding:6px 8px;text-align:center}
+.muka footer strong{display:block;font-size:11px;color:#C93366}
+.muka footer span{display:block;font-size:9px;line-height:1.45}
+.belakang-id{align-items:center;justify-content:center;text-align:center;font-size:12px}
+.belakang-id b{font:800 11px/1.4 Unbounded,sans-serif;color:#FFD37A}
+.belakang-id li{margin:3px 0;padding:2px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-size:11px}
+.belakang-id span{font-size:10px;opacity:.85}
+.hero .gantung{right:104px;top:-14px}
+#kontak .gantung{position:relative;width:0;height:400px;margin:0 auto}
+@media(max-height:640px){.hero .gantung{display:none}}
 
 /* Karya ditahan selama deretannya digeser oleh gulir */
 #proyek .semat{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}

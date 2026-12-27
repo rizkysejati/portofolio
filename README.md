@@ -12,7 +12,7 @@ HTML, CSS, dan JavaScript biasa. Versi saat ini: **v6**.
 Buka `index.html` di browser, atau pakai Live Server di VS Code.
 
 ## Rencana
-Berikutnya: v12 pencarian/SEO/404; v7 opsional (admin/Supabase).
+Berikutnya: v13 pencarian/SEO/404; v7 opsional (admin/Supabase).
 
 **v7**: palet baru (netral + oranye bata), batang geser dihilangkan, linimasa tanpa kotak yang jalan sendiri, huruf bergerak saat kena kursor, footer satu blok.
 
@@ -22,4 +22,6 @@ Berikutnya: v12 pencarian/SEO/404; v7 opsional (admin/Supabase).
 
 **v10**: efek sirkuit di foto hero (js/topeng.js, assets/img/foto-sirkuit.webp), judul dan kotak "Dari bidikan" masuk berurutan.
 
-**v11**: assets/img/kamera.webp, js/lanyard.js. Cek lisensi foto kamera sebelum dipakai untuk umum.
+**v11**: js/lanyard.js.
+
+**v12**: js/licin.js, kartu nama baru, kamera baru (assets/img/kamera.webp dihapus).
