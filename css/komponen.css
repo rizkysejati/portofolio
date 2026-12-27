@@ -14,11 +14,9 @@
 .piko.lompat .lampu{fill:#FFD84D}
 @keyframes lompat{40%{transform:translateY(-14px) scale(.95,1.06)}75%{transform:translateY(0) scale(1.08,.9)}}
 @keyframes kedip{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.navbar.kecil .kapsul{padding:3px}
-.navbar.kecil .pil{top:3px;bottom:3px}
-.navbar.kecil .kapsul a{padding:7px 14px}
 .tombol-tema{width:46px;height:46px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .tombol-tema svg{width:20px;height:20px}
+.tombol-bahasa{font:700 13px Poppins,system-ui,sans-serif}
 .progres{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--aksen);transform-origin:left;transform:scaleX(0);z-index:60}
 .tombol{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font:600 14px Poppins,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
 .tombol:hover{transform:translateY(-2px)}
@@ -45,4 +43,5 @@
   .kapsul a{flex-direction:column;gap:0;padding:6px 0!important;font-size:11px;line-height:1.4}
   .kapsul a svg{display:block}
   .tombol-tema{position:fixed;top:14px;right:14px}
+  .tombol-bahasa{right:68px}
 }

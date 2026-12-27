@@ -146,3 +146,13 @@
 #tentang{overflow-x:clip}
 @media(max-width:700px){.slr{width:min(290px,100%)}.slr-bawah i{min-width:28px}.dua-tombol i{min-width:22px;font-size:7px}}
 .kolom:first-child .gulir{min-height:300px}
+
+/* logo di pendidikan dan pengalaman */
+.isi-butir{flex:1;min-width:0}
+.kepala{display:flex;gap:12px;align-items:flex-start}
+.lambang{flex:none;width:48px;height:48px;padding:5px;border-radius:13px;display:grid;place-items:center;background:#fff;border:1px solid var(--garis);box-shadow:0 4px 12px rgba(27,33,66,.1)}
+.lambang img{width:100%;height:100%;object-fit:contain}
+.lambang.l-kompas{padding:2px}
+.lambang.l-kompas,.lambang.l-screen16{background:#10142B;border-color:#10142B}
+@media(max-width:380px){.lambang{width:40px;height:40px;padding:4px}}
+html[lang=en] .meja::before{content:"what's in my bag ✦"}

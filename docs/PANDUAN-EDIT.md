@@ -34,3 +34,7 @@ Edit `proyek` di js/data.js. Gambar: assets/img/proyek/<id>.webp (nama sama deng
 - Simpan foto di `assets/img/galeri/` (WebP/JPG, sisi terpanjang sekitar 1400 px).
 - `sertifikat`: gambar di `assets/img/sertifikat/`. Tutup dulu nomor pribadi (NIS/NISN/NIK, tanggal lahir).
 - Formulir kontak membuka WhatsApp; tidak ada pesan yang disimpan di server.
+
+## Logo dan bahasa
+- Logo: taruh di `assets/img/logo/nama.webp`, lalu isi `logo: 'nama'` di `js/data.js`.
+- Bahasa Inggris: setiap tulisan baru atau yang diubah, tambahkan atau sesuaikan barisnya di `js/bahasa.js` (kunci = tulisan Indonesia persis).

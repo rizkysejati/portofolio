@@ -54,7 +54,7 @@
       <h3>${nama} <small>${daftar.length}</small></h3>
       <ol class="gulir" tabindex="0" aria-label="${nama}">${daftar.map((d, i) => `<li class="butir${i ? '' : ' aktif'}">
         <span class="titik" aria-hidden="true">${i + 1}</span>
-        <div><time>${d.waktu}</time><h4>${d.judul}</h4><p class="peranan">${d.sub}</p>
+        <div class="isi-butir"><div class="kepala">${d.logo ? `<span class="lambang l-${d.logo}"><img src="assets/img/logo/${d.logo}.webp" alt="" loading="lazy"></span>` : ''}<div><time>${d.waktu}</time><h4>${d.judul}</h4><p class="peranan">${d.sub}</p></div></div>
           <div class="rinci"><div>${d.foto ? `<img src="${d.foto}" alt="${d.judul}" loading="lazy">` : ''}<p>${d.ket}</p></div></div></div></li>`).join('')}</ol>
     </section>`).join('')}
   </div>`;

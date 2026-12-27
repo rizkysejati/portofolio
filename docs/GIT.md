@@ -15,3 +15,4 @@ v14: kamera lebih kecil, foto pendidikan muncul saat disorot/diketuk, kolom emai
 v15: pratinjau link (OG), halaman 404, sitemap, robots, data terstruktur, panduan SEO
 v16: menu footer diperbaiki, galeri memakai gambar kecil, efek berhenti saat tidak terlihat
 v17: detail KOPIAH dan OSIS, meja kerja gaya stiker, ikon tab foto, TikTok
+v17.1: logo pendidikan/pengalaman, dua bahasa (ID/EN), ukuran navbar tetap

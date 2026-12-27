@@ -28,7 +28,6 @@
     let id = DATA.menu[0].id;
     DATA.menu.forEach((m) => { if (document.getElementById(m.id).getBoundingClientRect().top <= batas) id = m.id; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = DATA.menu.at(-1).id;
-    nav.classList.toggle('kecil', scrollY > 60);
     pindah(tautan.find((a) => a.dataset.id === id), paksa);
   }
 

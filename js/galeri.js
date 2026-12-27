@@ -1,7 +1,7 @@
 // Galeri (album + lightbox geser), sertifikat, organisasi, dan kontak.
 (function () {
   const album = ['Semua', ...new Set(DATA.galeri.map((g) => g.album))];
-  $('#panelGaleri').innerHTML = `<div class="filter saring" role="group" aria-label="Album">${album.map((a, i) => `<button type="button" aria-pressed="${!i}">${a}</button>`).join('')}</div>
+  $('#panelGaleri').innerHTML = `<div class="filter saring" role="group" aria-label="Album">${album.map((a, i) => `<button type="button" data-k="${a}" aria-pressed="${!i}">${a}</button>`).join('')}</div>
     <ul class="dinding rel" id="dinding"></ul>
     <button type="button" class="tombol utama" id="lagi"></button>`;
 
@@ -23,7 +23,7 @@
   }
   document.querySelectorAll('.saring button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.saring button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    pilih = b.textContent; isi();
+    pilih = b.dataset.k; isi();
   }));
   $('#lagi').addEventListener('click', () => { semua = !semua; isi(); });
   isi();
