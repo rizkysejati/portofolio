@@ -114,7 +114,16 @@
   // Pendidikan tampil utuh. Di pengalaman, butir aktif mengikuti gulir di dalamnya.
   document.querySelectorAll('.gulir').forEach((g, k) => {
     const butir = [...g.children];
-    if (!k) butir.forEach((b) => b.classList.add('aktif'));
+    if (!k) {
+      butir.forEach((b) => {
+        b.classList.remove('aktif');
+        const buka = (ya) => butir.forEach((x) => x.classList.toggle('aktif', ya && x === b));
+        b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') buka(true); });
+        b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') buka(false); });
+        b.addEventListener('click', (e) => buka(e.pointerType === 'mouse' || !b.classList.contains('aktif')));
+      });
+      return;
+    }
     const aktif = (b) => { if (k) butir.forEach((x) => x.classList.toggle('aktif', x === b)); };
     g.addEventListener('scroll', () => {
       const sisa = g.scrollHeight - g.clientHeight;

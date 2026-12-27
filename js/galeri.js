@@ -81,6 +81,7 @@
     <p class="muncul-scroll">Ada acara yang perlu didokumentasikan, desain, atau mau kolaborasi? Tulis di sini.</p>
     <form class="surat muncul-scroll" id="surat" novalidate>
       <label>Nama<input name="nama" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" inputmode="email"></label>
       <label>Pesan<textarea name="pesan" rows="4"></textarea></label>
       <p class="galat" id="galat" role="alert"></p>
       <div class="kirim"><button class="tombol utama" value="wa">Kirim lewat WhatsApp</button><button class="tombol" value="email">Kirim lewat email</button></div>
@@ -89,11 +90,13 @@
     `;
   $('#surat').addEventListener('submit', (e) => {
     e.preventDefault();
-    const nama = e.target.nama.value.trim(), pesan = e.target.pesan.value.trim();
-    $('#galat').textContent = !nama ? 'Isi namamu dulu ya.' : !pesan ? 'Pesannya masih kosong.' : '';
+    const nama = e.target.nama.value.trim(), pesan = e.target.pesan.value.trim(), email = e.target.email.value.trim();
+    const emailBenar = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    $('#galat').textContent = !nama ? 'Isi namamu dulu ya.' : !emailBenar ? 'Isi email yang benar ya, contoh: nama@gmail.com' : !pesan ? 'Pesannya masih kosong.' : '';
     if (!nama) return e.target.nama.focus();
+    if (!emailBenar) return e.target.email.focus();
     if (!pesan) return e.target.pesan.focus();
-    const teks = encodeURIComponent(`Halo Rizky, saya ${nama}.\n${pesan}`);
+    const teks = encodeURIComponent(`Halo Rizky, saya ${nama} (${email}).\n${pesan}`);
     const lewatEmail = e.submitter && e.submitter.value === 'email';
     const a = document.createElement('a');
     a.href = lewatEmail ? `${DATA.sosial.email}?subject=${encodeURIComponent(`Pesan dari ${nama}`)}&body=${teks}` : `${DATA.sosial.whatsapp}?text=${teks}`;

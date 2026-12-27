@@ -12,7 +12,7 @@ HTML, CSS, dan JavaScript biasa. Versi saat ini: **v6**.
 Buka `index.html` di browser, atau pakai Live Server di VS Code.
 
 ## Rencana
-Berikutnya: v14 pencarian/SEO/404; v7 opsional (admin/Supabase).
+Berikutnya: v15 pencarian/SEO/404; v7 opsional (admin/Supabase).
 
 **v7**: palet baru (netral + oranye bata), batang geser dihilangkan, linimasa tanpa kotak yang jalan sendiri, huruf bergerak saat kena kursor, footer satu blok.
 
@@ -27,3 +27,5 @@ Berikutnya: v14 pencarian/SEO/404; v7 opsional (admin/Supabase).
 **v12**: js/licin.js, kartu nama baru, kamera baru (assets/img/kamera.webp dihapus).
 
 **v13**: foto kartu nama di assets/img/kartu.webp, galeri diringkas (foto ber-stempel GPS dibuang), kredit foto alat pindah ke footer.
+
+**v14**: ukuran kamera, foto pendidikan, kolom email.
