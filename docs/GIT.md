@@ -17,3 +17,4 @@ v16: menu footer diperbaiki, galeri memakai gambar kecil, efek berhenti saat tid
 v17: detail KOPIAH dan OSIS, meja kerja gaya stiker, ikon tab foto, TikTok
 v17.1: logo pendidikan/pengalaman, dua bahasa (ID/EN), ukuran navbar tetap
 v18: rak buku 3D, link TikTok, statistik pengunjung, CV bahasa Inggris
+v18.1 - desain ulang Meja kerja: coverflow buku 3D bersampul foto, sampul terbuka, geser dan panah

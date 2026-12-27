@@ -3,14 +3,9 @@
   const t = DATA.tentang, diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hover = matchMedia('(hover: hover)').matches;
 
-  // Gambar sampul buatan sendiri
-  const G = (isi) => `<svg viewBox="0 0 120 100" aria-hidden="true" stroke="#1B2142" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${isi}</svg>`;
-  const STIKER = {
-    kamera: G('<path fill="#2B3160" d="M14 34h20l9-14h30l9 14h24v50H14z"/><path fill="#FFD37A" d="M20 25h14v9H20z"/><circle cx="60" cy="59" r="21" fill="#FFF4EA"/><circle cx="60" cy="59" r="13" fill="#2F63E8"/><circle cx="54" cy="53" r="4" fill="#fff" stroke="none"/><circle cx="93" cy="45" r="4" fill="#FF9DB8"/>'),
-    tablet: G('<rect x="8" y="30" width="86" height="58" rx="9" fill="#2B3160"/><rect x="24" y="39" width="61" height="40" rx="3" fill="#FFF4EA"/><path fill="none" stroke="#C93366" d="M32 68c8-22 14 8 22-6s10-14 22-4"/><path fill="#FFD37A" d="M104 10l11 8-30 45-13 6 2-15z"/><path fill="none" d="M14 46h4M14 57h4M14 68h4"/>'),
-    laptop: G('<rect x="22" y="16" width="76" height="56" rx="7" fill="#2B3160"/><rect x="30" y="24" width="60" height="40" rx="2" fill="#FFF4EA"/><path fill="none" stroke="#2F63E8" stroke-width="5" d="M49 35l-9 9 9 9M71 35l9 9-9 9"/><path fill="none" stroke="#C93366" stroke-width="5" d="M64 33l-8 22"/><path fill="#AFC1F5" d="M8 72h104l-7 13H15z"/>'),
-    papan: G('<path fill="#1F8A8A" d="M16 20h80l10 10v52H16z"/><rect x="5" y="28" width="22" height="18" rx="2" fill="#C9D2E6"/><rect x="8" y="58" width="18" height="15" rx="2" fill="#2B3160"/><rect x="50" y="47" width="42" height="18" rx="3" fill="#2B3160"/><path fill="none" stroke="#FFD37A" stroke-width="5" stroke-dasharray="1 8" d="M42 28h50M42 75h50"/><circle cx="40" cy="43" r="5" fill="#FF9DB8"/>')
-  };
+  // Foto sampul buku dari Unsplash (lisensi bebas). Kalau gagal dimuat, gradasi sampul tetap tampil.
+  const FOTO = { kamera: '1516035069371-29a1b244cc32', tablet: '1611241893603-3c359704e0ee', laptop: '1555066931-4365d14bab8c', papan: '1631378297854-185cff6b0986' };
+  const foto = (k, l) => `<img src="https://images.unsplash.com/photo-${FOTO[k]}?auto=format&fit=crop&w=${l}&q=70" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false">`;
   $('#tentang').innerHTML = `
   <div class="profil">
     <div class="kamera muncul-scroll">
@@ -39,20 +34,30 @@
   <h3 class="sub muncul-scroll">Meja <em class="sorot">kerja</em></h3>
   <p class="muncul-scroll">Pilih satu buku, halamannya akan terbuka.</p>
   <div class="rak" id="rak">
-    <div class="langit" aria-hidden="true"><i class="bintang2"></i><i class="bintang2 b"></i><b class="bulan"></b>
-      ${Array.from({ length: 9 }, (_, i) => `<span class="kertas" style="--x:${(i * 41 + 4) % 96}%;--y:${(i * 29 + 6) % 78}%;--t:${6 + (i % 4)}s;--d:${-i * 0.9}s;--s:${0.6 + (i % 3) * 0.3}"></span>`).join('')}</div>
-    <div class="panggung-buku">
-      <div class="buku-besar" id="bukuBesar" aria-live="polite">
-        <div class="sisi kiri"><span class="nomor" id="bNomor"></span><div class="gambar-buku" id="bGambar"></div><h4 id="bJudul"></h4><p id="bAlat"></p></div>
-        <div class="sisi kanan"><ul id="bIsi"></ul></div>
-        <i class="lembar l1"></i><i class="lembar l2"></i><i class="lembar l3"></i>
-      </div>
+    <div class="latar-rak" aria-hidden="true"><i class="aurora a1"></i><i class="aurora a2"></i><i class="aurora a3"></i>
+      <div class="bk-gema" id="bkGema"><div></div></div>
+      ${Array.from({ length: 14 }, (_, i) => `<span class="debu" style="--x:${(i * 37 + 5) % 97}%;--t:${5 + (i % 5)}s;--d:${-i * 0.7}s;--s:${3 + (i % 3) * 2}px"></span>`).join('')}
+      <i class="butiran"></i></div>
+    <div class="pentas" id="pentas">
+      <div class="lantai" aria-hidden="true"></div>
+      ${DATA.skill.map((s, i) => `<div class="jilid s-${i}" data-i="${i}">
+        <div class="gerak"><div class="bk-badan">
+          <div class="halaman"><ul>${s.isi.map(([n, l], u) => `<li style="--u:${u}"><span>${n}</span><em>${l}</em></li>`).join('')}</ul></div>
+          <i class="lembar l1"></i><i class="lembar l2"></i><i class="lembar l3"></i>
+          <div class="sampul">
+            <div class="bk-depan"><span class="pudar">${foto(s.stiker, 640)}</span><span class="no">0${i + 1}</span><strong>${s.nama}</strong><i class="kilau"></i></div>
+            <div class="dalam"><span class="pudar">${foto(s.stiker, 640)}</span><div><span class="no">0${i + 1} / 0${DATA.skill.length}</span><h4>${s.nama}</h4><p>${s.alat}</p></div></div>
+          </div>
+          <button type="button" class="tombol-jilid" aria-expanded="false" aria-label="${s.nama}"></button>
+        </div></div>
+      </div>`).join('')}
     </div>
-    <div class="deret" role="group" aria-label="Daftar buku">
-      ${DATA.skill.map((s, i) => `<button type="button" class="pilih-buku s-${i}" data-i="${i}" aria-pressed="false">
-        <span class="buku-apung"><span class="buku3d"><span class="depan-b">${STIKER[s.stiker] || ''}<strong>${s.nama}</strong></span><i class="punggung"></i><i class="tepi"></i><i class="atas-b"></i></span></span>
-        <small>0${i + 1}</small></button>`).join('')}
+    <div class="kendali">
+      <button type="button" class="panah" data-geser="-1" aria-label="Buku sebelumnya">←</button>
+      <div class="deret" role="group" aria-label="Daftar buku">${DATA.skill.map((s, i) => `<button type="button" class="pilih-buku s-${i}" data-i="${i}" aria-pressed="false"><b>0${i + 1}</b><span>${s.nama}</span></button>`).join('')}</div>
+      <button type="button" class="panah" data-geser="1" aria-label="Buku berikutnya">→</button>
     </div>
+    <p class="petunjuk">Ketuk buku untuk membuka atau menutup</p>
   </div>
 
   <div class="marquee" aria-label="Tools: ${DATA.tools.join(', ')}">
@@ -118,32 +123,62 @@
   }), { threshold: 1 });
   document.querySelectorAll('.angka b').forEach((b) => hitung.observe(b));
 
-  // Rak buku: pilih buku, lembarannya membalik, lalu isinya berganti
-  const rak = $('#rak'), besar = $('#bukuBesar'), pilihan = [...document.querySelectorAll('.pilih-buku')];
-  let kini = -1, tunda;
-  function tulis(i) {
-    const s = DATA.skill[i];
-    besar.className = `buku-besar s-${i} terbuka`;
-    $('#bNomor').textContent = `0${i + 1} / 0${DATA.skill.length}`;
-    $('#bGambar').innerHTML = STIKER[s.stiker] || '';
-    $('#bJudul').textContent = s.nama; $('#bAlat').textContent = s.alat;
-    $('#bIsi').innerHTML = s.isi.map(([n, l], u) => `<li style="animation-delay:${u * 90}ms"><span>${n}</span><em>${l}</em></li>`).join('');
+  // Rak buku: jajaran sampul (coverflow); buku depan diketuk untuk membuka sampulnya
+  const rak = $('#rak'), pentas = $('#pentas'), jilid = [...pentas.querySelectorAll('.jilid')], pilihan = [...rak.querySelectorAll('.pilih-buku')];
+  const n = jilid.length;
+  let kini = 0, buka = false, disentuh = false, geserX = null;
+  rak.querySelectorAll('.jilid img').forEach((g) => g.addEventListener('error', () => g.remove()));
+  function susun() {
+    jilid.forEach((j, i) => {
+      let o = (i - kini + n) % n; if (o === n - 1) o = -1;
+      j.dataset.posisi = o;
+      j.classList.toggle('terbuka', buka && o === 0);
+      const tb = j.querySelector('.tombol-jilid');
+      tb.setAttribute('aria-expanded', buka && o === 0);
+      tb.tabIndex = o ? -1 : 0;
+      j.querySelector('.halaman').setAttribute('aria-hidden', !(buka && o === 0));
+    });
+    pentas.classList.toggle('ada-terbuka', buka);
+    pilihan.forEach((b, i) => b.setAttribute('aria-pressed', i === kini));
   }
-  function pilih(i) {
-    if (i === kini) return;
-    const pertama = kini < 0; kini = i;
-    pilihan.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
-    clearTimeout(tunda);
-    if (pertama || diam) return tulis(i);
-    besar.classList.remove('balik'); void besar.offsetWidth; besar.classList.add('balik');
-    tunda = setTimeout(() => tulis(i), 330);
+  function gema() {
+    const el = $('#bkGema'), teks = DATA.skill[kini].nama;
+    el.firstElementChild.innerHTML = `<span>${teks}</span><span>${teks}</span><span>${teks}</span><span>${teks}</span>`;
+    el.classList.remove('ganti'); void el.offsetWidth; el.classList.add('ganti');
   }
-  pilihan.forEach((b) => b.addEventListener('click', () => pilih(+b.dataset.i)));
-  pilih(0);
+  function ke(i, lalubuka) {
+    i = (i + n) % n;
+    const pindah = i !== kini;
+    kini = i; buka = lalubuka; susun();
+    if (pindah) gema();
+  }
+  jilid.forEach((j, i) => j.querySelector('.tombol-jilid').addEventListener('click', () => {
+    disentuh = true;
+    if (i === kini) ke(i, !buka); else ke(i, false);
+  }));
+  pilihan.forEach((b, i) => b.addEventListener('click', () => { disentuh = true; ke(i, true); }));
+  rak.querySelectorAll('.panah').forEach((b) => b.addEventListener('click', () => { disentuh = true; ke(kini + +b.dataset.geser, false); }));
+  rak.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); disentuh = true; ke(kini + (e.key === 'ArrowRight' ? 1 : -1), false);
+  });
+  let digeser = false;
+  pentas.addEventListener('pointerdown', (e) => { geserX = e.clientX; digeser = false; });
+  pentas.addEventListener('pointerup', (e) => {
+    if (geserX === null) return;
+    const d = e.clientX - geserX; geserX = null;
+    if (Math.abs(d) > 45) { digeser = disentuh = true; ke(kini + (d < 0 ? 1 : -1), false); }
+  });
+  pentas.addEventListener('pointercancel', () => { geserX = null; });
+  pentas.addEventListener('click', (e) => { if (digeser) { e.stopPropagation(); digeser = false; } }, true);
+  susun(); gema();
   new IntersectionObserver(([x]) => {
     rak.classList.toggle('jeda', !x.isIntersecting);
-    if (x.intersectionRatio > 0.25) rak.classList.add('hidup');
-  }, { threshold: [0, 0.3] }).observe(rak);
+    if (x.intersectionRatio > 0.35 && !rak.classList.contains('hidup')) {
+      rak.classList.add('hidup');
+      setTimeout(() => { if (!disentuh) ke(kini, true); }, diam ? 0 : 1500);
+    }
+  }, { threshold: [0, 0.45] }).observe(rak);
   if (hover && !diam) {
     rak.addEventListener('pointermove', (e) => {
       const r = rak.getBoundingClientRect();

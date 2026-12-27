@@ -17,6 +17,9 @@
   const KAMUS = {
  "Pilih satu buku, halamannya akan terbuka.": "Pick a book and it will open.",
  "Daftar buku": "Book list",
+ "Buku sebelumnya": "Previous book",
+ "Buku berikutnya": "Next book",
+ "Ketuk buku untuk membuka atau menutup": "Tap the book to open or close it",
  "Mode gelap": "Dark mode",
  "Mode gelap dan terang": "Dark and light mode",
  "Lewati ke isi": "Skip to content",
