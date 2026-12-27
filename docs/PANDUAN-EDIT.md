@@ -21,12 +21,10 @@ Jaga tanda kutip dan koma.
 - `tools`: tulisan berjalan.
 - `pendidikan` dan `pengalaman`: dua kolom, urut dari yang terbaru. `foto` boleh dikosongkan.
 
-## Ganti foto alat dengan fotomu sendiri
-1. Foto satu alat per gambar, latar polos, cahaya terang.
-2. Simpan di `assets/img/alat/`, misalnya `kamera.webp`.
-3. Di `skill`, isi `gambar: 'assets/img/alat/kamera.webp'` dan hapus baris `kredit`-nya.
-
-Selama masih memakai foto Wikimedia, kreditnya jangan dihapus (syarat lisensi).
+## Stiker meja kerja dan detail proyek
+- `skill`: isi `stiker` dengan `kamera`, `tablet`, `laptop`, atau `papan`. Gambarnya ada di `js/tentang.js`.
+- Detail proyek: `peran`, `tujuan`, dan `latih` di `js/data.js`. Kalau `tujuan` atau `latih` dikosongkan, bagiannya tidak tampil.
+- Ikon tab: `assets/img/ikon-wajah.png`.
 
 ## Proyek
 Edit `proyek` di js/data.js. Gambar: assets/img/proyek/<id>.webp (nama sama dengan id). Tambah proyek = salin satu blok, ganti id. Peran tim bisa diisi lewat `peran`.

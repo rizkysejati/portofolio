@@ -3,6 +3,14 @@
   const t = DATA.tentang, diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hover = matchMedia('(hover: hover)').matches;
 
+  // Gambar stiker buatan sendiri
+  const G = (isi) => `<svg viewBox="0 0 120 100" aria-hidden="true" stroke="#1B2142" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${isi}</svg>`;
+  const STIKER = {
+    kamera: G('<path fill="#2B3160" d="M14 34h20l9-14h30l9 14h24v50H14z"/><path fill="#FFD37A" d="M20 25h14v9H20z"/><circle cx="60" cy="59" r="21" fill="#FFF4EA"/><circle cx="60" cy="59" r="13" fill="#2F63E8"/><circle cx="54" cy="53" r="4" fill="#fff" stroke="none"/><circle cx="93" cy="45" r="4" fill="#FF9DB8"/>'),
+    tablet: G('<rect x="8" y="30" width="86" height="58" rx="9" fill="#2B3160"/><rect x="24" y="39" width="61" height="40" rx="3" fill="#FFF4EA"/><path fill="none" stroke="#C93366" d="M32 68c8-22 14 8 22-6s10-14 22-4"/><path fill="#FFD37A" d="M104 10l11 8-30 45-13 6 2-15z"/><path fill="none" d="M14 46h4M14 57h4M14 68h4"/>'),
+    laptop: G('<rect x="22" y="16" width="76" height="56" rx="7" fill="#2B3160"/><rect x="30" y="24" width="60" height="40" rx="2" fill="#FFF4EA"/><path fill="none" stroke="#2F63E8" stroke-width="5" d="M49 35l-9 9 9 9M71 35l9 9-9 9"/><path fill="none" stroke="#C93366" stroke-width="5" d="M64 33l-8 22"/><path fill="#AFC1F5" d="M8 72h104l-7 13H15z"/>'),
+    papan: G('<path fill="#1F8A8A" d="M16 20h80l10 10v52H16z"/><rect x="5" y="28" width="22" height="18" rx="2" fill="#C9D2E6"/><rect x="8" y="58" width="18" height="15" rx="2" fill="#2B3160"/><rect x="50" y="47" width="42" height="18" rx="3" fill="#2B3160"/><path fill="none" stroke="#FFD37A" stroke-width="5" stroke-dasharray="1 8" d="M42 28h50M42 75h50"/><circle cx="40" cy="43" r="5" fill="#FF9DB8"/>')
+  };
   $('#tentang').innerHTML = `
   <div class="profil">
     <div class="kamera muncul-scroll">
@@ -29,11 +37,11 @@
   </div>
 
   <h3 class="sub muncul-scroll">Meja <em class="sorot">kerja</em></h3>
-  <p class="muncul-scroll">Pilih alat di meja, lihat apa yang saya kerjakan dengannya.</p>
+  <p class="muncul-scroll">Ketuk satu stiker, lihat isinya.</p>
   <div class="meja muncul-scroll">
     ${DATA.skill.map((s, i) => `<button type="button" class="alat a-${i}" data-i="${i}" aria-pressed="false">
-      <span class="cetak"><img src="${s.gambar}" alt="${s.alat}" loading="lazy" referrerpolicy="no-referrer"></span>
-      <strong>${s.nama}</strong></button>`).join('')}
+      <span class="gambar-stiker">${STIKER[s.stiker] || ''}</span>
+      <strong>${s.nama}</strong><small>${s.alat}</small></button>`).join('')}
   </div>
   <ul class="isi-modul" id="isiModul" aria-live="polite"></ul>
 
@@ -104,11 +112,9 @@
   const alat = [...document.querySelectorAll('.alat')];
   function pilih(i) {
     alat.forEach((a, n) => a.setAttribute('aria-pressed', n === i));
-    $('#isiModul').innerHTML = DATA.skill[i].isi.map(([n, l], u) => `<li style="animation-delay:${u * 70}ms"><span>${n}</span><em>${l}</em></li>`).join('');
+    $('#isiModul').innerHTML = DATA.skill[i].isi.map(([n, l], u) => `<li class="c-${u % 4}" style="animation-delay:${u * 70}ms"><span>${n}</span><em>${l}</em></li>`).join('');
   }
   alat.forEach((a) => a.addEventListener('click', () => pilih(+a.dataset.i)));
-  // Kalau foto alat gagal dimuat, tampilkan namanya saja.
-  alat.forEach((a) => { const g = a.querySelector('img'); g.addEventListener('error', () => { g.parentElement.textContent = DATA.skill[+a.dataset.i].alat; }); });
   pilih(0);
 
   // Pendidikan tampil utuh. Di pengalaman, butir aktif mengikuti gulir di dalamnya.

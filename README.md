@@ -32,4 +32,6 @@ Berikutnya: v17 detail proyek; v18 opsional (Supabase).
 
 **v15**: pratinjau link, halaman 404, SEO (lihat docs/PANDUAN-SEO.md).
 
+**v17**: detail proyek KOPIAH dan OSIS, meja kerja gaya stiker, ikon tab memakai foto, TikTok.
+
 **v16**: menu footer diperbaiki, lebih ringan di HP. Gambar kecil galeri ada di assets/img/galeri/kecil/ (boleh tidak dibuat; otomatis memakai gambar asli).

@@ -8,6 +8,7 @@ const DATA = {
     instagram: 'https://instagram.com/iky.ikyy_',
     github: 'https://github.com/rizkysejati',
     linkedin: 'https://www.linkedin.com/in/rizky-dwi-karunia-sejati-67a888393/',
+    tiktok: 'https://www.tiktok.com/@iky.ikyy',
     email: 'mailto:rizkydwisejati21@gmail.com',
     whatsapp: 'https://wa.me/6281242393442'
   },
@@ -29,20 +30,16 @@ const DATA = {
   },
   // Berganti-ganti di bawah namamu (hero)
   peran: ['Fotografer', 'Videografer', 'Belajar web', 'Belajar IoT'],
-  // Meja kerja. Ganti "gambar" dengan foto alatmu sendiri, mis. 'assets/img/alat/kamera.webp' (hapus juga kreditnya).
+  // Meja kerja. "stiker": kamera, tablet, laptop, atau papan (gambarnya ada di js/tentang.js).
   // Level memakai kata, bukan persen. Sesuaikan dengan kemampuanmu.
   skill: [
-    { nama: 'Foto & video', alat: 'Kamera', gambar: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nikon_D3000_DSLR_by_Davit_Sharyan_(adjusted).jpg?width=500',
-      kredit: ['Davit.Sharyan, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Nikon_D3000_DSLR_by_Davit_Sharyan_(adjusted).jpg'],
+    { nama: 'Foto & video', stiker: 'kamera', alat: 'Kamera',
       isi: [['Fotografi', 'Terbiasa'], ['Videografi', 'Terbiasa'], ['Kamera siaran langsung', 'Pengalaman PKL'], ['Editing berita', 'Pengalaman PKL']] },
-    { nama: 'Desain', alat: 'Pen tablet', gambar: 'https://commons.wikimedia.org/wiki/Special:FilePath/Wacom_Intuos4_Pen_Tablet.jpg?width=500',
-      kredit: ['Joe Ravi, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Wacom_Intuos4_Pen_Tablet.jpg'],
+    { nama: 'Desain', stiker: 'tablet', alat: 'Pen tablet',
       isi: [['Desain grafis', 'Latar DKV'], ['Tipografi dan ilustrasi', 'Latar DKV']] },
-    { nama: 'Web', alat: 'Laptop', gambar: 'https://commons.wikimedia.org/wiki/Special:FilePath/MacBook_Pro.jpg?width=500',
-      kredit: ['Jarkko Laine, CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:MacBook_Pro.jpg'],
+    { nama: 'Web', stiker: 'laptop', alat: 'Laptop',
       isi: [['HTML, CSS, JavaScript', 'Sedang belajar'], ['Git dan GitHub', 'Sedang belajar']] },
-    { nama: 'IoT & kode', alat: 'Arduino', gambar: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arduino_Uno_-_R3.jpg?width=500',
-      kredit: ['SparkFun Electronics, CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg'],
+    { nama: 'IoT & kode', stiker: 'papan', alat: 'Arduino',
       isi: [['Arduino / IoT', 'Lumayan'], ['Python', 'Dasar']] }
   ],
   tools: ['Photoshop', 'CorelDraw', 'Canva', 'Premiere Pro', 'CapCut', 'VS Code', 'Arduino IDE', 'GitHub'],
@@ -64,12 +61,18 @@ const DATA = {
   // Proyek. Kosongkan demo/kode/unduh ('') untuk menyembunyikan tombolnya.
   proyek: [
     { id: 'osis', nama: 'Website OSIS SMKN 1 Sintang', kategori: 'Web', ringkas: 'Website organisasi siswa: pengurus, program kerja, agenda, dan berita.',
+      peran: 'Dikerjakan sendiri, dari desain, kode, sampai deploy.',
+      tujuan: 'Informasi OSIS seperti pengurus, agenda, dan dokumentasi kegiatan biasanya tercecer di media sosial. Website ini mengumpulkannya di satu alamat dan memberi siswa tempat mengirim aspirasi.',
+      latih: ['Menyusun banyak halaman dengan data yang dikelola di satu tempat', 'Membuat hitung mundur event, pembesar foto, dan mode gelap', 'Mengatur tampilan agar nyaman di HP dan laptop'],
       detail: 'Website untuk OSIS SMK Negeri 1 Sintang, kabinet Cakrawala Akselerasi 2026/2027. Berisi profil, pengurus, program kerja, agenda, galeri, ekskul, dan berita, dengan hitung mundur event terdekat.',
-      fitur: ['Banyak halaman dengan data terpusat', 'Mode gelap dan terang', 'Galeri dengan lightbox'], teknologi: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+      fitur: ['Struktur pengurus dan program kerja', 'Agenda dan hitung mundur event terdekat', 'Riwayat kegiatan, galeri, dan video', 'Formulir aspirasi siswa', 'Mode gelap dan terang'], teknologi: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
       demo: 'https://osis-smkn1sintang.vercel.app/', kode: 'https://github.com/rizkysejati/osis-smkn1sintang' },
     { id: 'kopiah', nama: 'KOPIAH', kategori: 'Web', ringkas: 'Landing page startup kopi mahasiswa di Pontianak.',
+      peran: 'Dikerjakan sendiri, dari desain, kode, sampai deploy.',
+      tujuan: 'KOPIAH membuka pre-order kopi untuk mahasiswa. Website ini dibuat supaya pembeli bisa melihat menu dan harga, memilih pesanan, lalu mengirimnya ke admin tanpa mengetik pesanan dari nol.',
+      latih: ['Membuat keranjang yang menghitung total pesanan', 'Mengambil lokasi GPS untuk memudahkan pengantaran', 'Menyambungkan pesanan ke WhatsApp dengan pilihan COD atau QRIS'],
       detail: 'Landing page KOPIAH (Kopi Pilihan Anak Kuliah). Pengunjung bisa melihat promo Instagram, menu, ulasan, dan melakukan pre-order.',
-      fitur: ['Menu dan keranjang pre-order', 'Postingan promo', 'Mode gelap'], teknologi: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+      fitur: ['Menu kopi dan non-kopi dengan keranjang pre-order', 'Data pengiriman dengan deteksi lokasi', 'Pembayaran COD atau QRIS lewat WhatsApp', 'Postingan promo dan ulasan mahasiswa', 'Mode gelap'], teknologi: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
       demo: 'https://kopiahptk.vercel.app/', kode: 'https://github.com/rizkysejati/website-kopiah' },
     { id: 'nexframe', nama: 'NEXFRAME Inventaris', kategori: 'Sistem', ringkas: 'Inventaris alat produksi visual: pinjam, sewa, dan label QR.',
       detail: 'Aplikasi inventaris peralatan NEXFRAME Visual. Status setiap barang terpantau, dari tersedia, dipinjam, disewa, sampai perlu perawatan.',
