@@ -12,12 +12,16 @@
     sorot = s.getPropertyValue('--sorot').trim();
   }
   function ukur() {
-    const r = Math.min(devicePixelRatio || 1, 2);
+    const r = hover ? Math.min(devicePixelRatio || 1, 2) : 1;
     w = innerWidth; h = innerHeight;
     k.width = w * r; k.height = h * r;
     c.setTransform(r, 0, 0, r, 0, 0);
   }
+  let terakhir = 0;
   function lukis(t) {
+    // di layar sentuh cukup sekitar 24 gambar per detik
+    if (!hover && !diam && t - terakhir < 40) { requestAnimationFrame(lukis); return; }
+    terakhir = t;
     c.clearRect(0, 0, w, h);
     // Tanpa mouse (HP), titik fokus berjalan sendiri.
     if (!hover && !diam) { tx = w * (0.5 + 0.38 * Math.sin(t / 3100)); ty = h * (0.5 + 0.34 * Math.cos(t / 4300)); }

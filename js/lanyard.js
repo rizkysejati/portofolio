@@ -28,7 +28,10 @@
     });
   };
   const pasang = () => { if (lebar.matches) $('#beranda').append(el); else $('#kontak').prepend(el); susun(); };
-  pasang(); lebar.addEventListener('change', pasang);
+  let terlihat = true;
+  const pantau = new IntersectionObserver((d) => { terlihat = d.at(-1).isIntersecting; });
+  const awasi = () => { pantau.disconnect(); pantau.observe(el.parentElement); };
+  pasang(); awasi(); lebar.addEventListener('change', () => { pasang(); awasi(); });
 
   let seret = null, gerak = 0, miring = 0, balikan = 0;
   const ke = (e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -69,6 +72,7 @@
   let sisa = 0, lalu = 0, putar = 0;
   function gambar(t) {
     requestAnimationFrame(gambar);
+    if (!terlihat && !seret) { lalu = t; return; }
     sisa += Math.min(50, t - lalu); lalu = t;
     while (sisa >= 8.33) { hitung(t); sisa -= 8.33; }
     const a = titik[N], u = titik[N + 1];

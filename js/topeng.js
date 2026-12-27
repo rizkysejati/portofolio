@@ -2,7 +2,8 @@
 (function () {
   const asli = $('#fotoHero'), hero = $('#beranda');
   const lapis = document.createElement('img');
-  lapis.className = 'sirkuit'; lapis.alt = ''; lapis.src = 'assets/img/foto-sirkuit.webp';
+  lapis.className = 'sirkuit'; lapis.alt = ''; const muat = () => { lapis.src = 'assets/img/foto-sirkuit.webp'; };
+  if (document.readyState === 'complete') muat(); else addEventListener('load', muat);
   asli.after(lapis);
   // tiga gumpalan yang saling menyusul, jadi bentuknya cair
   const titik = [[0, 0], [0, 0], [0, 0]];

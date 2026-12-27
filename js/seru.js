@@ -108,6 +108,8 @@
   document.querySelectorAll('.panel').forEach((p) => {
     let arah = 1, tahan = false, pos = 0, x0 = null, geser = 0, lalu = 0;
     const rel = () => p.querySelector('.rel');
+    let tampak = false;
+    new IntersectionObserver((d) => { tampak = d.at(-1).isIntersecting; }).observe(p);
     p.addEventListener('pointerenter', () => { tahan = true; });
     p.addEventListener('pointerleave', () => { tahan = false; x0 = null; rel()?.classList.remove('seret'); });
     p.addEventListener('focusin', () => { tahan = true; });
@@ -137,7 +139,7 @@
     if (diam) return;
     const jalan = (t) => {
       const r = rel(), dt = Math.min(50, t - lalu); lalu = t;
-      if (r && !p.hidden && !tahan && !p.closest('.ditahan') && !document.querySelector('dialog[open]')) {
+      if (r && tampak && !p.hidden && !tahan && !p.closest('.ditahan') && !document.querySelector('dialog[open]')) {
         const sisa = r.scrollWidth - r.clientWidth;
         if (Math.abs(r.scrollLeft - pos) > 2) pos = r.scrollLeft;
         pos = Math.max(0, Math.min(sisa, pos + arah * dt * 0.035));

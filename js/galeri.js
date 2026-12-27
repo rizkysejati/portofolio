@@ -16,7 +16,7 @@
     }
     tampil = cocok;
     $('#dinding').innerHTML = cocok.map((g, i) => `<li><button type="button" data-i="${i}">
-      <img src="${g.foto}" width="${g.w}" height="${g.h}" alt="${g.teks}" loading="lazy"><span>${g.teks}</span></button></li>`).join('');
+      <img src="${g.foto.replace('/galeri/', '/galeri/kecil/')}" onerror="this.onerror=null;this.src='${g.foto}'" width="${g.w}" height="${g.h}" alt="${g.teks}" loading="lazy" decoding="async"><span>${g.teks}</span></button></li>`).join('');
     $('#dinding').classList.toggle('rel', !semua);
     $('#dinding').scrollLeft = 0;
     $('#lagi').textContent = semua ? 'Ringkas lagi' : `Lihat semua (${cocok.length})`;

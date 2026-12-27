@@ -32,7 +32,7 @@
     </div></div>`;
 
   let n = 0;
-  const ganti = () => { const f = DATA.galeri[(n++ * 7) % DATA.galeri.length]; const g = $('#alurFoto'); g.src = f.foto; g.alt = f.teks; $('#alurKet').textContent = f.teks; };
+  const ganti = () => { const f = DATA.galeri[(n++ * 7) % DATA.galeri.length]; const g = $('#alurFoto'); g.onerror = () => { g.onerror = null; g.src = f.foto; }; g.src = f.foto.replace('/galeri/', '/galeri/kecil/'); g.alt = f.teks; $('#alurKet').textContent = f.teks; };
   ganti();
   if (!diam) setInterval(() => { if (sec.classList.contains('terbuka')) ganti(); }, 2600);
   sec.querySelectorAll('[data-panel]').forEach((b) => b.addEventListener('click', () => {

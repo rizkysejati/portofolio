@@ -12,7 +12,7 @@ HTML, CSS, dan JavaScript biasa. Versi saat ini: **v6**.
 Buka `index.html` di browser, atau pakai Live Server di VS Code.
 
 ## Rencana
-Berikutnya: v16 performa HP; v17 detail proyek; v18 opsional (Supabase).
+Berikutnya: v17 detail proyek; v18 opsional (Supabase).
 
 **v7**: palet baru (netral + oranye bata), batang geser dihilangkan, linimasa tanpa kotak yang jalan sendiri, huruf bergerak saat kena kursor, footer satu blok.
 
@@ -31,3 +31,5 @@ Berikutnya: v16 performa HP; v17 detail proyek; v18 opsional (Supabase).
 **v14**: ukuran kamera, foto pendidikan, kolom email.
 
 **v15**: pratinjau link, halaman 404, SEO (lihat docs/PANDUAN-SEO.md).
+
+**v16**: menu footer diperbaiki, lebih ringan di HP. Gambar kecil galeri ada di assets/img/galeri/kecil/ (boleh tidak dibuat; otomatis memakai gambar asli).
