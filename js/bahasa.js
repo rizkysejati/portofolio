@@ -17,6 +17,20 @@
   const KAMUS = {
  "Pilih satu buku, halamannya akan terbuka.": "Pick a book and it will open.",
  "Daftar buku": "Book list",
+ "Komentar": "Comments",
+ "Tulis komentar": "Write a comment",
+ "Nama kamu": "Your name",
+ "Komentar kamu": "Your comment",
+ "Kirim komentar": "Post comment",
+ "Mengirim...": "Posting...",
+ "Komentar terkirim, makasih!": "Comment posted, thank you!",
+ "Nama minimal 2 huruf ya.": "Name needs at least 2 characters.",
+ "Komentarnya masih kosong.": "The comment is still empty.",
+ "Tunggu sebentar sebelum kirim lagi.": "Wait a moment before posting again.",
+ "Gagal mengirim. Coba lagi nanti.": "Could not post. Please try again later.",
+ "Komentar belum bisa dimuat.": "Comments could not be loaded.",
+ "Belum ada komentar. Jadi yang pertama!": "No comments yet. Be the first!",
+ "Komentar tampil untuk semua pengunjung.": "Comments are visible to every visitor.",
  "Buku sebelumnya": "Previous book",
  "Buku berikutnya": "Next book",
  "Ketuk buku untuk membuka atau menutup": "Tap the book to open or close it",
@@ -261,9 +275,9 @@
   const ATRIBUT = ['aria-label', 'alt', 'placeholder', 'title'];
   function terjemah(n) {
     if (n.nodeType === 3) {
-      if (n.parentElement && n.parentElement.closest('script,style')) return;
+      if (n.parentElement && n.parentElement.closest('script,style,[translate="no"]')) return;
       const h = ubah(n.nodeValue); if (h !== n.nodeValue) n.nodeValue = h;
-    } else if (n.nodeType === 1) {
+    } else if (n.nodeType === 1 && n.getAttribute('translate') !== 'no') {
       ATRIBUT.forEach((a) => { const v = n.getAttribute(a); if (v) { const h = ubah(v); if (h !== v) n.setAttribute(a, h); } });
       n.childNodes.forEach(terjemah);
     }

@@ -32,6 +32,8 @@ Berikutnya: v17 detail proyek; v18 opsional (Supabase).
 
 **v15**: pratinjau link, halaman 404, SEO (lihat docs/PANDUAN-SEO.md).
 
+**v19** komentar pengunjung, lihat docs/PANDUAN-KOMENTAR.md.
+
 **v18.1** desain ulang Meja kerja (coverflow buku 3D, foto sampul dari Unsplash).
 
 **v18**: meja kerja jadi rak buku 3D, link TikTok dibetulkan, Vercel Web Analytics, CV versi Inggris.
