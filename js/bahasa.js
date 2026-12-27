@@ -15,6 +15,8 @@
   if (bahasa !== 'en') return;
   document.documentElement.lang = 'en';
   const KAMUS = {
+ "Pilih satu buku, halamannya akan terbuka.": "Pick a book and it will open.",
+ "Daftar buku": "Book list",
  "Mode gelap": "Dark mode",
  "Mode gelap dan terang": "Dark and light mode",
  "Lewati ke isi": "Skip to content",
@@ -251,6 +253,7 @@
       else if (o[n] && typeof o[n] === 'object') telusur(o[n]);
     });
   })(DATA);
+  if (typeof CONFIG !== 'undefined' && CONFIG.fileCVEn) CONFIG.fileCV = CONFIG.fileCVEn;
   // tulisan yang menempel di halaman diterjemahkan saat muncul
   const ATRIBUT = ['aria-label', 'alt', 'placeholder', 'title'];
   function terjemah(n) {

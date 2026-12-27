@@ -17,7 +17,7 @@ Jaga tanda kutip dan koma.
 ## Tentang, meja kerja, dan perjalanan (js/data.js)
 - `tentang`: cerita, angka statistik, `foto`. Apit kata dengan `**` supaya berwarna.
 - `peran`: tulisan yang berganti di bawah nama.
-- `skill`: empat alat di meja (jumlahnya tetap 4). Level ditulis dengan kata.
+- `skill`: empat buku di rak (jumlahnya tetap 4). Level ditulis dengan kata.
 - `tools`: tulisan berjalan.
 - `pendidikan` dan `pengalaman`: dua kolom, urut dari yang terbaru. `foto` boleh dikosongkan.
 

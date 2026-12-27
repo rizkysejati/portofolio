@@ -32,6 +32,8 @@ Berikutnya: v17 detail proyek; v18 opsional (Supabase).
 
 **v15**: pratinjau link, halaman 404, SEO (lihat docs/PANDUAN-SEO.md).
 
+**v18**: meja kerja jadi rak buku 3D, link TikTok dibetulkan, Vercel Web Analytics, CV versi Inggris.
+
 **v17.1**: logo di pendidikan dan pengalaman, tombol bahasa ID/EN (terjemahan di js/bahasa.js), navbar tidak mengecil.
 
 **v17**: detail proyek KOPIAH dan OSIS, meja kerja gaya stiker, ikon tab memakai foto, TikTok.

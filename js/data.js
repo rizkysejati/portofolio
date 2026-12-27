@@ -8,7 +8,7 @@ const DATA = {
     instagram: 'https://instagram.com/iky.ikyy_',
     github: 'https://github.com/rizkysejati',
     linkedin: 'https://www.linkedin.com/in/rizky-dwi-karunia-sejati-67a888393/',
-    tiktok: 'https://www.tiktok.com/@iky.ikyy',
+    tiktok: 'https://www.tiktok.com/@iky.ikyy_',
     email: 'mailto:rizkydwisejati21@gmail.com',
     whatsapp: 'https://wa.me/6281242393442'
   },

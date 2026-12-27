@@ -3,7 +3,7 @@
   const t = DATA.tentang, diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hover = matchMedia('(hover: hover)').matches;
 
-  // Gambar stiker buatan sendiri
+  // Gambar sampul buatan sendiri
   const G = (isi) => `<svg viewBox="0 0 120 100" aria-hidden="true" stroke="#1B2142" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${isi}</svg>`;
   const STIKER = {
     kamera: G('<path fill="#2B3160" d="M14 34h20l9-14h30l9 14h24v50H14z"/><path fill="#FFD37A" d="M20 25h14v9H20z"/><circle cx="60" cy="59" r="21" fill="#FFF4EA"/><circle cx="60" cy="59" r="13" fill="#2F63E8"/><circle cx="54" cy="53" r="4" fill="#fff" stroke="none"/><circle cx="93" cy="45" r="4" fill="#FF9DB8"/>'),
@@ -37,13 +37,23 @@
   </div>
 
   <h3 class="sub muncul-scroll">Meja <em class="sorot">kerja</em></h3>
-  <p class="muncul-scroll">Ketuk satu stiker, lihat isinya.</p>
-  <div class="meja muncul-scroll">
-    ${DATA.skill.map((s, i) => `<button type="button" class="alat a-${i}" data-i="${i}" aria-pressed="false">
-      <span class="gambar-stiker">${STIKER[s.stiker] || ''}</span>
-      <strong>${s.nama}</strong><small>${s.alat}</small></button>`).join('')}
+  <p class="muncul-scroll">Pilih satu buku, halamannya akan terbuka.</p>
+  <div class="rak" id="rak">
+    <div class="langit" aria-hidden="true"><i class="bintang2"></i><i class="bintang2 b"></i><b class="bulan"></b>
+      ${Array.from({ length: 9 }, (_, i) => `<span class="kertas" style="--x:${(i * 41 + 4) % 96}%;--y:${(i * 29 + 6) % 78}%;--t:${6 + (i % 4)}s;--d:${-i * 0.9}s;--s:${0.6 + (i % 3) * 0.3}"></span>`).join('')}</div>
+    <div class="panggung-buku">
+      <div class="buku-besar" id="bukuBesar" aria-live="polite">
+        <div class="sisi kiri"><span class="nomor" id="bNomor"></span><div class="gambar-buku" id="bGambar"></div><h4 id="bJudul"></h4><p id="bAlat"></p></div>
+        <div class="sisi kanan"><ul id="bIsi"></ul></div>
+        <i class="lembar l1"></i><i class="lembar l2"></i><i class="lembar l3"></i>
+      </div>
+    </div>
+    <div class="deret" role="group" aria-label="Daftar buku">
+      ${DATA.skill.map((s, i) => `<button type="button" class="pilih-buku s-${i}" data-i="${i}" aria-pressed="false">
+        <span class="buku-apung"><span class="buku3d"><span class="depan-b">${STIKER[s.stiker] || ''}<strong>${s.nama}</strong></span><i class="punggung"></i><i class="tepi"></i><i class="atas-b"></i></span></span>
+        <small>0${i + 1}</small></button>`).join('')}
+    </div>
   </div>
-  <ul class="isi-modul" id="isiModul" aria-live="polite"></ul>
 
   <div class="marquee" aria-label="Tools: ${DATA.tools.join(', ')}">
     <div aria-hidden="true">${[...DATA.tools, ...DATA.tools].map((x) => `<span>${x}</span>`).join('')}</div>
@@ -108,14 +118,40 @@
   }), { threshold: 1 });
   document.querySelectorAll('.angka b').forEach((b) => hitung.observe(b));
 
-  // Meja kerja
-  const alat = [...document.querySelectorAll('.alat')];
-  function pilih(i) {
-    alat.forEach((a, n) => a.setAttribute('aria-pressed', n === i));
-    $('#isiModul').innerHTML = DATA.skill[i].isi.map(([n, l], u) => `<li class="c-${u % 4}" style="animation-delay:${u * 70}ms"><span>${n}</span><em>${l}</em></li>`).join('');
+  // Rak buku: pilih buku, lembarannya membalik, lalu isinya berganti
+  const rak = $('#rak'), besar = $('#bukuBesar'), pilihan = [...document.querySelectorAll('.pilih-buku')];
+  let kini = -1, tunda;
+  function tulis(i) {
+    const s = DATA.skill[i];
+    besar.className = `buku-besar s-${i} terbuka`;
+    $('#bNomor').textContent = `0${i + 1} / 0${DATA.skill.length}`;
+    $('#bGambar').innerHTML = STIKER[s.stiker] || '';
+    $('#bJudul').textContent = s.nama; $('#bAlat').textContent = s.alat;
+    $('#bIsi').innerHTML = s.isi.map(([n, l], u) => `<li style="animation-delay:${u * 90}ms"><span>${n}</span><em>${l}</em></li>`).join('');
   }
-  alat.forEach((a) => a.addEventListener('click', () => pilih(+a.dataset.i)));
+  function pilih(i) {
+    if (i === kini) return;
+    const pertama = kini < 0; kini = i;
+    pilihan.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+    clearTimeout(tunda);
+    if (pertama || diam) return tulis(i);
+    besar.classList.remove('balik'); void besar.offsetWidth; besar.classList.add('balik');
+    tunda = setTimeout(() => tulis(i), 330);
+  }
+  pilihan.forEach((b) => b.addEventListener('click', () => pilih(+b.dataset.i)));
   pilih(0);
+  new IntersectionObserver(([x]) => {
+    rak.classList.toggle('jeda', !x.isIntersecting);
+    if (x.intersectionRatio > 0.25) rak.classList.add('hidup');
+  }, { threshold: [0, 0.3] }).observe(rak);
+  if (hover && !diam) {
+    rak.addEventListener('pointermove', (e) => {
+      const r = rak.getBoundingClientRect();
+      rak.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      rak.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    rak.addEventListener('pointerleave', () => { rak.style.setProperty('--mx', 0); rak.style.setProperty('--my', 0); });
+  }
 
   // Pendidikan tampil utuh. Di pengalaman, butir aktif mengikuti gulir di dalamnya.
   document.querySelectorAll('.gulir').forEach((g, k) => {

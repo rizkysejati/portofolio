@@ -16,3 +16,4 @@ v15: pratinjau link (OG), halaman 404, sitemap, robots, data terstruktur, pandua
 v16: menu footer diperbaiki, galeri memakai gambar kecil, efek berhenti saat tidak terlihat
 v17: detail KOPIAH dan OSIS, meja kerja gaya stiker, ikon tab foto, TikTok
 v17.1: logo pendidikan/pengalaman, dua bahasa (ID/EN), ukuran navbar tetap
+v18: rak buku 3D, link TikTok, statistik pengunjung, CV bahasa Inggris
