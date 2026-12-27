@@ -10,3 +10,4 @@ v9: efek gulir rancangan jadi karya, Karya ditahan sampai habis, batang geser hi
 v10: foto hero tersingkap lapisan sirkuit, pintu masuk "Dari bidikan" dirapikan
 v11: kamera dari foto, pendidikan & pengalaman ikut gulir halaman, transisi "Dari bidikan" lebih licin, kartu nama bertali
 v12: gulir licin, kartu nama bertali fisika (bisa dibalik), kamera digambar ulang
+v13: lanyard lebih panjang, kamera besar, galeri ringkas, pengalaman digulir di dalam, ikon latar interaktif, formulir WA/email

@@ -60,7 +60,8 @@ function popup(judul, isi) {
   }, 2200);
 
   $('#kaki').innerHTML = `<div class="kaki-atas"><div><strong>${DATA.nama}</strong><p>© ${new Date().getFullYear()} · Pontianak</p></div>
-    <div class="tautan">${DATA.menu.map((m) => `<a href="#${m.id}">${m.label}</a>`).join('')}</div>${sosialHTML()}<a class="ke-atas" href="#beranda">Ke atas ↑</a></div>
+    <div class="tautan">${DATA.menu.map((m) => `<a href="#${m.id}">${m.label}</a>`).join('')}</div>${sosialHTML()}<a class="ke-atas" href="#beranda">Ke atas ↑</a>
+    <details class="kredit-foto"><summary>Kredit foto</summary>${DATA.skill.filter((s) => s.kredit).map((s) => `<a href="${s.kredit[1]}" target="_blank" rel="noopener">${s.alat}: ${s.kredit[0]}</a>`).join(' · ')} (Wikimedia Commons)</details></div>
     <div class="panggung" aria-hidden="true"><div class="raksasa">rizky sejati</div></div>`;
 
   const tombol = $('#tombolTema');

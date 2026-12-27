@@ -24,6 +24,26 @@
   document.body.prepend(latar);
   if (!diam) addEventListener('scroll', () => [...latar.children].forEach((h, i) => { h.style.translate = `0 ${-(scrollY * (0.03 + (i % 3) * 0.02)) % 90}px`; }), { passive: true });
 
+  // Ikon latar: ketuk untuk memutar, seret untuk memindahkan
+  const hias = [...latar.children].map((el) => ({ el, x: 0, y: 0 }));
+  const bebas = (t) => !t.closest('a,button,input,textarea,label,summary,dialog,nav,footer,figure,img,.kartu-id,.gulir,.rel,.alur-jendela,.surat,.slr');
+  const kena = (e) => hias.find((h) => { const r = h.el.getBoundingClientRect(); return r.width && e.clientX > r.left - 16 && e.clientX < r.right + 16 && e.clientY > r.top - 16 && e.clientY < r.bottom + 16; });
+  const taruh = (h) => { h.el.style.transform = `translate(${h.x}px,${h.y}px)`; };
+  let pegang = null;
+  addEventListener('pointerdown', (e) => {
+    const h = bebas(e.target) && kena(e);
+    if (!h) return;
+    const s = h.el.firstElementChild;
+    s.animate([{ scale: 1, rotate: '0deg' }, { scale: 1.9, rotate: '200deg' }, { scale: 1, rotate: '360deg' }], { duration: 700, easing: 'ease-out' });
+    h.el.animate([{ opacity: 0.9 }, { opacity: 0.35 }], { duration: 1200 });
+    if (e.pointerType === 'mouse') { pegang = { h, x: e.clientX - h.x, y: e.clientY - h.y }; e.preventDefault(); }
+  });
+  addEventListener('pointermove', (e) => {
+    if (pegang) { pegang.h.x = e.clientX - pegang.x; pegang.h.y = e.clientY - pegang.y; taruh(pegang.h); return; }
+    if (e.pointerType === 'mouse') document.documentElement.style.cursor = bebas(e.target) && kena(e) ? 'grab' : '';
+  }, { passive: false });
+  ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { pegang = null; }));
+
   // Stiker di atas nama besar, bisa diseret
   const warnaStiker = [['#2F63E8', '#fff'], ['#FF9DB8', '#1B2142'], ['#FFD37A', '#1B2142'], ['#171E45', '#FF9DB8']];
   const panggung = document.querySelector('.panggung');
@@ -42,7 +62,7 @@
 
   // Semua judul: huruf menghindari kursor (judul besar beranda hanya bergeser tipis)
   if (!diam) {
-    document.querySelectorAll('main h2, main h3:not(dialog h3), .raksasa').forEach((j) => {
+    document.querySelectorAll('main h2, main h3.sub, .raksasa').forEach((j) => {
       j.setAttribute('aria-label', [...j.childNodes].map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim());
       j.classList.add('goyang');
       const jalan = document.createTreeWalker(j, NodeFilter.SHOW_TEXT), teks = [];

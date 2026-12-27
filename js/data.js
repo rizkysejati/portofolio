@@ -95,16 +95,6 @@ const DATA = {
   // Galeri. Tambah foto = salin satu baris (w dan h = ukuran gambar).
   galeri: [
     {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-01.webp", "w": 1400, "h": 933, "teks": "Di balik kamera saat produksi acara"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-02.webp", "w": 1400, "h": 1050, "teks": "Rekaman dialog di studio Kompas TV Pontianak"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-03.webp", "w": 1400, "h": 1050, "teks": "Barisan kamera pada siaran langsung"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-04.webp", "w": 1400, "h": 1050, "teks": "Persiapan siaran: monitor dan hitung mundur"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-05.webp", "w": 1400, "h": 1050, "teks": "Meja produksi saat acara berjalan"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-06.webp", "w": 1400, "h": 1050, "teks": "Perangkat switching di studio"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-07.webp", "w": 1400, "h": 1050, "teks": "Pengambilan gambar dengan layar hijau"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-08.webp", "w": 1400, "h": 1050, "teks": "Menyunting video berita"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-09.webp", "w": 1400, "h": 1050, "teks": "Liputan lapangan bersama reporter"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-10.webp", "w": 1400, "h": 1050, "teks": "Pengambilan gambar di tepi jalan"},
-    {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-11.webp", "w": 1400, "h": 1050, "teks": "Kegiatan di studio"},
     {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-12.webp", "w": 1400, "h": 933, "teks": "Merekam dengan kamera di tripod"},
     {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-13.webp", "w": 1400, "h": 933, "teks": "Kru kamera di ruang acara"},
     {"album": "PKL Kompas TV", "foto": "assets/img/galeri/pkl-14.webp", "w": 1400, "h": 933, "teks": "Bersama tim pada acara luar ruang"},
@@ -120,19 +110,10 @@ const DATA = {
     {"album": "Desain", "foto": "assets/img/galeri/desain-02.webp", "w": 1400, "h": 990, "teks": "Makna desain jersey angkatan 2025"},
     {"album": "Desain", "foto": "assets/img/galeri/desain-03.webp", "w": 1400, "h": 854, "teks": "Celana jersey angkatan"},
     {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-01.webp", "w": 1400, "h": 933, "teks": "SMEKSA Job Fair 2023, SMKN 1 Sintang"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-02.webp", "w": 1400, "h": 933, "teks": "Peluncuran proyek konversi motor listrik"},
     {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-03.webp", "w": 1400, "h": 933, "teks": "Wawancara media saat peluncuran"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-04.webp", "w": 1400, "h": 933, "teks": "Seremoni pembukaan Job Fair"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-05.webp", "w": 1400, "h": 933, "teks": "Para tamu undangan"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-06.webp", "w": 1400, "h": 933, "teks": "Lokakarya 7: penampilan berbusana adat"},
     {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-07.webp", "w": 1400, "h": 933, "teks": "Warna-warni busana adat di lokakarya"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-08.webp", "w": 1400, "h": 933, "teks": "Kegiatan Rohis di sekolah"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-09.webp", "w": 1400, "h": 933, "teks": "Tabuhan rebana dalam acara Rohis"},
     {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-10.webp", "w": 1400, "h": 933, "teks": "Keceriaan peserta kegiatan Rohis"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-11.webp", "w": 1400, "h": 1012, "teks": "Siaran class meeting e-sport SMKN 1 Sintang"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-12.webp", "w": 239, "h": 420, "teks": "Merekam acara dengan mikrofon eksternal"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-13.webp", "w": 1400, "h": 788, "teks": "Sesi debat di aula"},
-    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-14.webp", "w": 1400, "h": 933, "teks": "Suasana pemungutan suara di sekolah"}
+    {"album": "Acara sekolah", "foto": "assets/img/galeri/acara-13.webp", "w": 1400, "h": 788, "teks": "Sesi debat di aula"}
   ],
   sertifikat: [
     {"foto": "assets/img/sertifikat/pkl.webp", "w": 1500, "h": 1061, "judul": "Sertifikat PKL Kompas TV Pontianak", "oleh": "PT Media Khatulistiwa Televisi · 15 November 2024", "teks": "Melaksanakan PKL pada 2 Juli sampai 15 November 2024."},

@@ -36,7 +36,6 @@
       <strong>${s.nama}</strong></button>`).join('')}
   </div>
   <ul class="isi-modul" id="isiModul" aria-live="polite"></ul>
-  <p class="kredit">${DATA.skill.filter((s) => s.kredit).length ? 'Foto alat dari Wikimedia Commons: ' : ''}${DATA.skill.filter((s) => s.kredit).map((s) => `<a href="${s.kredit[1]}" target="_blank" rel="noopener">${s.alat} (${s.kredit[0]})</a>`).join(' · ')}</p>
 
   <div class="marquee" aria-label="Tools: ${DATA.tools.join(', ')}">
     <div aria-hidden="true">${[...DATA.tools, ...DATA.tools].map((x) => `<span>${x}</span>`).join('')}</div>
@@ -112,43 +111,15 @@
   alat.forEach((a) => { const g = a.querySelector('img'); g.addEventListener('error', () => { g.parentElement.textContent = DATA.skill[+a.dataset.i].alat; }); });
   pilih(0);
 
-  // Pendidikan lalu pengalaman maju mengikuti gulir halaman, setelah habis baru lanjut ke bawah
-  const dua = document.querySelector('.dua'), rumah = document.createElement('div');
-  rumah.className = 'rumah-dua'; dua.before(rumah); rumah.append(dua);
-  const daftar = [...dua.querySelectorAll('.gulir')], isi = daftar.map((g) => [...g.children]);
-  const LANGKAH = 140, total = isi[0].length + isi[1].length;
-  let ditahan = false, atas = 0, kini = -1;
-  function pilihButir(n) {
-    if (n === kini) return;
-    kini = n;
-    const i = [Math.min(n, isi[0].length - 1), Math.max(0, n - isi[0].length)];
-    daftar.forEach((g, k) => {
-      isi[k].forEach((x, j) => x.classList.toggle('aktif', j === i[k] && (k === 0 ? n < isi[0].length : n >= isi[0].length)));
-      const tutup = (x) => x.offsetHeight - x.querySelector(".rinci").offsetHeight;
-      const muat = isi[k].reduce((t, x) => t + tutup(x), 0) - 320 + 170 <= g.clientHeight;
-      const tinggi = muat ? 0 : isi[k].slice(0, i[k]).reduce((t, x) => t + tutup(x), 0);
-      g.scrollTo({ top: tinggi, behavior: 'smooth' });
-    });
-  }
-  function ikuti() {
-    if (!ditahan) return;
-    const p = atas - rumah.getBoundingClientRect().top;
-    pilihButir(Math.max(0, Math.min(total - 1, Math.floor(p / LANGKAH))));
-  }
-  function ukurDua() {
-    rumah.classList.add('ditahan');
-    ditahan = !diam && dua.offsetHeight <= innerHeight;
-    rumah.classList.toggle('ditahan', ditahan);
-    if (ditahan) {
-      atas = Math.max(0, (innerHeight - dua.offsetHeight) / 2);
-      dua.style.top = `${atas}px`;
-      rumah.style.height = `${dua.offsetHeight + total * LANGKAH}px`;
-      ikuti();
-    } else rumah.style.height = '';
-  }
-  addEventListener('scroll', ikuti, { passive: true });
-  addEventListener('resize', ukurDua);
-  addEventListener('load', ukurDua);
-  setTimeout(ukurDua, 200);
-  isi.flat().forEach((b) => b.addEventListener('click', () => b.classList.add('aktif')));
+  // Pendidikan tampil utuh. Di pengalaman, butir aktif mengikuti gulir di dalamnya.
+  document.querySelectorAll('.gulir').forEach((g, k) => {
+    const butir = [...g.children];
+    if (!k) butir.forEach((b) => b.classList.add('aktif'));
+    const aktif = (b) => { if (k) butir.forEach((x) => x.classList.toggle('aktif', x === b)); };
+    g.addEventListener('scroll', () => {
+      const sisa = g.scrollHeight - g.clientHeight;
+      if (sisa > 0) aktif(butir[Math.round(g.scrollTop / sisa * (butir.length - 1))]);
+    }, { passive: true });
+    butir.forEach((b) => b.addEventListener('click', () => aktif(b)));
+  });
 })();

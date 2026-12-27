@@ -4,11 +4,11 @@
   const el = document.createElement('div');
   el.className = 'gantung';
   const nama = 'RIZKY SEJATI  •  ';
-  el.innerHTML = `<svg class="tali" aria-hidden="true"><path id="jalurTali" class="pita"/><path class="jahit"/><text dy="3.5"><textPath href="#jalurTali">${nama.repeat(4)}</textPath></text></svg>
+  el.innerHTML = `<svg class="tali" aria-hidden="true"><path id="jalurTali" class="pita"/><path class="jahit"/><text dy="3.5"><textPath href="#jalurTali">${nama.repeat(7)}</textPath></text></svg>
     <div class="kartu-id"><i class="pengait" aria-hidden="true"></i>
       <div class="balik" role="button" tabindex="0" aria-label="Kartu nama ${DATA.nama}. Ketuk untuk membalik">
         <div class="muka depan-id"><header><b>RIZKY SEJATI</b><span>’25</span></header>
-          <figure><img src="${CONFIG.fotoHero}" alt="" draggable="false"></figure>
+          <figure><img src="assets/img/kartu.webp" alt="" draggable="false"></figure>
           <footer><strong>Kreator visual × IoT</strong><span>Rekayasa Sistem Komputer<br>FMIPA Untan · Pontianak</span></footer></div>
         <div class="muka belakang-id"><b>Yang saya kerjakan</b>
           <ul><li>Fotografi</li><li>Videografi</li><li>Desain</li><li>Web</li><li>Arduino / IoT</li></ul>
@@ -17,9 +17,11 @@
   const lebar = matchMedia('(min-width: 1100px)');
   const jalur = el.querySelectorAll('path'), kartu = el.querySelector('.kartu-id'), balik = el.querySelector('.balik');
 
-  const N = 9, RUAS = 12, H = 118; // titik tali, panjang ruas, jarak pengait ke tengah kartu
+  const N = 9, H = 118;
+  let RUAS = 20; // titik tali, panjang ruas, jarak pengait ke tengah kartu
   let titik = [];
   const susun = () => {
+    RUAS = lebar.matches ? Math.max(14, Math.min(26, (innerHeight - 390) / N)) : 18;
     titik = Array.from({ length: N + 2 }, (_, i) => {
       const x = diam ? 0 : i * 7, y = i <= N ? i * RUAS : N * RUAS + H;
       return { x, y, px: x, py: y };

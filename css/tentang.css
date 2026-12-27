@@ -1,5 +1,5 @@
 #tentang{gap:18px}
-.profil{display:grid;grid-template-columns:minmax(0,500px) minmax(0,500px);gap:40px;align-items:center;text-align:left;margin-bottom:70px}
+.profil{display:grid;grid-template-columns:minmax(0,580px) minmax(0,480px);gap:40px;align-items:center;text-align:left;margin-bottom:70px}
 .kamera{position:relative}
 .vf{background:#05070F;border:1px solid #2C356A;border-radius:22px;padding:10px;box-shadow:0 26px 60px rgba(40,20,80,.3);transition:transform .15s;animation:ayun 6s ease-in-out infinite}
 @keyframes ayun{50%{translate:0 -12px}}
@@ -96,7 +96,7 @@
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.marquee span:nth-child(n+9){display:none}}
 
 /* kamera tampak belakang */
-.slr{position:relative;width:min(500px,100%);margin:52px auto 0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.slr{position:relative;width:min(580px,100%);margin:52px auto 0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .slr-atas i{position:absolute;bottom:calc(100% - 2px)}
 .slr-atas{position:relative;height:0}
 .punuk{left:32%;width:34%;height:46px;border-radius:22px 22px 0 0;background:linear-gradient(#41444d,#1b1c21)}
@@ -105,11 +105,10 @@
 .roda{left:7%;width:17%;height:19px;border-radius:7px 7px 0 0;background:repeating-linear-gradient(90deg,#666a73 0 3px,#202126 3px 6px)}
 .pelatuk{position:absolute;right:8%;top:-13px;width:15%;height:15px;padding:0;border:0;border-radius:10px 10px 0 0;background:linear-gradient(#f4f5f8,#8d919b);cursor:pointer}
 .pelatuk:active{top:-7px;height:9px}
-.slr-bodi{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:12px;padding:16px 0 10px 16px;border-radius:30px 40px 34px 30px;background:linear-gradient(165deg,#3b3e47,#1c1d22 38%,#0e0f12);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -6px 14px rgba(0,0,0,.6),0 30px 50px rgba(5,8,25,.45)}
+.slr-bodi{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 20%;gap:12px;padding:16px 0 10px 16px;border-radius:30px 40px 34px 30px;background:linear-gradient(165deg,#3b3e47,#1c1d22 38%,#0e0f12);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -6px 14px rgba(0,0,0,.6),0 30px 50px rgba(5,8,25,.45)}
 .kait{position:absolute;top:26px;width:9px;height:30px;border-radius:5px;border:3px solid #9a9ea8}.kait.ki{left:-7px}.kait.ka{right:-7px}
-.slr-layar{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:10px;border:8px solid #050506;box-shadow:0 0 0 1px #4a4d57;background:#000}
-.slr-layar img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:scale 6s}
-.slr:hover .slr-layar img{scale:1.08}
+.slr-layar{position:relative;aspect-ratio:5/6;overflow:hidden;border-radius:10px;border:8px solid #050506;box-shadow:0 0 0 1px #4a4d57;background:#000}
+.slr-layar img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .slr-layar .rec,.slr-layar .tc{top:10px;font-size:10px}.slr-layar .rec{left:14px}.slr-layar .tc{right:14px}
 .slr-layar .sudut{inset:6px}
 .exif{position:absolute;left:0;right:0;bottom:0;padding:14px 0 5px;text-align:center;font:600 10px Poppins,sans-serif;color:#FFD37A;background:linear-gradient(transparent,rgba(0,0,0,.75))}
@@ -118,6 +117,7 @@
 .slr-bawah i,.dua-tombol i{display:grid;place-items:center;min-width:40px;height:20px;padding:0 6px;border-radius:99px;font:600 8px Poppins,sans-serif;color:#c9cdd8;background:linear-gradient(#3a3d46,#181a1f);border:1px solid #4b4f5a}
 .slr-grip{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px 4px;margin-right:-1px;border-radius:24px 32px 30px 18px;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/6px 6px,linear-gradient(90deg,#15161a,#282a31 45%,#101114)}
 .dua-tombol{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.dua-tombol i{min-width:30px}
+@media(max-width:700px){.dua-tombol i{min-width:26px;padding:0 3px}.slr-grip{padding-inline:4px}}
 .slr .pad{width:74%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,transparent 36%,#0b0c0f 38% 46%,#32353e 48%);border:1px solid #555a66}
 .pad b{display:grid;place-items:center;width:40%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#4a4e59,#1b1d22);color:#dfe2ea;font:600 8px Poppins,sans-serif}
 .lampu{width:8px;height:8px;border-radius:50%;background:#5CFF9D;box-shadow:0 0 8px #5CFF9D;animation:detak 1.6s infinite}
@@ -127,11 +127,10 @@
 .kamera .hasil{left:-14px;top:auto;bottom:-6px;width:86px;height:108px;z-index:3}
 .kamera .polaroid img{height:74px}
 @media(max-width:700px){.slr-bawah i{min-width:32px}.slr .exif{font-size:8px}}
-/* pendidikan & pengalaman ditahan selama isinya maju */
-.rumah-dua{width:100%;display:flex;flex-direction:column;align-items:center}
-.rumah-dua.ditahan{display:block}
-.rumah-dua.ditahan .dua{position:sticky;margin:0 auto}
-.gulir,.gulir:focus-visible{overflow:hidden}
-.butir:last-child{padding-bottom:320px}
-@media(max-width:700px){.dua{gap:10px}.gulir{height:min(270px,29vh)}.butir{padding:7px 0}.rinci img{height:72px}.kolom h3{margin-bottom:2px}}
+/* pendidikan tampil utuh; pengalaman digulir di dalam */
+.gulir{overscroll-behavior:auto}
+.kolom:first-child .gulir{height:auto;overflow:visible;-webkit-mask:none;mask:none}
+.kolom:first-child .butir{opacity:1}
+.kolom:first-child .butir:last-child{padding-bottom:10px}
+.butir:last-child{padding-bottom:220px}
 #tentang{overflow-x:clip}

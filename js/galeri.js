@@ -83,7 +83,7 @@
       <label>Nama<input name="nama" autocomplete="name"></label>
       <label>Pesan<textarea name="pesan" rows="4"></textarea></label>
       <p class="galat" id="galat" role="alert"></p>
-      <button class="tombol utama">Kirim lewat WhatsApp</button>
+      <div class="kirim"><button class="tombol utama" value="wa">Kirim lewat WhatsApp</button><button class="tombol" value="email">Kirim lewat email</button></div>
     </form>
     <div class="surel muncul-scroll"><span>${surel}</span><button type="button" id="salin">Salin email</button></div>
     `;
@@ -93,7 +93,13 @@
     $('#galat').textContent = !nama ? 'Isi namamu dulu ya.' : !pesan ? 'Pesannya masih kosong.' : '';
     if (!nama) return e.target.nama.focus();
     if (!pesan) return e.target.pesan.focus();
-    window.open(`${DATA.sosial.whatsapp}?text=${encodeURIComponent(`Halo Rizky, saya ${nama}.\n${pesan}`)}`, '_blank', 'noopener');
+    const teks = encodeURIComponent(`Halo Rizky, saya ${nama}.\n${pesan}`);
+    const lewatEmail = e.submitter && e.submitter.value === 'email';
+    const a = document.createElement('a');
+    a.href = lewatEmail ? `${DATA.sosial.email}?subject=${encodeURIComponent(`Pesan dari ${nama}`)}&body=${teks}` : `${DATA.sosial.whatsapp}?text=${teks}`;
+    if (!lewatEmail) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.click();
+    $('#galat').textContent = lewatEmail ? 'Membuka aplikasi email...' : 'Membuka WhatsApp...';
   });
   $('#salin').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(surel); $('#salin').textContent = 'Tersalin ✓'; }

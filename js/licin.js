@@ -15,6 +15,9 @@
   }
   addEventListener('wheel', (e) => {
     if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest('dialog, textarea')) return;
+    // kotak yang masih bisa digulir sendiri (pengalaman) dibiarkan
+    const g = e.target.closest('.gulir');
+    if (g && (e.deltaY > 0 ? g.scrollTop < g.scrollHeight - g.clientHeight - 1 : g.scrollTop > 0)) return;
     e.preventDefault();
     const d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
     if (!jalan) { tuju = kini = scrollY; lalu = performance.now() - 16; }

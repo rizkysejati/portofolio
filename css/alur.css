@@ -80,7 +80,7 @@
 .muka header{display:flex;justify-content:space-between;align-items:center;font:800 10px Unbounded,sans-serif}
 .muka header span{color:#FFD37A}
 .muka figure{flex:1;min-height:0;border-radius:10px;overflow:hidden;border:2px solid #FFD37A;background:repeating-radial-gradient(circle at 50% 42%,rgba(255,255,255,.14) 0 2px,transparent 2px 14px),linear-gradient(160deg,#2F63E8,#FF9DB8)}
-.muka figure img{width:100%;height:230%;object-fit:cover;object-position:50% 0;margin-top:6px;pointer-events:none}
+.muka figure img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;pointer-events:none}
 .muka footer{background:#FFF4EA;color:#1B2142;border-radius:10px;padding:6px 8px;text-align:center}
 .muka footer strong{display:block;font-size:11px;color:#C93366}
 .muka footer span{display:block;font-size:9px;line-height:1.45}
@@ -88,8 +88,8 @@
 .belakang-id b{font:800 11px/1.4 Unbounded,sans-serif;color:#FFD37A}
 .belakang-id li{margin:3px 0;padding:2px 14px;border-radius:99px;background:rgba(255,255,255,.12);font-size:11px}
 .belakang-id span{font-size:10px;opacity:.85}
-.hero .gantung{right:104px;top:-14px}
-#kontak .gantung{position:relative;width:0;height:400px;margin:0 auto}
+.hero .gantung{right:112px;top:-14px}
+#kontak .gantung{position:relative;width:0;height:440px;margin:0 auto}
 @media(max-height:640px){.hero .gantung{display:none}}
 
 /* Karya ditahan selama deretannya digeser oleh gulir */
