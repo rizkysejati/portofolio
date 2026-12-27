@@ -11,6 +11,11 @@
     $('#detail').innerHTML = atas + '<h1>Proyek tidak ditemukan</h1><p>Silakan pilih dari daftar proyek.</p>';
   } else {
     document.title = `${p.nama} | ${DATA.nama}`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', p.ringkas);
+    const kanon = document.createElement('link');
+    kanon.rel = 'canonical';
+    kanon.href = `https://rizkysejati.vercel.app/pages/proyek.html?id=${p.id}`;
+    document.head.append(kanon);
     const sebelum = daftar[(i - 1 + daftar.length) % daftar.length], sesudah = daftar[(i + 1) % daftar.length];
     $('#detail').innerHTML = `${atas}<span class="label">${p.kategori}</span><h1>${p.nama}</h1><p>${p.detail}</p>
       <figure><img src="../assets/img/proyek/${p.id}.webp" alt="Tampilan ${p.nama}"></figure>

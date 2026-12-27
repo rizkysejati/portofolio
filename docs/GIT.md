@@ -12,3 +12,4 @@ v11: kamera dari foto, pendidikan & pengalaman ikut gulir halaman, transisi "Dar
 v12: gulir licin, kartu nama bertali fisika (bisa dibalik), kamera digambar ulang
 v13: lanyard lebih panjang, kamera besar, galeri ringkas, pengalaman digulir di dalam, ikon latar interaktif, formulir WA/email
 v14: kamera lebih kecil, foto pendidikan muncul saat disorot/diketuk, kolom email di formulir
+v15: pratinjau link (OG), halaman 404, sitemap, robots, data terstruktur, panduan SEO
