@@ -23,6 +23,7 @@
       <h2>Peran saya</h2><p>${p.peran || 'Pembuat (proyek pribadi)'}</p>
       <h2>Fitur</h2><ul class="daftar">${p.fitur.map((f) => `<li>${f}</li>`).join('')}</ul>
       ${p.latih ? `<h2>Yang saya latih di sini</h2><ul class="daftar">${p.latih.map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
+      ${p.hasil ? `<h2>Hasilnya</h2><p>${p.hasil}</p>` : ''}
       <h2>Teknologi</h2><ul class="cip">${p.teknologi.map((t) => `<li>${t}</li>`).join('')}</ul>
       <div class="aksi-detail">${tautan(p.demo, 'Buka demo', true)}${tautan(p.unduh, 'Unduh aplikasi', true)}${tautan(p.kode, 'Lihat di GitHub')}</div>
       <nav class="pindah" aria-label="Proyek lain"><a href="?id=${sebelum.id}">← ${sebelum.nama}</a><a href="?id=${sesudah.id}">${sesudah.nama} →</a></nav>`;

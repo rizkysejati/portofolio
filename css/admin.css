@@ -1,0 +1,16 @@
+.admin{width:min(680px,100% - 32px);margin:0 auto;padding:40px 0}
+.admin h1{margin:0 0 18px}
+.kotak,.admin li,#yakin{background:var(--kartu);border:1px solid var(--garis);border-radius:18px;padding:18px;color:inherit}
+.admin label{display:block;margin-bottom:12px;font-weight:600;font-size:14px}
+.admin input,.admin textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 13px;font:inherit;color:inherit;background:transparent;border:1px solid var(--garis);border-radius:12px}
+.admin .tombol,#yakin .tombol{min-height:44px;cursor:pointer}
+.baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#jumlah{margin-right:auto}
+#daftar{list-style:none;margin:16px 0;padding:0;display:grid;gap:12px}
+.admin li p{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin li small{color:var(--teks2)}
+.admin li.tersembunyi{border-style:dashed}
+#yakin{max-width:min(360px,100% - 32px);background:var(--latar,#fff)}
+#yakin::backdrop{background:rgba(10,14,35,.6)}
+.admin .tombol,#yakin .tombol{color:inherit;background:transparent;border:1px solid var(--aksen)}
+.admin .tombol.utama,#yakin .tombol.utama{color:#fff;background:var(--aksen)}

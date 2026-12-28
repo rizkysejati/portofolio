@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id" data-tema="terang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin komentar | Rizky Sejati</title>
+  <link rel="icon" href="../assets/img/ikon-wajah.png" type="image/png">
+  <script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/komponen.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <main class="admin">
+    <h1>Admin komentar</h1>
+    <form id="fMasuk" class="kotak" novalidate>
+      <label>Email<input name="email" type="email" autocomplete="username"></label>
+      <label>Kata sandi<input name="sandi" type="password" autocomplete="current-password"></label>
+      <button class="tombol utama" id="bMasuk">Masuk</button>
+    </form>
+    <p id="pesan" role="status"></p>
+    <section id="panel" hidden>
+      <div class="baris"><b id="jumlah"></b><button class="tombol" id="bMuat">Muat ulang</button><button class="tombol" id="bKeluar">Keluar</button></div>
+      <ul id="daftar"></ul>
+    </section>
+    <p><a href="../index.html">← Kembali ke web</a></p>
+  </main>
+  <dialog id="yakin">
+    <p>Hapus komentar ini? Tidak bisa dikembalikan.</p>
+    <form method="dialog" class="baris"><button class="tombol" value="tidak">Batal</button><button class="tombol utama" value="ya">Hapus</button></form>
+  </dialog>
+  <script src="../js/config.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

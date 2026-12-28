@@ -59,12 +59,18 @@
     a.textContent = k.nama.trim().charAt(0).toUpperCase(); a.setAttribute('aria-hidden', 'true'); a.className = `w${k.id % 4}`;
     nama.textContent = k.nama; isi.textContent = k.isi;
     tgl.dateTime = k.dibuat; tgl.textContent = new Date(k.dibuat).toLocaleDateString(en() ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-    kotak.append(nama, tgl, isi); li.append(a, kotak);
+    kotak.append(nama, tgl, isi);
+    if (k.balasan) {
+      const b = document.createElement('div'), n = document.createElement('strong'), t = document.createElement('em'), p = document.createElement('p');
+      b.className = 'balasan'; n.textContent = 'Rizky'; t.textContent = en() ? 'Owner' : 'Pemilik'; p.textContent = k.balasan;
+      b.append(n, t, p); kotak.append(b);
+    }
+    li.append(a, kotak);
     return li;
   }
   async function muat() {
     try {
-      const r = await fetch(`${alamat}?select=id,nama,isi,dibuat&order=dibuat.desc&limit=50`, { headers: { ...kepala, Prefer: 'count=exact' } });
+      const r = await fetch(`${alamat}?select=id,nama,isi,dibuat,balasan&order=dibuat.desc&limit=50`, { headers: { ...kepala, Prefer: 'count=exact' } });
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
       daftar.replaceChildren(...data.map(butir));
