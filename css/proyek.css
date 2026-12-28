@@ -30,3 +30,5 @@
 .kartu:hover .intip,.kartu:focus-visible .intip{opacity:1;transform:none}
 .badan small{color:var(--sorot)}
 [data-tema=gelap] .badan small{color:#FFC857}
+
+.detail figure{view-transition-name:karya}

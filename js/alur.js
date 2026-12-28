@@ -48,13 +48,15 @@
   let masuk = 0, p = 0, mx = 0, my = 0, terlihat = false, sudah = false;
   layar.addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
   new IntersectionObserver(([x]) => { terlihat = x.isIntersecting; }).observe(sec);
+  let lalu = 0;
   function gambarAlur(t) {
     requestAnimationFrame(gambarAlur);
+    const kejar = 1 - Math.pow(0.76, Math.min(64, t - lalu) / 16.7); lalu = t;
     if (!terlihat) return;
     const r = sec.getBoundingClientRect();
     // nilai dikejar pelan-pelan supaya gerakannya licin walau roda mouse meloncat
-    masuk += (tahap(innerHeight - r.top, 0, innerHeight) - masuk) * 0.09;
-    p += (jepit(-r.top / (r.height - innerHeight)) - p) * 0.09;
+    masuk += (tahap(innerHeight - r.top, 0, innerHeight) - masuk) * kejar;
+    p += (jepit(-r.top / (r.height - innerHeight)) - p) * kejar;
     garis.style.strokeDashoffset = 1 - jepit(masuk * 0.35 + p * 0.85);
     baris.forEach((x, i) => { x.style.transform = `translateY(${(1 - halus(tahap(masuk, 0.3 + i * 0.18, 0.75 + i * 0.18))) * 110}%)`; });
     const tegak = halus(jepit(tahap(masuk, 0.55, 1) * 0.4 + tahap(p, 0, 0.34) * 0.6));
@@ -63,8 +65,7 @@
     jendela.style.opacity = tahap(masuk, 0.5, 0.95);
     jendela.style.transform = `perspective(1100px) translateY(${(1 - tegak) * 20 + goyang * 0.5}vh) rotateX(${(1 - tegak) * 38 - lentur * 4 - my * 6}deg) rotateY(${lentur * 14 + mx * 9}deg) rotateZ(${(1 - tegak) * -6}deg) scale(${0.82 + tegak * 0.18})`;
     const rad = buka * 130;
-    const m = `radial-gradient(circle at 50% 52%,#000 ${rad - 14}%,transparent ${rad}%)`;
-    jadi.style.maskImage = m; jadi.style.webkitMaskImage = m;
+    jadi.style.clipPath = buka > 0.99 ? 'none' : `circle(${rad}% at 50% 52%)`;
     jadi.style.visibility = buka > 0.01 ? 'visible' : 'hidden';
     rangka.style.opacity = 1 - tahap(buka, 0.7, 1);
     pendar.style.opacity = lentur;

@@ -22,3 +22,4 @@ v19: komentar pengunjung (Supabase)
 v19.1: sambungkan komentar ke Supabase
 v19.2: kontak dua kolom + daftar media sosial
 v20: admin komentar, balasan pemilik, cerita proyek
+v21: transisi proyek, judul HP, bidikan lebih cepat, nama footer

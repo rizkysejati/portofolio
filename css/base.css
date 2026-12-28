@@ -24,3 +24,9 @@ ul{list-style:none}
 /* gulir dalam tanpa batang geser */
 body *{scrollbar-width:none!important}
 body *::-webkit-scrollbar{display:none}
+
+/* transisi antar halaman; browser yang belum mendukung pindah seperti biasa */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+}

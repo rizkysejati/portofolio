@@ -34,6 +34,8 @@ Berikutnya: v17 detail proyek; v18 opsional (Supabase).
 
 **v19** komentar pengunjung, lihat docs/PANDUAN-KOMENTAR.md.
 
+**v21** transisi ke halaman proyek, judul HP lebih besar, efek bidikan lebih cepat, nama footer bisa dipencet.
+
 **v20** halaman admin komentar (docs/PANDUAN-ADMIN.md), balasan pemilik, cerita proyek.
 
 **v19.2** bagian kontak jadi dua kolom (pesan + media sosial | komentar).

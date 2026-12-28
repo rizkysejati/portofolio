@@ -27,10 +27,10 @@
       return { x, y, px: x, py: y };
     });
   };
-  const pasang = () => { if (lebar.matches) $('#beranda').append(el); else $('#kontak').prepend(el); susun(); };
+  const pasang = () => { if (lebar.matches) $('#beranda').append(el); else el.remove(); susun(); };
   let terlihat = true;
   const pantau = new IntersectionObserver((d) => { terlihat = d.at(-1).isIntersecting; });
-  const awasi = () => { pantau.disconnect(); pantau.observe(el.parentElement); };
+  const awasi = () => { pantau.disconnect(); if (el.parentElement) pantau.observe(el.parentElement); else terlihat = false; };
   pasang(); awasi(); lebar.addEventListener('change', () => { pasang(); awasi(); });
 
   let seret = null, gerak = 0, miring = 0, balikan = 0;

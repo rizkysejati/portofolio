@@ -28,3 +28,11 @@
     });
   }
 })();
+
+// Gambar kartu yang dipilih membesar jadi gambar di halaman detail
+document.querySelector('#panelProyek').addEventListener('click', (e) => {
+  const bingkai = e.target.closest('a.kartu')?.querySelector('.bingkai');
+  if (!bingkai) return;
+  document.querySelectorAll('#panelProyek .bingkai').forEach((x) => { x.style.viewTransitionName = ''; });
+  bingkai.style.viewTransitionName = 'karya';
+});

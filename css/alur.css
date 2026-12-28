@@ -1,4 +1,4 @@
-#alur{position:relative;height:320vh}
+#alur{position:relative;height:220vh}
 .alur-layar{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:80px}
 .alur-garis{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .alur-garis path{fill:none;stroke:var(--aksen);stroke-width:18;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.55}
@@ -56,7 +56,7 @@
 .alur-daftar li{display:flex;gap:10px;align-items:center;padding:6px 12px;font-size:12px;white-space:nowrap}
 .alur-daftar b{color:#FF9DB8;width:14px}.alur-daftar small{margin-left:auto;opacity:.6}
 @keyframes naikDaftar{to{translate:0 -50%}}
-.alur-pendar{position:absolute;z-index:2;left:50%;top:52%;width:240px;height:240px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,transparent 42%,rgba(255,157,184,.9) 55%,rgba(47,99,232,.75) 63%,transparent 72%);filter:blur(10px)}
+.alur-pendar{position:absolute;z-index:2;left:50%;top:52%;width:240px;height:240px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,transparent 42%,rgba(255,157,184,.9) 55%,rgba(47,99,232,.75) 63%,transparent 72%)}
 .alur-serpih{position:absolute;inset:0;pointer-events:none}
 .alur-serpih i{position:absolute;width:12px;height:12px;border:2px solid var(--aksen);animation:melayang 5s ease-in-out infinite alternate;animation-delay:var(--d)}
 .alur-serpih i:nth-child(3n){border-color:var(--sorot);border-radius:50%}
@@ -102,9 +102,9 @@
 @media(max-width:700px){
   .alur-layar{padding:0 0 70px}
   .alur-isi{height:min(470px,54vh)}
-  .alur-jadi aside{flex-direction:row}
-  .alur-daftar li{padding:5px 8px;font-size:10px}.alur-daftar small{display:none}
-  .alur-kisi{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr .9fr 1.7fr}
+  .alur-daftar{display:none}
+  .alur-jadi aside figure{flex:1}
+  .alur-kisi{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:.9fr .9fr 2fr}
   .alur-kisi>:nth-child(1){grid-column:1/4}
   .alur-kisi>:nth-child(5){grid-column:1/4;grid-row:auto}
   .alur-jadi button,.alur-jadi a{padding:10px}

@@ -60,6 +60,33 @@
     ['pointerup', 'pointercancel'].forEach((n) => s.addEventListener(n, () => { ax = null; }));
   });
 
+  // Nama besar di footer: ketuk, hurufnya melompat bergelombang dan ikon berhamburan
+  const raksasa = document.querySelector('.raksasa');
+  const warnaHuruf = ['#FFD37A', '#FF9DB8', '#9CC0FF', ''];
+  let ketukan = 0, tekan = [0, 0];
+  panggung.addEventListener('pointerdown', (e) => { tekan = [e.clientX, e.clientY]; });
+  panggung.addEventListener('click', (e) => {
+    if (Math.hypot(e.clientX - tekan[0], e.clientY - tekan[1]) > 8) return; // itu menyeret ikon
+    const huruf = [...raksasa.querySelectorAll('i')];
+    const sasaran = huruf.length ? huruf : [raksasa];
+    const kotak = panggung.getBoundingClientRect(), x = e.clientX - kotak.left, y = e.clientY - kotak.top;
+    const dekat = sasaran.map((h) => { const r = h.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - e.clientX); });
+    const mulai = dekat.indexOf(Math.min(...dekat));
+    const warna = warnaHuruf[ketukan++ % warnaHuruf.length];
+    sasaran.forEach((h, i) => {
+      const tunda = Math.abs(i - mulai) * (diam ? 0 : 45);
+      setTimeout(() => { h.style.color = warna; }, tunda);
+      if (!diam) h.animate([{ transform: 'none' }, { transform: 'translateY(-28%) rotate(-8deg) scale(1.08)' }, { transform: 'none' }], { duration: 520, delay: tunda, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+    });
+    if (diam) return;
+    for (let i = 0; i < 9; i++) {
+      const b = document.createElement('span'), sudut = (i / 9) * Math.PI * 2;
+      b.className = 'percik-ikon'; b.innerHTML = svg(nama[i % nama.length]);
+      b.style.left = `${x}px`; b.style.top = `${y}px`; panggung.append(b);
+      b.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(sudut) * 90}px),calc(-50% + ${Math.sin(sudut) * 70 - 30}px)) rotate(${i * 40}deg)`, opacity: 0 }], { duration: 750, easing: 'ease-out' }).onfinish = () => b.remove();
+    }
+  });
+
   // Semua judul: huruf menghindari kursor (judul besar beranda hanya bergeser tipis)
   if (!diam) {
     document.querySelectorAll('main h2, main h3.sub, .raksasa').forEach((j) => {
