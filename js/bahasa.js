@@ -18,6 +18,7 @@
  "Pilih satu buku, halamannya akan terbuka.": "Pick a book and it will open.",
  "Daftar buku": "Book list",
  "Komentar": "Comments",
+ "Temukan saya": "Find me",
  "Tulis komentar": "Write a comment",
  "Nama kamu": "Your name",
  "Komentar kamu": "Your comment",

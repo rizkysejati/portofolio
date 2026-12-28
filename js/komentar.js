@@ -21,6 +21,32 @@
   </div>`);
 
   const $k = (s) => wadah.querySelector(s);
+
+  // Tata dua kolom: kiri pesan + media sosial, kanan komentar
+  const blok = $k('.komentar'), kanan = document.createElement('div'), kiri = document.createElement('div');
+  kiri.className = kanan.className = 'kolom-kontak';
+  kanan.append($k('#fKomentar'), $k('.daftar-komentar'));
+  const NAMA = { linkedin: 'LinkedIn', instagram: 'Instagram', github: 'GitHub', tiktok: 'TikTok' };
+  const akun = (u) => u.replace(/\/+$/, '').split('/').pop().replace(/^@?/, '@');
+  const ikon = [...document.querySelectorAll('#kaki .sosial a')];
+  const sosmed = document.createElement('div');
+  sosmed.className = 'temukan';
+  sosmed.innerHTML = '<h3>Temukan saya</h3><ul></ul>';
+  Object.entries(NAMA).forEach(([k, nama]) => {
+    const u = DATA.sosial[k];
+    if (!u) return;
+    const a = document.createElement('a'), li = document.createElement('li');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener';
+    const svg = ikon.find((x) => x.getAttribute('href') === u)?.querySelector('svg');
+    const teks = document.createElement('span');
+    teks.innerHTML = `<b>${nama}</b><small></small>`;
+    teks.querySelector('small').textContent = k === 'linkedin' ? 'Rizky Dwi Karunia Sejati' : akun(u);
+    if (svg) a.append(svg.cloneNode(true));
+    a.append(teks, Object.assign(document.createElement('i'), { textContent: '↗' }));
+    li.append(a); sosmed.lastElementChild.append(li);
+  });
+  kiri.append(...[$k('#surat'), $k('.surel'), sosmed].filter(Boolean));
+  blok.append(kiri, kanan);
   const form = $k('#fKomentar'), daftar = $k('#kDaftar'), status = $k('#kStatus'), kosong = $k('#kKosong'), tombol = $k('#kKirim');
   const en = () => document.documentElement.lang === 'en';
   const info = (teks) => { kosong.textContent = teks; kosong.hidden = !teks; };

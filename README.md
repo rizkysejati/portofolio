@@ -34,6 +34,8 @@ Berikutnya: v17 detail proyek; v18 opsional (Supabase).
 
 **v19** komentar pengunjung, lihat docs/PANDUAN-KOMENTAR.md.
 
+**v19.2** bagian kontak jadi dua kolom (pesan + media sosial | komentar).
+
 **v18.1** desain ulang Meja kerja (coverflow buku 3D, foto sampul dari Unsplash).
 
 **v18**: meja kerja jadi rak buku 3D, link TikTok dibetulkan, Vercel Web Analytics, CV versi Inggris.

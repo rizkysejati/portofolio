@@ -20,3 +20,4 @@ v18: rak buku 3D, link TikTok, statistik pengunjung, CV bahasa Inggris
 v18.1 - desain ulang Meja kerja: coverflow buku 3D bersampul foto, sampul terbuka, geser dan panah
 v19: komentar pengunjung (Supabase)
 v19.1: sambungkan komentar ke Supabase
+v19.2: kontak dua kolom + daftar media sosial
